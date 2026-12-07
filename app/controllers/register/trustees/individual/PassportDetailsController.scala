@@ -81,7 +81,9 @@ class PassportDetailsController @Inject() (
           request.userAnswers.set(PassportDetailsPage(index), value) match {
             case Success(updatedAnswers) =>
               registrationsRepository.set(updatedAnswers).map { _ =>
-                Redirect(navigator.nextPage(PassportDetailsPage(index), draftId, updatedAnswers)(using frontendAppConfig))
+                Redirect(
+                  navigator.nextPage(PassportDetailsPage(index), draftId, updatedAnswers)(using frontendAppConfig)
+                )
               }
             case Failure(_)              =>
               logger.error("[PassportDetailsController][onSubmit] Error while storing user answers")

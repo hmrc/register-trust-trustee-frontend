@@ -162,8 +162,8 @@ class TrusteeIndividualOrBusinessControllerSpec extends SpecBase with IndexValid
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(form.fill(IndividualOrBusiness.values.head), fakeDraftId, index, leadHeading, disabled = false)(
-            using request,
+          view(form.fill(IndividualOrBusiness.values.head), fakeDraftId, index, leadHeading, disabled = false)(using
+            request,
             messages
           ).toString
 
@@ -197,8 +197,8 @@ class TrusteeIndividualOrBusinessControllerSpec extends SpecBase with IndexValid
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(form.fill(IndividualOrBusiness.values.head), fakeDraftId, index, heading, disabled = false)(
-            using request,
+          view(form.fill(IndividualOrBusiness.values.head), fakeDraftId, index, heading, disabled = false)(using
+            request,
             messages
           ).toString
 

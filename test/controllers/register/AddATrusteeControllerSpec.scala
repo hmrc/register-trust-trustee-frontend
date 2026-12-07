@@ -273,7 +273,10 @@ class AddATrusteeControllerSpec
 
             redirectLocation(result).value mustEqual fakeNavigator.desiredRoute.url
 
-            verify(mockTrustsStoreService).updateTaskStatus(eqTo(draftId), eqTo(TaskStatus.InProgress))(using any(), any())
+            verify(mockTrustsStoreService).updateTaskStatus(eqTo(draftId), eqTo(TaskStatus.InProgress))(using
+              any(),
+              any()
+            )
 
             application.stop()
           }
@@ -521,7 +524,10 @@ class AddATrusteeControllerSpec
 
             redirectLocation(result).value mustEqual fakeNavigator.desiredRoute.url
 
-            verify(mockTrustsStoreService).updateTaskStatus(eqTo(draftId), eqTo(TaskStatus.InProgress))(using any(), any())
+            verify(mockTrustsStoreService).updateTaskStatus(eqTo(draftId), eqTo(TaskStatus.InProgress))(using
+              any(),
+              any()
+            )
             verify(mockRegistrationProgress).trusteesStatus(
               eqTo(userAnswers.set(AddATrusteePage, NoComplete).success.value)
             )

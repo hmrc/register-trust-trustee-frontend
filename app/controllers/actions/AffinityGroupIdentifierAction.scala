@@ -108,21 +108,24 @@ class AffinityGroupIdentifierAction[A] @Inject() (
       Retrievals.affinityGroup and
       Retrievals.allEnrolments
 
-    trustsAuthFunctions.authorised().retrieve(retrievals) {
-      case Some(internalId) ~ Some(Agent) ~ enrolments        =>
-        authoriseAgent(request, enrolments, internalId, action)
-      case Some(internalId) ~ Some(Organisation) ~ enrolments =>
-        authoriseOrg(request, enrolments, internalId, action)
-      case Some(_) ~ _ ~ _                                    =>
-        logger.info(s"[Session ID: ${Session.id(hc)}] Unauthorised due to affinityGroup being Individual")
-        Future.successful(Redirect(controllers.routes.UnauthorisedController.onPageLoad))
-      case _                                                  =>
-        logger.warn(s"[Session ID: ${Session.id(hc)}] Unable to retrieve internal id")
-        throw new UnauthorizedException("Unable to retrieve internal Id")
-    }.recover(trustsAuthFunctions.recoverFromAuthorisation)(using executionContext)
+    trustsAuthFunctions
+      .authorised()
+      .retrieve(retrievals) {
+        case Some(internalId) ~ Some(Agent) ~ enrolments        =>
+          authoriseAgent(request, enrolments, internalId, action)
+        case Some(internalId) ~ Some(Organisation) ~ enrolments =>
+          authoriseOrg(request, enrolments, internalId, action)
+        case Some(_) ~ _ ~ _                                    =>
+          logger.info(s"[Session ID: ${Session.id(hc)}] Unauthorised due to affinityGroup being Individual")
+          Future.successful(Redirect(controllers.routes.UnauthorisedController.onPageLoad))
+        case _                                                  =>
+          logger.warn(s"[Session ID: ${Session.id(hc)}] Unable to retrieve internal id")
+          throw new UnauthorizedException("Unable to retrieve internal Id")
+      }
+      .recover(trustsAuthFunctions.recoverFromAuthorisation)(using executionContext)
   }
 
-  override def parser: BodyParser[A]                       = action.parser
+  override def parser: BodyParser[A]              = action.parser
   override def executionContext: ExecutionContext = action.executionContext
 
 }

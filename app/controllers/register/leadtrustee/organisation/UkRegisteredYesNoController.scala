@@ -74,7 +74,9 @@ class UkRegisteredYesNoController @Inject() (
           request.userAnswers.set(UkRegisteredYesNoPage(index), value) match {
             case Success(updatedAnswers) =>
               registrationsRepository.set(updatedAnswers).map { _ =>
-                Redirect(navigator.nextPage(UkRegisteredYesNoPage(index), draftId, updatedAnswers)(using frontendAppConfig))
+                Redirect(
+                  navigator.nextPage(UkRegisteredYesNoPage(index), draftId, updatedAnswers)(using frontendAppConfig)
+                )
               }
             case Failure(_)              =>
               logger.error("[UkRegisteredYesNoController][onSubmit] Error while storing user answers")

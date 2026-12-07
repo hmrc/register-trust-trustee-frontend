@@ -29,19 +29,23 @@ class PrintHelpers @Inject() (
   leadTrusteeBusinessPrintHelper: LeadTrusteeOrganisationPrintHelper
 ) {
 
-  def trusteeIndividual(userAnswers: UserAnswers, name: String, index: Int, draftId: String)(using messages: Messages
+  def trusteeIndividual(userAnswers: UserAnswers, name: String, index: Int, draftId: String)(using
+    messages: Messages
   ): AnswerSection =
     trusteeIndividualPrintHelper.checkDetailsSection(userAnswers, name, index, draftId)
 
-  def trusteeOrganisation(userAnswers: UserAnswers, name: String, index: Int, draftId: String)(using messages: Messages
+  def trusteeOrganisation(userAnswers: UserAnswers, name: String, index: Int, draftId: String)(using
+    messages: Messages
   ): AnswerSection =
     trusteeBusinessPrintHelper.checkDetailsSection(userAnswers, name, index, draftId)
 
-  def leadTrusteeIndividual(userAnswers: UserAnswers, name: String, index: Int, draftId: String)(using messages: Messages
+  def leadTrusteeIndividual(userAnswers: UserAnswers, name: String, index: Int, draftId: String)(using
+    messages: Messages
   ): AnswerSection =
     leadTrusteeIndividualPrintHelper.checkDetailsSection(userAnswers, name, index, draftId)
 
-  def leadTrusteeOrganisation(userAnswers: UserAnswers, name: String, index: Int, draftId: String)(using messages: Messages
+  def leadTrusteeOrganisation(userAnswers: UserAnswers, name: String, index: Int, draftId: String)(using
+    messages: Messages
   ): AnswerSection =
     leadTrusteeBusinessPrintHelper.checkDetailsSection(userAnswers, name, index, draftId)
 

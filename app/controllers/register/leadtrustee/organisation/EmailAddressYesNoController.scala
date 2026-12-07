@@ -72,7 +72,9 @@ class EmailAddressYesNoController @Inject() (
           request.userAnswers.set(EmailAddressYesNoPage(index), value) match {
             case Success(updatedAnswers) =>
               registrationsRepository.set(updatedAnswers).map { _ =>
-                Redirect(navigator.nextPage(EmailAddressYesNoPage(index), draftId, updatedAnswers)(using frontendAppConfig))
+                Redirect(
+                  navigator.nextPage(EmailAddressYesNoPage(index), draftId, updatedAnswers)(using frontendAppConfig)
+                )
               }
             case Failure(_)              =>
               logger.error("[EmailAddressYesNoController][onSubmit] Error while storing user answers")

@@ -81,7 +81,9 @@ class InternationalAddressController @Inject() (
           request.userAnswers.set(InternationalAddressPage(index), value) match {
             case Success(updatedAnswers) =>
               registrationsRepository.set(updatedAnswers).map { _ =>
-                Redirect(navigator.nextPage(InternationalAddressPage(index), draftId, updatedAnswers)(using frontendAppConfig))
+                Redirect(
+                  navigator.nextPage(InternationalAddressPage(index), draftId, updatedAnswers)(using frontendAppConfig)
+                )
               }
             case Failure(_)              =>
               logger.error("[InternationalAddressController][onSubmit] Error while storing user answers")

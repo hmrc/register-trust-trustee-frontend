@@ -71,7 +71,11 @@ class CountryOfResidenceInTheUkYesNoController @Inject() (
             request.userAnswers.set(CountryOfResidenceInTheUkYesNoPage(index), value) match {
               case Success(updatedAnswers) =>
                 repository.set(updatedAnswers).map { _ =>
-                  Redirect(navigator.nextPage(CountryOfResidenceInTheUkYesNoPage(index), draftId, updatedAnswers)(using frontendAppConfig))
+                  Redirect(
+                    navigator.nextPage(CountryOfResidenceInTheUkYesNoPage(index), draftId, updatedAnswers)(using
+                      frontendAppConfig
+                    )
+                  )
                 }
               case Failure(_)              =>
                 logger.error("[CountryOfResidenceInTheUkYesNoController][onSubmit] Error while storing user answers")

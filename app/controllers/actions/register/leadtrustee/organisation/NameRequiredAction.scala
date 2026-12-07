@@ -43,6 +43,6 @@ class NameRequiredAction(index: Int)(using ec: ExecutionContext, api: MessagesAp
 
 }
 
-class NameRequiredActionImpl @Inject()(executionContext: ExecutionContext, messagesApi: MessagesApi) {
+class NameRequiredActionImpl @Inject() (executionContext: ExecutionContext, messagesApi: MessagesApi) {
   def apply(index: Int): NameRequiredAction = new NameRequiredAction(index)(using executionContext, messagesApi)
 }

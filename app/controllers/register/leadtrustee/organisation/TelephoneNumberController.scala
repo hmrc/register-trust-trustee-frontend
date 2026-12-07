@@ -73,7 +73,9 @@ class TelephoneNumberController @Inject() (
           request.userAnswers.set(TelephoneNumberPage(index), value) match {
             case Success(updatedAnswers) =>
               registrationsRepository.set(updatedAnswers).map { _ =>
-                Redirect(navigator.nextPage(TelephoneNumberPage(index), draftId, updatedAnswers)(using frontendAppConfig))
+                Redirect(
+                  navigator.nextPage(TelephoneNumberPage(index), draftId, updatedAnswers)(using frontendAppConfig)
+                )
               }
             case Failure(_)              =>
               logger.error("[TelephoneNumberController][onSubmit] Error while storing user answers")

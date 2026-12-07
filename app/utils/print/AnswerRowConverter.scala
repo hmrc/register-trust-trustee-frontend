@@ -99,7 +99,8 @@ class AnswerRowConverter @Inject() (checkAnswersFormatters: CheckAnswersFormatte
       question(query, labelKey, format, changeUrl, name, canEdit)
     }
 
-    def addressQuestion[T <: Address](query: Gettable[T], labelKey: String, changeUrl: String)(using reads: Reads[T]
+    def addressQuestion[T <: Address](query: Gettable[T], labelKey: String, changeUrl: String)(using
+      reads: Reads[T]
     ): Option[AnswerRow] = {
       val format = (x: T) => checkAnswersFormatters.addressFormatter(x)
       question(query, labelKey, format, changeUrl, name)

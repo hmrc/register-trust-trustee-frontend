@@ -23,7 +23,8 @@ import play.api.mvc.Call
 
 class FakeNavigator(val desiredRoute: Call = Call("GET", "/foo")) extends Navigator {
 
-  override def nextPage(page: Page, fakeDraftId: String, userAnswers: ReadableUserAnswers)(using config: FrontendAppConfig
+  override def nextPage(page: Page, fakeDraftId: String, userAnswers: ReadableUserAnswers)(using
+    config: FrontendAppConfig
   ): Call = desiredRoute
 
 }

@@ -36,7 +36,8 @@ final case class TrusteeViewModel(
 object TrusteeViewModel {
 
   val nameReads: Reads[Option[String]] =
-    (__ \ "name").read[FullName]
+    (__ \ "name")
+      .read[FullName]
       .map(name => Option.when(name.toString.nonEmpty)(name.toString))
       .orElse((__ \ "name").readNullable[String])
 

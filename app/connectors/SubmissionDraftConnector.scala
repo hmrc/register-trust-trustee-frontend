@@ -32,7 +32,8 @@ class SubmissionDraftConnector @Inject() (http: HttpClientV2, config: FrontendAp
 
   private val submissionsBaseUrl = s"${config.trustsUrl}/trusts/register/submission-drafts"
 
-  def setDraftSectionSet(draftId: String, section: String, data: RegistrationSubmission.DataSet)(using hc: HeaderCarrier,
+  def setDraftSectionSet(draftId: String, section: String, data: RegistrationSubmission.DataSet)(using
+    hc: HeaderCarrier,
     ec: ExecutionContext
   ): Future[HttpResponse] =
     http
@@ -40,7 +41,8 @@ class SubmissionDraftConnector @Inject() (http: HttpClientV2, config: FrontendAp
       .withBody(Json.toJson(data))
       .execute[HttpResponse]
 
-  def getDraftSection(draftId: String, section: String)(using hc: HeaderCarrier,
+  def getDraftSection(draftId: String, section: String)(using
+    hc: HeaderCarrier,
     ec: ExecutionContext
   ): Future[SubmissionDraftResponse] =
     http

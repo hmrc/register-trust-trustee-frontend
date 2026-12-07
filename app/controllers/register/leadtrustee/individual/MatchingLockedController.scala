@@ -73,12 +73,16 @@ class MatchingLockedController @Inject() (
     }
   }
 
-  private def handleDetailsChoiceSet(ninoYesNoSet: UserAnswers, index: Int, detailsChoice: DetailsChoice, call: Call)(using hc: HeaderCarrier,
+  private def handleDetailsChoiceSet(ninoYesNoSet: UserAnswers, index: Int, detailsChoice: DetailsChoice, call: Call)(
+    using
+    hc: HeaderCarrier,
     request: TrusteeNameRequest[?]
   ): Future[Result] =
     ninoYesNoSet.set(TrusteeDetailsChoicePage(index), detailsChoice) match {
       case Success(detailsChoiceSet) =>
-        registrationsRepository.set(detailsChoiceSet).map(_ => Redirect(call))(using controllerComponents.executionContext)
+        registrationsRepository
+          .set(detailsChoiceSet)
+          .map(_ => Redirect(call))(using controllerComponents.executionContext)
       case Failure(_)                =>
         logger.error("[MatchingLockedController][handleDetailsChoiceSet] Error while storing user answers")
         Future.successful(InternalServerError(errorPageView()))

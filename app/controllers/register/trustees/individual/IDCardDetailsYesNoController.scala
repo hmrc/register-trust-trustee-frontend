@@ -77,7 +77,9 @@ class IDCardDetailsYesNoController @Inject() (
           request.userAnswers.set(IDCardDetailsYesNoPage(index), value) match {
             case Success(updatedAnswers) =>
               registrationsRepository.set(updatedAnswers).map { _ =>
-                Redirect(navigator.nextPage(IDCardDetailsYesNoPage(index), draftId, updatedAnswers)(using frontendAppConfig))
+                Redirect(
+                  navigator.nextPage(IDCardDetailsYesNoPage(index), draftId, updatedAnswers)(using frontendAppConfig)
+                )
               }
             case Failure(_)              =>
               logger.error("[IDCardDetailsYesNoController][onSubmit] Error while storing user answers")

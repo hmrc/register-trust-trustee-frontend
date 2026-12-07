@@ -18,7 +18,9 @@ package controllers.register
 
 import config.FrontendAppConfig
 import controllers.actions.*
-import controllers.actions.register.{DraftIdRetrievalActionProvider, RegistrationDataRequiredAction, RegistrationIdentifierAction}
+import controllers.actions.register.{
+  DraftIdRetrievalActionProvider, RegistrationDataRequiredAction, RegistrationIdentifierAction
+}
 import controllers.filters.IndexActionFilterProvider
 import forms.IndividualOrBusinessFormProvider
 import models.Enumerable
@@ -92,7 +94,11 @@ class TrusteeIndividualOrBusinessController @Inject() (
           request.userAnswers.set(TrusteeIndividualOrBusinessPage(index), value) match {
             case Success(updatedAnswers) =>
               registrationsRepository.set(updatedAnswers).map { _ =>
-                Redirect(navigator.nextPage(TrusteeIndividualOrBusinessPage(index), draftId, updatedAnswers)(using frontendAppConfig))
+                Redirect(
+                  navigator.nextPage(TrusteeIndividualOrBusinessPage(index), draftId, updatedAnswers)(using
+                    frontendAppConfig
+                  )
+                )
               }
             case Failure(_)              =>
               logger.error("[TrusteeIndividualOrBusinessController][onSubmit] Error while storing user answers")

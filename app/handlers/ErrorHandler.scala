@@ -31,11 +31,12 @@ class ErrorHandler @Inject() (
   view: ErrorTemplate,
   notFoundView: PageNotFoundView,
   injectedEc: ExecutionContext
-)extends FrontendErrorHandler with I18nSupport {
+) extends FrontendErrorHandler with I18nSupport {
 
   override protected val ec: ExecutionContext = injectedEc
 
-  override def standardErrorTemplate(pageTitle: String, heading: String, message: String)(using request: RequestHeader
+  override def standardErrorTemplate(pageTitle: String, heading: String, message: String)(using
+    request: RequestHeader
   ): Future[Html] =
     Future.successful(view(pageTitle, heading))
 

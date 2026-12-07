@@ -41,6 +41,10 @@ class TrusteeRequiredAction(index: Int, draftId: String)(override protected val 
 
 }
 
-class TrusteeRequiredActionImpl @Inject()(executionContext: ExecutionContext) {
-  def apply(index: Int, draftId: String): TrusteeRequiredAction = new TrusteeRequiredAction(index, draftId)(executionContext)
+class TrusteeRequiredActionImpl @Inject() (executionContext: ExecutionContext) {
+
+  def apply(index: Int, draftId: String): TrusteeRequiredAction = new TrusteeRequiredAction(index, draftId)(
+    executionContext
+  )
+
 }

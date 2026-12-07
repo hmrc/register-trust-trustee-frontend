@@ -82,7 +82,9 @@ class DateOfBirthController @Inject() (
           request.userAnswers.set(TrusteesDateOfBirthPage(index), value) match {
             case Success(updatedAnswers) =>
               registrationsRepository.set(updatedAnswers).map { _ =>
-                Redirect(navigator.nextPage(TrusteesDateOfBirthPage(index), draftId, updatedAnswers)(using frontendAppConfig))
+                Redirect(
+                  navigator.nextPage(TrusteesDateOfBirthPage(index), draftId, updatedAnswers)(using frontendAppConfig)
+                )
               }
             case Failure(_)              =>
               logger.error("[DateOfBirthController][onSubmit] Error while storing user answers")

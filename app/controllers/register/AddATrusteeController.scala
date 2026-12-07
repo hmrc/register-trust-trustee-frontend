@@ -225,7 +225,8 @@ class AddATrusteeController @Inject() (
     }
   }
 
-  private def setTaskStatus(userAnswers: UserAnswers, draftId: String, selection: AddATrustee)(using hc: HeaderCarrier
+  private def setTaskStatus(userAnswers: UserAnswers, draftId: String, selection: AddATrustee)(using
+    hc: HeaderCarrier
   ): Future[HttpResponse] = {
     val status = (selection, registrationProgress.trusteesStatus(userAnswers)) match {
       case (NoComplete, Some(Completed)) => TaskStatus.Completed

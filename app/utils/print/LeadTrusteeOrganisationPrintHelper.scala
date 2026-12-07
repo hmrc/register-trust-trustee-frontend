@@ -29,13 +29,15 @@ import viewmodels.{AnswerRow, AnswerSection}
 
 class LeadTrusteeOrganisationPrintHelper @Inject() (answerRowConverter: AnswerRowConverter) {
 
-  def checkDetailsSection(userAnswers: UserAnswers, name: String, index: Int, draftId: String)(using messages: Messages
+  def checkDetailsSection(userAnswers: UserAnswers, name: String, index: Int, draftId: String)(using
+    messages: Messages
   ): AnswerSection =
     AnswerSection(
       rows = answers(userAnswers, name, index, draftId)
     )
 
-  private def answers(userAnswers: UserAnswers, name: String, index: Int, draftId: String)(using messages: Messages
+  private def answers(userAnswers: UserAnswers, name: String, index: Int, draftId: String)(using
+    messages: Messages
   ): Seq[AnswerRow] = {
 
     val bound: answerRowConverter.Bound = answerRowConverter.bind(userAnswers, name)

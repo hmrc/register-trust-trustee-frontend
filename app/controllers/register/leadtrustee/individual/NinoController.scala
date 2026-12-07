@@ -58,7 +58,8 @@ class NinoController @Inject() (
 
   given ec: ExecutionContext = injectedEc
 
-  private def getForm(draftId: String, index: Int)(using request: TrusteeNameRequest[AnyContent]
+  private def getForm(draftId: String, index: Int)(using
+    request: TrusteeNameRequest[AnyContent]
   ): Future[Form[String]] =
     getSettlorNinos(draftId).map { existingSettlorNinos =>
       formProvider("leadTrustee.individual.nino", request.userAnswers, index, Seq(existingSettlorNinos))
@@ -121,7 +122,11 @@ class NinoController @Inject() (
             matchingResponse match {
               case SuccessfulMatchResponse | ServiceNotIn5mldModeResponse =>
                 Future.successful(
-                  Redirect(navigator.nextPage(TrusteesNinoPage(index), draftId, updatedAnswersWithMatched)(using frontendAppConfig))
+                  Redirect(
+                    navigator.nextPage(TrusteesNinoPage(index), draftId, updatedAnswersWithMatched)(using
+                      frontendAppConfig
+                    )
+                  )
                 )
               case UnsuccessfulMatchResponse                              =>
                 removeNinoAndRedirect(
@@ -144,7 +149,8 @@ class NinoController @Inject() (
         Future.successful(InternalServerError(errorPageView()))
     }
 
-  private def removeNinoAndRedirect(updatedAnswers: UserAnswers, index: Int, redirect: Result)(using hc: HeaderCarrier,
+  private def removeNinoAndRedirect(updatedAnswers: UserAnswers, index: Int, redirect: Result)(using
+    hc: HeaderCarrier,
     request: TrusteeNameRequest[?]
   ): Future[Result] =
     updatedAnswers.remove(TrusteesNinoPage(index)) match {

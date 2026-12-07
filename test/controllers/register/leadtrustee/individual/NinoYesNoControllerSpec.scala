@@ -128,7 +128,10 @@ class NinoYesNoControllerSpec extends SpecBase with IndexValidation {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form.fill(true), fakeDraftId, index, trusteeName.toString, disabled = false)(using request, messages).toString
+        view(form.fill(true), fakeDraftId, index, trusteeName.toString, disabled = false)(using
+          request,
+          messages
+        ).toString
 
       application.stop()
     }

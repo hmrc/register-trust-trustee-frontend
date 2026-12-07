@@ -50,7 +50,8 @@ sealed trait Address
 object Address {
 
   given reads: Reads[Address] =
-    UKAddress.formats.map[Address](identity)
+    UKAddress.formats
+      .map[Address](identity)
       .orElse(InternationalAddress.formats.map[Address](identity))
 
   given writes: Writes[Address] = Writes {

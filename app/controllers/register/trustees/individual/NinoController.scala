@@ -59,7 +59,8 @@ class NinoController @Inject() (
   private def actions(index: Int, draftId: String) =
     standardActionSets.identifiedUserWithData(draftId) andThen validateIndex(index, Trustees) andThen nameAction(index)
 
-  private def getForm(draftId: String, index: Int)(using request: TrusteeNameRequest[AnyContent]
+  private def getForm(draftId: String, index: Int)(using
+    request: TrusteeNameRequest[AnyContent]
   ): Future[Form[String]] =
     for {
       existingSettlorNinos <- getSettlorNinos(draftId)

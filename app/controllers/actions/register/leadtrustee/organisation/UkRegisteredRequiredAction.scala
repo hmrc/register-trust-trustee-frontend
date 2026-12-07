@@ -52,6 +52,6 @@ class UkRegisteredRequiredAction(index: Int)(using ec: ExecutionContext)
 
 }
 
-class UkRegisteredRequiredActionImpl @Inject()(executionContext: ExecutionContext) {
+class UkRegisteredRequiredActionImpl @Inject() (executionContext: ExecutionContext) {
   def apply(index: Int): UkRegisteredRequiredAction = new UkRegisteredRequiredAction(index)(using executionContext)
 }

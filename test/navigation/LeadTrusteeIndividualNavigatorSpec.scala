@@ -31,8 +31,8 @@ import java.time.LocalDate
 
 class LeadTrusteeIndividualNavigatorSpec extends SpecBase with ScalaCheckPropertyChecks {
 
-  val navigator                          = new LeadTrusteeIndividualNavigator
-  val index                              = 0
+  val navigator                   = new LeadTrusteeIndividualNavigator
+  val index                       = 0
   given config: FrontendAppConfig = frontendAppConfig
 
   "LeadTrusteeIndividual Navigator" must {

@@ -27,7 +27,8 @@ import scala.concurrent.{ExecutionContext, Future}
 
 class TrustsIndividualCheckService @Inject() (connector: TrustsIndividualCheckConnector) extends Logging {
 
-  def matchLeadTrustee(userAnswers: UserAnswers, index: Int)(using hc: HeaderCarrier,
+  def matchLeadTrustee(userAnswers: UserAnswers, index: Int)(using
+    hc: HeaderCarrier,
     ec: ExecutionContext
   ): Future[TrustsIndividualCheckServiceResponse] = {
 

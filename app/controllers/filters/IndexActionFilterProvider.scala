@@ -30,7 +30,8 @@ import utils.Session
 
 import scala.concurrent.{ExecutionContext, Future}
 
-class IndexActionFilter[T](index: Int, entity: Gettable[List[T]], errorHandler: ErrorHandler)(using reads: Reads[T],
+class IndexActionFilter[T](index: Int, entity: Gettable[List[T]], errorHandler: ErrorHandler)(using
+  reads: Reads[T],
   val executionContext: ExecutionContext
 ) extends ActionFilter[RegistrationDataRequest] with Logging {
 

@@ -110,7 +110,10 @@ class DateOfBirthControllerSpec extends SpecBase with IndexValidation {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form.fill(validAnswer), fakeDraftId, index, name.toString, readOnly = false)(using request, messages).toString
+        view(form.fill(validAnswer), fakeDraftId, index, name.toString, readOnly = false)(using
+          request,
+          messages
+        ).toString
 
       application.stop()
     }

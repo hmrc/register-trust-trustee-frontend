@@ -31,7 +31,8 @@ class TrustsStoreConnector @Inject() (http: HttpClientV2, config: FrontendAppCon
 
   private val baseUrl: String = s"${config.trustsStoreUrl}/trusts-store"
 
-  def updateTaskStatus(draftId: String, taskStatus: TaskStatus)(using hc: HeaderCarrier,
+  def updateTaskStatus(draftId: String, taskStatus: TaskStatus)(using
+    hc: HeaderCarrier,
     ec: ExecutionContext
   ): Future[HttpResponse] = {
     val url: String = s"$baseUrl/register/tasks/update-trustees/$draftId"

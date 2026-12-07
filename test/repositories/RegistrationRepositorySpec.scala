@@ -114,8 +114,8 @@ class RegistrationRepositorySpec extends SpecBase {
         val result = Await.result(repository.set(userAnswers), Duration.Inf)
 
         result mustBe true
-        verify(mockConnector).setDraftSectionSet(draftId, frontendAppConfig.repositoryKey, submissionSet)(
-          using hc,
+        verify(mockConnector).setDraftSectionSet(draftId, frontendAppConfig.repositoryKey, submissionSet)(using
+          hc,
           executionContext
         )
       }

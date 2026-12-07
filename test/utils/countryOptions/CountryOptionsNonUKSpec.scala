@@ -34,7 +34,7 @@ class CountryOptionsNonUKSpec extends SpecBase {
         )
         .build()
 
-      val messagesApi                     = app.injector.instanceOf[MessagesApi]
+      val messagesApi              = app.injector.instanceOf[MessagesApi]
       given messages: MessagesImpl = MessagesImpl(lang = Lang(ENGLISH), messagesApi = messagesApi)
 
       val countryOption: CountryOptions = application.injector.instanceOf[CountryOptionsNonUK]
@@ -53,7 +53,7 @@ class CountryOptionsNonUKSpec extends SpecBase {
         )
         .build()
 
-      val messagesApi                     = app.injector.instanceOf[MessagesApi]
+      val messagesApi              = app.injector.instanceOf[MessagesApi]
       given messages: MessagesImpl = MessagesImpl(lang = Lang(WELSH), messagesApi = messagesApi)
 
       val countryOption: CountryOptions = application.injector.instanceOf[CountryOptionsNonUK]

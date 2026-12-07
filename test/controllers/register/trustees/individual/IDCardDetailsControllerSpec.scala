@@ -92,8 +92,8 @@ class IDCardDetailsControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form.fill(cardDetails), countryOptions, fakeDraftId, index, trusteeName.toString)(
-          using request,
+        view(form.fill(cardDetails), countryOptions, fakeDraftId, index, trusteeName.toString)(using
+          request,
           messages
         ).toString
 

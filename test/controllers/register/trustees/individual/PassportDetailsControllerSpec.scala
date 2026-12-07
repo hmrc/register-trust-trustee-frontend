@@ -93,8 +93,8 @@ class PassportDetailsControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form.fill(passportDetails), countryOptions, fakeDraftId, index, trusteeName.toString)(
-          using request,
+        view(form.fill(passportDetails), countryOptions, fakeDraftId, index, trusteeName.toString)(using
+          request,
           messages
         ).toString
 

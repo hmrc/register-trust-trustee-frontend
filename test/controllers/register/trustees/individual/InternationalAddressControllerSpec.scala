@@ -91,7 +91,10 @@ class InternationalAddressControllerSpec extends SpecBase with IndexValidation {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form.fill(validAnswer), countryOptions, fakeDraftId, index, fakeName.toString)(using request, messages).toString
+        view(form.fill(validAnswer), countryOptions, fakeDraftId, index, fakeName.toString)(using
+          request,
+          messages
+        ).toString
 
       application.stop()
     }

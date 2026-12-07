@@ -30,10 +30,11 @@ import uk.gov.hmrc.http.HttpVerbs.GET
 
 class Navigator {
 
-  def nextPage(page: Page, draftId: String, userAnswers: ReadableUserAnswers)(using config: FrontendAppConfig
-  ): Call = routes(draftId)(using config)(page)(userAnswers)
+  def nextPage(page: Page, draftId: String, userAnswers: ReadableUserAnswers)(using config: FrontendAppConfig): Call =
+    routes(draftId)(using config)(page)(userAnswers)
 
-  private def routes(draftId: String)(using config: FrontendAppConfig
+  private def routes(draftId: String)(using
+    config: FrontendAppConfig
   ): PartialFunction[Page, ReadableUserAnswers => Call] =
     simpleNavigation(draftId) orElse
       conditionalNavigation(draftId)

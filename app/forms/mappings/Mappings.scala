@@ -57,7 +57,8 @@ trait Mappings extends Formatters with Constraints {
   ): FieldMapping[Boolean] =
     of(using booleanFormatter(requiredKey, invalidKey))
 
-  protected def enumerable[A](requiredKey: String = "error.required", invalidKey: String = "error.invalid")(using ev: Enumerable[A]
+  protected def enumerable[A](requiredKey: String = "error.required", invalidKey: String = "error.invalid")(using
+    ev: Enumerable[A]
   ): FieldMapping[A] =
     of(using enumerableFormatter[A](requiredKey, invalidKey))
 

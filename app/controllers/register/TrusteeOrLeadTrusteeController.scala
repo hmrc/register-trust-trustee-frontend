@@ -17,7 +17,9 @@
 package controllers.register
 
 import config.FrontendAppConfig
-import controllers.actions.register.{DraftIdRetrievalActionProvider, RegistrationDataRequiredAction, RegistrationIdentifierAction}
+import controllers.actions.register.{
+  DraftIdRetrievalActionProvider, RegistrationDataRequiredAction, RegistrationIdentifierAction
+}
 import controllers.filters.IndexActionFilterProvider
 import forms.TrusteeOrLeadTrusteeFormProvider
 import models.core.pages.TrusteeOrLeadTrustee.Trustee
@@ -88,7 +90,9 @@ class TrusteeOrLeadTrusteeController @Inject() (
           request.userAnswers.set(TrusteeOrLeadTrusteePage(index), Trustee) match {
             case Success(updatedAnswers) =>
               registrationsRepository.set(updatedAnswers).map { _ =>
-                Redirect(navigator.nextPage(TrusteeOrLeadTrusteePage(index), draftId, updatedAnswers)(using frontendAppConfig))
+                Redirect(
+                  navigator.nextPage(TrusteeOrLeadTrusteePage(index), draftId, updatedAnswers)(using frontendAppConfig)
+                )
               }
             case Failure(_)              =>
               logger.error("[TrusteeOrLeadTrusteeController][onPageLoad] Error while storing user answers")
@@ -111,7 +115,9 @@ class TrusteeOrLeadTrusteeController @Inject() (
           request.userAnswers.set(TrusteeOrLeadTrusteePage(index), value) match {
             case Success(updatedAnswers) =>
               registrationsRepository.set(updatedAnswers).map { _ =>
-                Redirect(navigator.nextPage(TrusteeOrLeadTrusteePage(index), draftId, updatedAnswers)(using frontendAppConfig))
+                Redirect(
+                  navigator.nextPage(TrusteeOrLeadTrusteePage(index), draftId, updatedAnswers)(using frontendAppConfig)
+                )
               }
             case Failure(_)              =>
               logger.error("[TrusteeOrLeadTrusteeController][onSubmit] Error while storing user answers")

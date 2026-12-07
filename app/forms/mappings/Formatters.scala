@@ -147,7 +147,8 @@ trait Formatters {
         baseFormatter.unbind(key, value.toString)
     }
 
-  private[mappings] def enumerableFormatter[A](requiredKey: String, invalidKey: String)(using ev: Enumerable[A]
+  private[mappings] def enumerableFormatter[A](requiredKey: String, invalidKey: String)(using
+    ev: Enumerable[A]
   ): Formatter[A] =
     new Formatter[A] {
 

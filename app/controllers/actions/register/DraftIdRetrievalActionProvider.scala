@@ -50,16 +50,18 @@ class DraftIdDataRetrievalAction(
   override protected def transform[A](request: IdentifierRequest[A]): Future[OptionalRegistrationDataRequest[A]] = {
     given hc: HeaderCarrier = HeaderCarrierConverter.fromRequestAndSession(request, request.session)
 
-    registrationsRepository.get(draftId)(using hc).map { userAnswers =>
-      OptionalRegistrationDataRequest(
-        request.request,
-        request.identifier,
-        userAnswers,
-        request.affinityGroup,
-        request.enrolments,
-        request.agentARN
-      )
-    }(using executionContext)
+    registrationsRepository
+      .get(draftId)(using hc)
+      .map { userAnswers =>
+        OptionalRegistrationDataRequest(
+          request.request,
+          request.identifier,
+          userAnswers,
+          request.affinityGroup,
+          request.enrolments,
+          request.agentARN
+        )
+      }(using executionContext)
   }
 
 }

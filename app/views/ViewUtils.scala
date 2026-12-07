@@ -47,7 +47,8 @@ object ViewUtils {
         }
     }
 
-  def mapRadioOptionsToRadioItems(field: Field, inputs: Seq[RadioOption], disabled: Boolean = false)(using messages: Messages
+  def mapRadioOptionsToRadioItems(field: Field, inputs: Seq[RadioOption], disabled: Boolean = false)(using
+    messages: Messages
   ): Seq[RadioItem] =
     inputs.map { a =>
       val checked: Boolean = field.value.contains(a.value)

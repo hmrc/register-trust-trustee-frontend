@@ -76,7 +76,9 @@ class TrusteeDetailsChoiceController @Inject() (
           request.userAnswers.set(TrusteeDetailsChoicePage(index), value) match {
             case Success(updatedAnswers) =>
               registrationsRepository.set(updatedAnswers).map { _ =>
-                Redirect(navigator.nextPage(TrusteeDetailsChoicePage(index), draftId, updatedAnswers)(using frontendAppConfig))
+                Redirect(
+                  navigator.nextPage(TrusteeDetailsChoicePage(index), draftId, updatedAnswers)(using frontendAppConfig)
+                )
               }
             case Failure(_)              =>
               logger.error("[TrusteeDetailsChoiceController][onSubmit] Error while storing user answers")

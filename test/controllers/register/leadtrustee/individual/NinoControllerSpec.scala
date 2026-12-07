@@ -152,8 +152,8 @@ class NinoControllerSpec extends SpecBase with IndexValidation with BeforeAndAft
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form.fill(validAnswer), fakeDraftId, index, trusteeName.toString, readOnly = false)(
-          using request,
+        view(form.fill(validAnswer), fakeDraftId, index, trusteeName.toString, readOnly = false)(using
+          request,
           messages
         ).toString
 

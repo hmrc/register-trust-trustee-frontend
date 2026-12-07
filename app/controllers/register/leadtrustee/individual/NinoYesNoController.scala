@@ -82,7 +82,9 @@ class NinoYesNoController @Inject() (
           request.userAnswers.set(TrusteeNinoYesNoPage(index), value) match {
             case Success(updatedAnswers) =>
               registrationsRepository.set(updatedAnswers).map { _ =>
-                Redirect(navigator.nextPage(TrusteeNinoYesNoPage(index), draftId, updatedAnswers)(using frontendAppConfig))
+                Redirect(
+                  navigator.nextPage(TrusteeNinoYesNoPage(index), draftId, updatedAnswers)(using frontendAppConfig)
+                )
               }
             case Failure(_)              =>
               logger.error("[NinoYesNoController][onSubmit] Error while storing user answers")

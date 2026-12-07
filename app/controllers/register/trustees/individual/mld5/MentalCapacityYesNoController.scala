@@ -72,7 +72,9 @@ class MentalCapacityYesNoController @Inject() (
             request.userAnswers.set(MentalCapacityYesNoPage(index), value) match {
               case Success(updatedAnswers) =>
                 repository.set(updatedAnswers).map { _ =>
-                  Redirect(navigator.nextPage(MentalCapacityYesNoPage(index), draftId, updatedAnswers)(using frontendAppConfig))
+                  Redirect(
+                    navigator.nextPage(MentalCapacityYesNoPage(index), draftId, updatedAnswers)(using frontendAppConfig)
+                  )
                 }
               case Failure(_)              =>
                 logger.error("[MentalCapacityYesNoController][onSubmit] Error while storing user answers")

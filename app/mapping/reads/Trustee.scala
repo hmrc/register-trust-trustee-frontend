@@ -40,7 +40,8 @@ trait LeadTrustee extends Trustee {
 object Trustee {
 
   given reads: Reads[Trustee] =
-    TrusteeIndividual.reads.widen[Trustee]
+    TrusteeIndividual.reads
+      .widen[Trustee]
       .orElse(LeadTrusteeIndividual.reads.widen[Trustee])
       .orElse(TrusteeOrganisation.reads.widen[Trustee])
       .orElse(LeadTrusteeOrganisation.reads.widen[Trustee])
