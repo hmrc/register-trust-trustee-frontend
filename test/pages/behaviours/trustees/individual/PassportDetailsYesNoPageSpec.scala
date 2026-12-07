@@ -20,9 +20,7 @@ import models.UserAnswers
 import models.registration.pages.PassportOrIdCardDetails
 import org.scalacheck.Arbitrary.arbitrary
 import pages.behaviours.PageBehaviours
-import pages.register.trustees.individual.{
-  IDCardDetailsPage, IDCardDetailsYesNoPage, PassportDetailsPage, PassportDetailsYesNoPage
-}
+import pages.register.trustees.individual.{IDCardDetailsPage, IDCardDetailsYesNoPage, PassportDetailsPage, PassportDetailsYesNoPage}
 
 import java.time.LocalDate
 

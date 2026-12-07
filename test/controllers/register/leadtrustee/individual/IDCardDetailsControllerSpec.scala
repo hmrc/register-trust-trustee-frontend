@@ -26,7 +26,7 @@ import pages.register.leadtrustee.individual.{IDCardDetailsPage, TrusteesNamePag
 import play.api.data.Form
 import play.api.inject.bind
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import utils.InputOption
 import utils.countryOptions.CountryOptions
 import views.html.register.leadtrustee.individual.IDCardDetailsView
@@ -67,7 +67,7 @@ class IDCardDetailsControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form, countryOptions, fakeDraftId, index, trusteeName.toString)(request, messages).toString
+        view(form, countryOptions, fakeDraftId, index, trusteeName.toString)(using request, messages).toString
 
       application.stop()
     }
@@ -94,7 +94,7 @@ class IDCardDetailsControllerSpec extends SpecBase {
 
       contentAsString(result) mustEqual
         view(form.fill(cardDetails), countryOptions, fakeDraftId, index, trusteeName.toString)(
-          request,
+          using request,
           messages
         ).toString
 
@@ -159,7 +159,7 @@ class IDCardDetailsControllerSpec extends SpecBase {
       status(result) mustEqual BAD_REQUEST
 
       contentAsString(result) mustEqual
-        view(boundForm, countryOptions, fakeDraftId, index, trusteeName.toString)(request, messages).toString
+        view(boundForm, countryOptions, fakeDraftId, index, trusteeName.toString)(using request, messages).toString
 
       application.stop()
     }

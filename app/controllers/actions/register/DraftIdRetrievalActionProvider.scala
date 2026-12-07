@@ -16,13 +16,13 @@
 
 package controllers.actions.register
 
-import javax.inject.Inject
 import models.requests.{IdentifierRequest, OptionalRegistrationDataRequest}
 import play.api.mvc.ActionTransformer
 import repositories.RegistrationsRepository
 import uk.gov.hmrc.http.HeaderCarrier
 import uk.gov.hmrc.play.http.HeaderCarrierConverter
 
+import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class DraftIdDataRetrievalActionProviderImpl @Inject() (
@@ -44,13 +44,13 @@ trait DraftIdRetrievalActionProvider {
 class DraftIdDataRetrievalAction(
   draftId: String,
   registrationsRepository: RegistrationsRepository,
-  implicit protected val executionContext: ExecutionContext
+  override protected val executionContext: ExecutionContext
 ) extends ActionTransformer[IdentifierRequest, OptionalRegistrationDataRequest] {
 
   override protected def transform[A](request: IdentifierRequest[A]): Future[OptionalRegistrationDataRequest[A]] = {
-    implicit val hc: HeaderCarrier = HeaderCarrierConverter.fromRequestAndSession(request, request.session)
+    given hc: HeaderCarrier = HeaderCarrierConverter.fromRequestAndSession(request, request.session)
 
-    registrationsRepository.get(draftId).map { userAnswers =>
+    registrationsRepository.get(draftId)(using hc).map { userAnswers =>
       OptionalRegistrationDataRequest(
         request.request,
         request.identifier,
@@ -59,7 +59,7 @@ class DraftIdDataRetrievalAction(
         request.enrolments,
         request.agentARN
       )
-    }
+    }(using executionContext)
   }
 
 }

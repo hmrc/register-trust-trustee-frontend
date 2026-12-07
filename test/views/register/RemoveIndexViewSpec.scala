@@ -34,8 +34,8 @@ class RemoveIndexViewSpec extends YesNoViewBehaviours {
 
     val view = viewFor[RemoveIndexView](Some(emptyUserAnswers))
 
-    def applyView(form: Form[_]): HtmlFormat.Appendable =
-      view.apply(form, fakeDraftId, index, fakeName, prefix)(fakeRequest, messages)
+    def applyView(form: Form[?]): HtmlFormat.Appendable =
+      view.apply(form, fakeDraftId, index, fakeName, prefix)(using fakeRequest, messages)
 
     behave like normalPage(applyView(form), prefix)
 

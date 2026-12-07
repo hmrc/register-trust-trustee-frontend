@@ -14,7 +14,7 @@
  * limitations under the License.
  *@
 
-@import controllers.register.trustees.individual.mld5.routes._
+@import controllers.register.trustees.individual.mld5.routes.*
 @import views.html.components.{ErrorSummary, SubmitButton, InputYesNoDontKnow, BulletList, Heading}
 
 @this(
@@ -27,7 +27,7 @@
     heading: Heading
 )
 
-@(form: Form[_], draftId: String, index: Int, name: String)(implicit request: Request[_], messages: Messages)
+@(form: Form[?], draftId: String, index: Int, name: String)(using request: Request[?], messages: Messages)
 
 @content = {
     <p>@messages("trustee.individual.5mld.mentalCapacityYesNo.p1")</p>

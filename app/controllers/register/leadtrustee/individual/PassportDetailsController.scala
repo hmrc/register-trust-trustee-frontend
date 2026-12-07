@@ -18,11 +18,9 @@ package controllers.register.leadtrustee.individual
 
 import config.FrontendAppConfig
 import config.annotations.LeadTrusteeIndividual
-import controllers.actions._
+import controllers.actions.*
 import controllers.actions.register.leadtrustee.individual.NameRequiredActionImpl
 import forms.PassportOrIdCardFormProvider
-
-import javax.inject.Inject
 import navigation.Navigator
 import pages.register.leadtrustee.individual.PassportDetailsPage
 import play.api.Logging
@@ -35,12 +33,13 @@ import utils.countryOptions.CountryOptions
 import views.html.InternalServerErrorPageView
 import views.html.register.leadtrustee.individual.PassportDetailsView
 
+import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 import scala.util.{Failure, Success}
 
 class PassportDetailsController @Inject() (
   override val messagesApi: MessagesApi,
-  implicit val frontendAppConfig: FrontendAppConfig,
+  frontendAppConfig: FrontendAppConfig,
   registrationsRepository: RegistrationsRepository,
   @LeadTrusteeIndividual navigator: Navigator,
   standardActionSets: StandardActionSets,
@@ -50,7 +49,7 @@ class PassportDetailsController @Inject() (
   view: PassportDetailsView,
   val countryOptions: CountryOptions,
   errorPageView: InternalServerErrorPageView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport with Logging {
 
   private val form = formProvider("leadTrustee.individual.passportDetails")
@@ -71,7 +70,7 @@ class PassportDetailsController @Inject() (
     form
       .bindFromRequest()
       .fold(
-        (formWithErrors: Form[_]) =>
+        (formWithErrors: Form[?]) =>
           Future.successful(
             BadRequest(view(formWithErrors, countryOptions.options(), draftId, index, request.trusteeName))
           ),
@@ -79,7 +78,7 @@ class PassportDetailsController @Inject() (
           request.userAnswers.set(PassportDetailsPage(index), value) match {
             case Success(updatedAnswers) =>
               registrationsRepository.set(updatedAnswers).map { _ =>
-                Redirect(navigator.nextPage(PassportDetailsPage(index), draftId, updatedAnswers))
+                Redirect(navigator.nextPage(PassportDetailsPage(index), draftId, updatedAnswers)(using frontendAppConfig))
               }
             case Failure(_)              =>
               logger.error("[PassportDetailsController][onSubmit] Error while storing user answers")

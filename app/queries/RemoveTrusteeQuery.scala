@@ -21,5 +21,5 @@ import sections.Trustees
 
 final case class RemoveTrusteeQuery(index: Int) extends Settable[Boolean] {
 
-  override def path: JsPath = JsPath \ Trustees \ index
+  override def path: JsPath = Trustees.path \ index
 }

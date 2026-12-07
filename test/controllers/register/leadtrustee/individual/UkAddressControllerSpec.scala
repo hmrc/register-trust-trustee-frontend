@@ -27,7 +27,7 @@ import pages.register.leadtrustee.individual.{TrusteesNamePage, UkAddressPage}
 import play.api.data.Form
 import play.api.inject.bind
 import play.api.test.FakeRequest
-import play.api.test.Helpers.{route, _}
+import play.api.test.Helpers.{route, *}
 import views.html.register.leadtrustee.individual.UkAddressView
 
 class UkAddressControllerSpec extends SpecBase with IndexValidation {
@@ -58,7 +58,7 @@ class UkAddressControllerSpec extends SpecBase with IndexValidation {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form, fakeName.toString, index, fakeDraftId)(request, messages).toString
+        view(form, fakeName.toString, index, fakeDraftId)(using request, messages).toString
 
       application.stop()
     }
@@ -81,7 +81,7 @@ class UkAddressControllerSpec extends SpecBase with IndexValidation {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form.fill(validAnswer), fakeName.toString, index, fakeDraftId)(request, messages).toString
+        view(form.fill(validAnswer), fakeName.toString, index, fakeDraftId)(using request, messages).toString
 
       application.stop()
     }
@@ -131,7 +131,7 @@ class UkAddressControllerSpec extends SpecBase with IndexValidation {
       status(result) mustEqual BAD_REQUEST
 
       contentAsString(result) mustEqual
-        view(boundForm, fakeName.toString, index, fakeDraftId)(request, messages).toString
+        view(boundForm, fakeName.toString, index, fakeDraftId)(using request, messages).toString
 
       application.stop()
     }

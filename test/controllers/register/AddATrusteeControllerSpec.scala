@@ -22,25 +22,25 @@ import controllers.register.trustees.individual.routes.CheckDetailsController
 import forms.{AddATrusteeFormProvider, YesNoFormProvider}
 import generators.ModelGenerators
 import models.Status.Completed
-import models.core.pages.TrusteeOrLeadTrustee._
+import models.core.pages.TrusteeOrLeadTrustee.*
 import models.core.pages.{FullName, IndividualOrBusiness}
 import models.registration.pages.AddATrustee
 import models.registration.pages.AddATrustee.{NoComplete, YesNow}
 import models.{Status, TaskStatus, UserAnswers}
-import org.mockito.{ArgumentCaptor, Mockito}
-import org.mockito.ArgumentMatchers.{any, eq => eqTo}
+import org.mockito.ArgumentMatchers.{any, eq as eqTo}
 import org.mockito.Mockito.{reset, verify, when}
+import org.mockito.{ArgumentCaptor, Mockito}
 import org.scalacheck.Arbitrary.arbitrary
 import org.scalatest.BeforeAndAfterEach
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import pages.entitystatus.TrusteeStatus
-import pages.register.leadtrustee.{individual => ltind}
+import pages.register.leadtrustee.individual as ltind
 import pages.register.trustees.individual.NamePage
 import pages.register.{AddATrusteePage, TrusteeIndividualOrBusinessPage, TrusteeOrLeadTrusteePage}
 import play.api.data.Form
 import play.api.inject.bind
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import services.TrustsStoreService
 import uk.gov.hmrc.http.HttpResponse
 import utils.{AddATrusteeViewHelper, RegistrationProgress}
@@ -121,12 +121,12 @@ class AddATrusteeControllerSpec
     reset(mockRegistrationProgress)
     reset(registrationsRepository)
 
-    when(mockTrustsStoreService.updateTaskStatus(any(), any())(any(), any()))
+    when(mockTrustsStoreService.updateTaskStatus(any(), any())(using any(), any()))
       .thenReturn(Future.successful(HttpResponse(OK, "")))
 
     when(mockRegistrationProgress.trusteesStatus(any())).thenReturn(Some(Status.Completed))
 
-    when(registrationsRepository.set(any())(any(), any())).thenReturn(Future.successful(true))
+    when(registrationsRepository.set(any())(using any(), any())).thenReturn(Future.successful(true))
   }
 
   "AddATrustee Controller" when {
@@ -179,7 +179,7 @@ class AddATrusteeControllerSpec
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(yesNoForm, fakeDraftId)(request, messages).toString
+          view(yesNoForm, fakeDraftId)(using request, messages).toString
 
         application.stop()
       }
@@ -199,7 +199,7 @@ class AddATrusteeControllerSpec
 
         redirectLocation(result).value mustEqual fakeNavigator.desiredRoute.url
 
-        verify(mockTrustsStoreService).updateTaskStatus(eqTo(draftId), eqTo(TaskStatus.InProgress))(any(), any())
+        verify(mockTrustsStoreService).updateTaskStatus(eqTo(draftId), eqTo(TaskStatus.InProgress))(using any(), any())
 
         application.stop()
       }
@@ -220,7 +220,7 @@ class AddATrusteeControllerSpec
         status(result) mustEqual BAD_REQUEST
 
         contentAsString(result) mustEqual
-          view(boundForm, fakeDraftId)(request, messages).toString
+          view(boundForm, fakeDraftId)(using request, messages).toString
 
         application.stop()
       }
@@ -248,7 +248,7 @@ class AddATrusteeControllerSpec
             completeTrustees = trustee,
             isLeadTrusteeDefined = false,
             heading = "You have added 2 trustees"
-          )(request, messages).toString
+          )(using request, messages).toString
 
         application.stop()
       }
@@ -273,7 +273,7 @@ class AddATrusteeControllerSpec
 
             redirectLocation(result).value mustEqual fakeNavigator.desiredRoute.url
 
-            verify(mockTrustsStoreService).updateTaskStatus(eqTo(draftId), eqTo(TaskStatus.InProgress))(any(), any())
+            verify(mockTrustsStoreService).updateTaskStatus(eqTo(draftId), eqTo(TaskStatus.InProgress))(using any(), any())
 
             application.stop()
           }
@@ -294,7 +294,7 @@ class AddATrusteeControllerSpec
 
           redirectLocation(result).value mustEqual fakeNavigator.desiredRoute.url
 
-          verify(mockTrustsStoreService).updateTaskStatus(eqTo(draftId), eqTo(TaskStatus.Completed))(any(), any())
+          verify(mockTrustsStoreService).updateTaskStatus(eqTo(draftId), eqTo(TaskStatus.Completed))(using any(), any())
 
           application.stop()
         }
@@ -323,7 +323,7 @@ class AddATrusteeControllerSpec
             completeTrustees = trustee,
             isLeadTrusteeDefined = false,
             heading = "You have added 2 trustees"
-          )(request, messages).toString
+          )(using request, messages).toString
 
         application.stop()
       }
@@ -358,7 +358,7 @@ class AddATrusteeControllerSpec
             completeTrustees = trusteeRows.complete,
             isLeadTrusteeDefined = false,
             heading = "You have added 24 trustees"
-          )(request, messages).toString
+          )(using request, messages).toString
 
         application.stop()
       }
@@ -384,11 +384,11 @@ class AddATrusteeControllerSpec
           .url
 
         val uaCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
-        verify(registrationsRepository).set(uaCaptor.capture)(any(), any())
+        verify(registrationsRepository).set(uaCaptor.capture)(using any(), any())
         uaCaptor.getValue.get(AddATrusteePage).get                 mustBe YesNow
         uaCaptor.getValue.get(TrusteeOrLeadTrusteePage(index)).get mustBe LeadTrustee
 
-        verify(mockTrustsStoreService).updateTaskStatus(eqTo(draftId), eqTo(TaskStatus.InProgress))(any(), any())
+        verify(mockTrustsStoreService).updateTaskStatus(eqTo(draftId), eqTo(TaskStatus.InProgress))(using any(), any())
 
         application.stop()
       }
@@ -416,7 +416,7 @@ class AddATrusteeControllerSpec
             completeTrustees = trusteeRows.complete,
             isLeadTrusteeDefined = false,
             heading = "You have added 24 trustees"
-          )(request, messages).toString
+          )(using request, messages).toString
 
         application.stop()
       }
@@ -465,7 +465,7 @@ class AddATrusteeControllerSpec
             inProgressTrustees = trusteeRows.inProgress,
             completeTrustees = trusteeRows.complete,
             dynamicHeading = "You have added 25 trustees"
-          )(request, messages).toString
+          )(using request, messages).toString
 
         content must include("You cannot add another trustee as you have entered a maximum of 25.")
         content must include(
@@ -494,7 +494,7 @@ class AddATrusteeControllerSpec
 
           redirectLocation(result).value mustEqual fakeNavigator.desiredRoute.url
 
-          verify(mockTrustsStoreService).updateTaskStatus(eqTo(draftId), eqTo(TaskStatus.Completed))(any(), any())
+          verify(mockTrustsStoreService).updateTaskStatus(eqTo(draftId), eqTo(TaskStatus.Completed))(using any(), any())
           verify(mockRegistrationProgress).trusteesStatus(
             eqTo(userAnswers.set(AddATrusteePage, NoComplete).success.value)
           )
@@ -521,7 +521,7 @@ class AddATrusteeControllerSpec
 
             redirectLocation(result).value mustEqual fakeNavigator.desiredRoute.url
 
-            verify(mockTrustsStoreService).updateTaskStatus(eqTo(draftId), eqTo(TaskStatus.InProgress))(any(), any())
+            verify(mockTrustsStoreService).updateTaskStatus(eqTo(draftId), eqTo(TaskStatus.InProgress))(using any(), any())
             verify(mockRegistrationProgress).trusteesStatus(
               eqTo(userAnswers.set(AddATrusteePage, NoComplete).success.value)
             )

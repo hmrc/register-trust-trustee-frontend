@@ -26,7 +26,7 @@ import pages.register.trustees.individual.mld5.CountryOfResidencePage
 import play.api.data.Form
 import play.api.inject.bind
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import utils.InputOption
 import utils.countryOptions.CountryOptionsNonUK
 import views.html.InternalServerErrorPageView
@@ -63,7 +63,7 @@ class CountryOfResidenceControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form, countryOptions, draftId, index, trusteeName.toString)(request, messages).toString
+        view(form, countryOptions, draftId, index, trusteeName.toString)(using request, messages).toString
 
       application.stop()
     }
@@ -91,7 +91,7 @@ class CountryOfResidenceControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form.fill("Spain"), countryOptions, draftId, index, trusteeName.toString)(request, messages).toString
+        view(form.fill("Spain"), countryOptions, draftId, index, trusteeName.toString)(using request, messages).toString
 
       application.stop()
     }
@@ -146,7 +146,7 @@ class CountryOfResidenceControllerSpec extends SpecBase {
       status(result) mustEqual BAD_REQUEST
 
       contentAsString(result) mustEqual
-        view(boundForm, countryOptions, draftId, index, trusteeName.toString)(request, messages).toString
+        view(boundForm, countryOptions, draftId, index, trusteeName.toString)(using request, messages).toString
 
       application.stop()
     }
@@ -204,7 +204,7 @@ class CountryOfResidenceControllerSpec extends SpecBase {
 
       status(result) mustEqual INTERNAL_SERVER_ERROR
       contentType(result) mustBe Some("text/html")
-      contentAsString(result) mustEqual errorPage()(request, messages).toString
+      contentAsString(result) mustEqual errorPage()(using request, messages).toString
 
       application.stop()
     }

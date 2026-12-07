@@ -39,10 +39,10 @@ class DateOfBirthViewSpec extends QuestionViewBehaviours[LocalDate] {
 
       val view = viewFor[DateOfBirthView](Some(emptyUserAnswers))
 
-      def applyView(form: Form[_]): HtmlFormat.Appendable =
-        view.apply(form, fakeDraftId, index, name, readOnly = false)(fakeRequest, messages)
+      def applyView(form: Form[?]): HtmlFormat.Appendable =
+        view.apply(form, fakeDraftId, index, name, readOnly = false)(using fakeRequest, messages)
 
-      val applyViewF = (form: Form[_]) => applyView(form)
+      val applyViewF = (form: Form[?]) => applyView(form)
 
       behave like normalPage(applyView(form), messageKeyPrefix)
 
@@ -63,10 +63,10 @@ class DateOfBirthViewSpec extends QuestionViewBehaviours[LocalDate] {
 
       val view = viewFor[DateOfBirthView](Some(emptyUserAnswers))
 
-      def applyView(form: Form[_]): HtmlFormat.Appendable =
-        view.apply(form, fakeDraftId, index, name, readOnly = true)(fakeRequest, messages)
+      def applyView(form: Form[?]): HtmlFormat.Appendable =
+        view.apply(form, fakeDraftId, index, name, readOnly = true)(using fakeRequest, messages)
 
-      val applyViewF = (form: Form[_]) => applyView(form)
+      val applyViewF = (form: Form[?]) => applyView(form)
 
       behave like normalPage(applyView(form), messageKeyPrefix)
 

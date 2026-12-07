@@ -25,8 +25,7 @@ import scala.concurrent.{ExecutionContext, Future}
 
 class TrustsStoreService @Inject() (trustsStoreConnector: TrustsStoreConnector) {
 
-  def updateTaskStatus(draftId: String, taskStatus: TaskStatus)(implicit
-    hc: HeaderCarrier,
+  def updateTaskStatus(draftId: String, taskStatus: TaskStatus)(using hc: HeaderCarrier,
     ec: ExecutionContext
   ): Future[HttpResponse] =
     trustsStoreConnector.updateTaskStatus(draftId, taskStatus)

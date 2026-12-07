@@ -19,12 +19,12 @@ package controllers.register
 import base.SpecBase
 import forms.TrusteeOrLeadTrusteeFormProvider
 import models.core.pages.TrusteeOrLeadTrustee
-import models.core.pages.TrusteeOrLeadTrustee._
+import models.core.pages.TrusteeOrLeadTrustee.*
 import org.scalacheck.Arbitrary.arbitrary
 import pages.register.TrusteeOrLeadTrusteePage
 import play.api.mvc.{AnyContentAsEmpty, AnyContentAsFormUrlEncoded}
 import play.api.test.FakeRequest
-import play.api.test.Helpers.{route, _}
+import play.api.test.Helpers.{route, *}
 import views.html.register.TrusteeOrLeadTrusteeView
 
 class TrusteeOrLeadTrusteeControllerSpec extends SpecBase with IndexValidation {
@@ -52,7 +52,7 @@ class TrusteeOrLeadTrusteeControllerSpec extends SpecBase with IndexValidation {
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(form, fakeDraftId, index)(request, messages).toString
+          view(form, fakeDraftId, index)(using request, messages).toString
 
         application.stop()
       }
@@ -98,7 +98,7 @@ class TrusteeOrLeadTrusteeControllerSpec extends SpecBase with IndexValidation {
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(form.fill(LeadTrustee), fakeDraftId, index)(request, messages).toString
+          view(form.fill(LeadTrustee), fakeDraftId, index)(using request, messages).toString
 
         application.stop()
       }
@@ -140,7 +140,7 @@ class TrusteeOrLeadTrusteeControllerSpec extends SpecBase with IndexValidation {
       status(result) mustEqual BAD_REQUEST
 
       contentAsString(result) mustEqual
-        view(boundForm, fakeDraftId, index)(request, messages).toString
+        view(boundForm, fakeDraftId, index)(using request, messages).toString
 
       application.stop()
     }

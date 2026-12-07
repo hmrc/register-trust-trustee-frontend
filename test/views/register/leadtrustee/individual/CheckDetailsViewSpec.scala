@@ -31,7 +31,7 @@ class CheckDetailsViewSpec extends ViewBehaviours {
   "CheckDetails view" must {
 
     def applyView(): HtmlFormat.Appendable =
-      view.apply(AnswerSection(None, Seq()), fakeDraftId, index)(fakeRequest, messages)
+      view.apply(AnswerSection(None, Seq()), fakeDraftId, index)(using fakeRequest, messages)
 
     behave like normalPage(applyView(), messageKeyPrefix)
 
@@ -54,7 +54,7 @@ class CheckDetailsViewSpec extends ViewBehaviours {
         )
       )
 
-      val doc = asDocument(view(verifiedAnswerSection, fakeDraftId, index)(fakeRequest, messages))
+      val doc = asDocument(view(verifiedAnswerSection, fakeDraftId, index)(using fakeRequest, messages))
 
       assertContainsText(doc, messages("site.verified"))
       assertContainsText(doc, messages("leadTrustee.individual.ninoYesNo.checkYourAnswersLabel", "Name"))
@@ -67,7 +67,7 @@ class CheckDetailsViewSpec extends ViewBehaviours {
         Seq(AnswerRow("leadTrustee.individual.ninoYesNo.checkYourAnswersLabel", Html("Answer"), None, "Name"))
       )
 
-      val doc = asDocument(view(verifiedAnswerSection, fakeDraftId, index)(fakeRequest, messages))
+      val doc = asDocument(view(verifiedAnswerSection, fakeDraftId, index)(using fakeRequest, messages))
 
       assertDoesNotContainText(doc, messages("site.verified"))
       assertContainsText(doc, messages("leadTrustee.individual.ninoYesNo.checkYourAnswersLabel", "Name"))

@@ -14,7 +14,7 @@
  * limitations under the License.
  *@
 
-@import controllers.register.routes._
+@import controllers.register.routes.*
 @import viewmodels.AddRow
 @import views.html.components.{Heading, SubmitButton, AddToList}
 
@@ -31,7 +31,7 @@
     inProgressTrustees: Seq[AddRow],
     completeTrustees: Seq[AddRow],
     dynamicHeading: String
-)(implicit request: Request[_], messages: Messages)
+)(using request: Request[?], messages: Messages)
 
 @main_template(
     title = dynamicHeading,
@@ -42,9 +42,9 @@
 
         @heading(dynamicHeading)
 
-        @addToList(inProgressTrustees, "inprogress", "trustee")
+        @addToList(inProgressTrustees, "inprogress")
 
-        @addToList(completeTrustees, "complete", "trustee")
+        @addToList(completeTrustees, "complete")
 
         <div class="govuk-inset-text">
             <ul class="govuk-list">

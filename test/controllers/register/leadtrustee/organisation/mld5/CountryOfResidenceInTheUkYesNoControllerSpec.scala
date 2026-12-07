@@ -25,7 +25,7 @@ import pages.register.leadtrustee.organisation.mld5.CountryOfResidenceInTheUkYes
 import play.api.data.Form
 import play.api.inject.bind
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import views.html.InternalServerErrorPageView
 import views.html.register.leadtrustee.organisation.mld5.CountryOfResidenceInTheUkYesNoView
 
@@ -62,7 +62,7 @@ class CountryOfResidenceInTheUkYesNoControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form, draftId, index, trustName)(request, messages).toString
+        view(form, draftId, index, trustName)(using request, messages).toString
 
       application.stop()
     }
@@ -88,7 +88,7 @@ class CountryOfResidenceInTheUkYesNoControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form.fill(true), draftId, index, trustName)(request, messages).toString
+        view(form.fill(true), draftId, index, trustName)(using request, messages).toString
 
       application.stop()
     }
@@ -141,7 +141,7 @@ class CountryOfResidenceInTheUkYesNoControllerSpec extends SpecBase {
       status(result) mustEqual BAD_REQUEST
 
       contentAsString(result) mustEqual
-        view(boundForm, draftId, index, trustName)(request, messages).toString
+        view(boundForm, draftId, index, trustName)(using request, messages).toString
 
       application.stop()
     }
@@ -199,7 +199,7 @@ class CountryOfResidenceInTheUkYesNoControllerSpec extends SpecBase {
 
       status(result) mustEqual INTERNAL_SERVER_ERROR
       contentType(result) mustBe Some("text/html")
-      contentAsString(result) mustEqual errorPage()(request, messages).toString
+      contentAsString(result) mustEqual errorPage()(using request, messages).toString
 
       application.stop()
     }

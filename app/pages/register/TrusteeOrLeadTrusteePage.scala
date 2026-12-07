@@ -18,7 +18,7 @@ package pages.register
 
 import models.UserAnswers
 import models.core.pages.TrusteeOrLeadTrustee
-import models.core.pages.TrusteeOrLeadTrustee._
+import models.core.pages.TrusteeOrLeadTrustee.*
 import pages.QuestionPage
 import pages.entitystatus.TrusteeStatus
 import play.api.libs.json.JsPath

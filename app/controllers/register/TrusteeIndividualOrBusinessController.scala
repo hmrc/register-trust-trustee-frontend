@@ -17,10 +17,8 @@
 package controllers.register
 
 import config.FrontendAppConfig
-import controllers.actions._
-import controllers.actions.register.{
-  DraftIdRetrievalActionProvider, RegistrationDataRequiredAction, RegistrationIdentifierAction
-}
+import controllers.actions.*
+import controllers.actions.register.{DraftIdRetrievalActionProvider, RegistrationDataRequiredAction, RegistrationIdentifierAction}
 import controllers.filters.IndexActionFilterProvider
 import forms.IndividualOrBusinessFormProvider
 import models.Enumerable
@@ -44,7 +42,7 @@ import scala.util.{Failure, Success}
 
 class TrusteeIndividualOrBusinessController @Inject() (
   override val messagesApi: MessagesApi,
-  implicit val frontendAppConfig: FrontendAppConfig,
+  frontendAppConfig: FrontendAppConfig,
   registrationsRepository: RegistrationsRepository,
   navigator: Navigator,
   identify: RegistrationIdentifierAction,
@@ -56,7 +54,7 @@ class TrusteeIndividualOrBusinessController @Inject() (
   val controllerComponents: MessagesControllerComponents,
   view: TrusteeIndividualOrBusinessView,
   errorPageView: InternalServerErrorPageView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with Logging with I18nSupport with Enumerable.Implicits {
 
   private def actions(index: Int, draftId: String): ActionBuilder[RegistrationDataRequest, AnyContent] =
@@ -87,14 +85,14 @@ class TrusteeIndividualOrBusinessController @Inject() (
     form
       .bindFromRequest()
       .fold(
-        (formWithErrors: Form[_]) =>
+        (formWithErrors: Form[?]) =>
           Future
             .successful(BadRequest(view(formWithErrors, draftId, index, heading(index), isLeadTrusteeMatched(index)))),
         value =>
           request.userAnswers.set(TrusteeIndividualOrBusinessPage(index), value) match {
             case Success(updatedAnswers) =>
               registrationsRepository.set(updatedAnswers).map { _ =>
-                Redirect(navigator.nextPage(TrusteeIndividualOrBusinessPage(index), draftId, updatedAnswers))
+                Redirect(navigator.nextPage(TrusteeIndividualOrBusinessPage(index), draftId, updatedAnswers)(using frontendAppConfig))
               }
             case Failure(_)              =>
               logger.error("[TrusteeIndividualOrBusinessController][onSubmit] Error while storing user answers")
@@ -103,18 +101,18 @@ class TrusteeIndividualOrBusinessController @Inject() (
       )
   }
 
-  private def heading(index: Int)(implicit request: RegistrationDataRequest[AnyContent]): String = {
+  private def heading(index: Int)(using request: RegistrationDataRequest[AnyContent]): String = {
     val prefix = messagePrefix(index)
     Messages(s"$prefix.heading")
   }
 
-  private def messagePrefix(index: Int)(implicit request: RegistrationDataRequest[AnyContent]): String = {
+  private def messagePrefix(index: Int)(using request: RegistrationDataRequest[AnyContent]): String = {
     val isLead = request.userAnswers.get(TrusteeOrLeadTrusteePage(index)).contains(LeadTrustee)
     val prefix = if (isLead) "leadTrustee" else "trustee"
     s"$prefix.individualOrBusiness"
   }
 
-  private def isLeadTrusteeMatched(index: Int)(implicit request: RegistrationDataRequest[_]) =
+  private def isLeadTrusteeMatched(index: Int)(using request: RegistrationDataRequest[?]) =
     request.userAnswers.isLeadTrusteeMatched(index)
 
 }

@@ -21,8 +21,6 @@ import config.annotations.LeadTrusteeOrganisation
 import controllers.actions.StandardActionSets
 import controllers.actions.register.leadtrustee.organisation.NameRequiredActionImpl
 import forms.EmailAddressFormProvider
-
-import javax.inject.Inject
 import navigation.Navigator
 import pages.register.leadtrustee.organisation.EmailAddressPage
 import play.api.Logging
@@ -34,12 +32,13 @@ import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
 import views.html.InternalServerErrorPageView
 import views.html.register.leadtrustee.organisation.EmailAddressView
 
+import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 import scala.util.{Failure, Success}
 
 class EmailAddressController @Inject() (
   val controllerComponents: MessagesControllerComponents,
-  implicit val frontendAppConfig: FrontendAppConfig,
+  frontendAppConfig: FrontendAppConfig,
   registrationsRepository: RegistrationsRepository,
   @LeadTrusteeOrganisation navigator: Navigator,
   standardActionSets: StandardActionSets,
@@ -47,7 +46,7 @@ class EmailAddressController @Inject() (
   formProvider: EmailAddressFormProvider,
   view: EmailAddressView,
   errorPageView: InternalServerErrorPageView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport with Logging {
 
   private def actions(index: Int, draftId: String) =
@@ -73,7 +72,7 @@ class EmailAddressController @Inject() (
           request.userAnswers.set(EmailAddressPage(index), value) match {
             case Success(updatedAnswers) =>
               registrationsRepository.set(updatedAnswers).map { _ =>
-                Redirect(navigator.nextPage(EmailAddressPage(index), draftId, updatedAnswers))
+                Redirect(navigator.nextPage(EmailAddressPage(index), draftId, updatedAnswers)(using frontendAppConfig))
               }
             case Failure(_)              =>
               logger.error("[EmailAddressController][onSubmit] Error while storing user answers")

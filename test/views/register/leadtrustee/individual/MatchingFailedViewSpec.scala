@@ -38,7 +38,7 @@ class MatchingFailedViewSpec extends ViewBehaviours {
           index,
           numberOfFailedAttempts,
           frontendAppConfig.maxMatchingAttempts - numberOfFailedAttempts
-        )(fakeRequest, messages)
+        )(using fakeRequest, messages)
 
       behave like normalPage(applyView, prefix)
 
@@ -71,7 +71,7 @@ class MatchingFailedViewSpec extends ViewBehaviours {
           index,
           numberOfFailedAttempts,
           frontendAppConfig.maxMatchingAttempts - numberOfFailedAttempts
-        )(fakeRequest, messages)
+        )(using fakeRequest, messages)
 
       behave like normalPage(applyView, prefix)
 

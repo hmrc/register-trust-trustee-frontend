@@ -17,10 +17,10 @@
 package mapping.reads
 
 import models.YesNoDontKnow
+import models.core.pages.*
 import models.core.pages.TrusteeOrLeadTrustee.LeadTrustee
-import models.core.pages._
-import play.api.libs.functional.syntax._
-import play.api.libs.json._
+import play.api.libs.functional.syntax.*
+import play.api.libs.json.*
 
 import scala.reflect.{ClassTag, classTag}
 
@@ -29,7 +29,7 @@ abstract class TrusteeReads[A: ClassTag] {
   val isLeadTrustee: Boolean
   val individualOrBusiness: IndividualOrBusiness
 
-  implicit lazy val reads: Reads[A] = (
+  given reads: Reads[A] = (
     isLeadReads and
       (__ \ "individualOrBusiness").read[IndividualOrBusiness]
   )((_, _))
@@ -78,7 +78,7 @@ abstract class TrusteeReads[A: ClassTag] {
     }
   }
 
-  def yesNoReads[T](yesNoPath: String, valuePath: String)(implicit reads: Reads[T]): Reads[Option[T]] =
+  def yesNoReads[T](yesNoPath: String, valuePath: String)(using reads: Reads[T]): Reads[Option[T]] =
     ((__ \ yesNoPath).readNullable[Boolean] and
       (__ \ valuePath).readNullable[T])((_, _)).flatMap[Option[T]] {
       case (Some(true), x @ Some(_))          =>
@@ -92,7 +92,7 @@ abstract class TrusteeReads[A: ClassTag] {
   def readMentalCapacity: Reads[Option[YesNoDontKnow]] =
     (__ \ Symbol("mentalCapacityYesNo"))
       .readNullable[Boolean]
-      .flatMap[Option[YesNoDontKnow]] { x: Option[Boolean] =>
+      .flatMap[Option[YesNoDontKnow]] { (x: Option[Boolean]) =>
         Reads(_ => JsSuccess(YesNoDontKnow.fromBoolean(x)))
       }
       .orElse {

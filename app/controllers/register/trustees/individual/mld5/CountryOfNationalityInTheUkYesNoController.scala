@@ -18,28 +18,27 @@ package controllers.register.trustees.individual.mld5
 
 import config.FrontendAppConfig
 import config.annotations.TrusteeIndividual
-import controllers.actions._
+import controllers.actions.*
 import controllers.actions.register.trustees.individual.NameRequiredActionImpl
 import forms.YesNoFormProvider
-
-import javax.inject.Inject
 import navigation.Navigator
 import pages.register.trustees.individual.mld5.CountryOfNationalityInTheUkYesNoPage
 import play.api.Logging
 import play.api.data.Form
-import play.api.i18n._
-import play.api.mvc._
+import play.api.i18n.*
+import play.api.mvc.*
 import repositories.RegistrationsRepository
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
 import views.html.InternalServerErrorPageView
 import views.html.register.trustees.individual.mld5.CountryOfNationalityInTheUkYesNoView
 
+import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 import scala.util.{Failure, Success}
 
 class CountryOfNationalityInTheUkYesNoController @Inject() (
   val controllerComponents: MessagesControllerComponents,
-  implicit val frontendAppConfig: FrontendAppConfig,
+  frontendAppConfig: FrontendAppConfig,
   @TrusteeIndividual navigator: Navigator,
   standardActionSets: StandardActionSets,
   formProvider: YesNoFormProvider,
@@ -47,7 +46,7 @@ class CountryOfNationalityInTheUkYesNoController @Inject() (
   repository: RegistrationsRepository,
   nameAction: NameRequiredActionImpl,
   errorPageView: InternalServerErrorPageView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport with Logging {
 
   private val form: Form[Boolean] = formProvider.withPrefix("trustee.individual.5mld.countryOfNationalityInTheUkYesNo")
@@ -72,7 +71,7 @@ class CountryOfNationalityInTheUkYesNoController @Inject() (
             request.userAnswers.set(CountryOfNationalityInTheUkYesNoPage(index), value) match {
               case Success(updatedAnswers) =>
                 repository.set(updatedAnswers).map { _ =>
-                  Redirect(navigator.nextPage(CountryOfNationalityInTheUkYesNoPage(index), draftId, updatedAnswers))
+                  Redirect(navigator.nextPage(CountryOfNationalityInTheUkYesNoPage(index), draftId, updatedAnswers)(using frontendAppConfig))
                 }
               case Failure(_)              =>
                 logger.error("[CountryOfNationalityInTheUkYesNoController][onSubmit] Error while storing user answers")

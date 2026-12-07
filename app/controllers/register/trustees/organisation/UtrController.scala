@@ -18,7 +18,7 @@ package controllers.register.trustees.organisation
 
 import config.FrontendAppConfig
 import config.annotations.TrusteeOrganisation
-import controllers.actions._
+import controllers.actions.*
 import controllers.actions.register.TrusteeNameRequest
 import controllers.actions.register.trustees.organisation.NameRequiredActionImpl
 import forms.UtrFormProvider
@@ -39,7 +39,7 @@ import scala.util.{Failure, Success}
 
 class UtrController @Inject() (
   override val messagesApi: MessagesApi,
-  implicit val frontendAppConfig: FrontendAppConfig,
+  frontendAppConfig: FrontendAppConfig,
   registrationsRepository: RegistrationsRepository,
   @TrusteeOrganisation navigator: Navigator,
   standardActionSets: StandardActionSets,
@@ -48,10 +48,10 @@ class UtrController @Inject() (
   val controllerComponents: MessagesControllerComponents,
   view: UtrView,
   errorPageView: InternalServerErrorPageView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport with Logging {
 
-  private def form(index: Int)(implicit request: TrusteeNameRequest[AnyContent]): Form[String] =
+  private def form(index: Int)(using request: TrusteeNameRequest[AnyContent]): Form[String] =
     formProvider.withConfig("trustee.organisation.utr", request.userAnswers, index)
 
   private def actions(index: Int, draftId: String): ActionBuilder[TrusteeNameRequest, AnyContent] =
@@ -70,13 +70,13 @@ class UtrController @Inject() (
     form(index)
       .bindFromRequest()
       .fold(
-        (formWithErrors: Form[_]) =>
+        (formWithErrors: Form[?]) =>
           Future.successful(BadRequest(view(formWithErrors, draftId, index, request.trusteeName))),
         value =>
           request.userAnswers.set(UtrPage(index), value) match {
             case Success(updatedAnswers) =>
               registrationsRepository.set(updatedAnswers).map { _ =>
-                Redirect(navigator.nextPage(UtrPage(index), draftId, updatedAnswers))
+                Redirect(navigator.nextPage(UtrPage(index), draftId, updatedAnswers)(using frontendAppConfig))
               }
             case Failure(_)              =>
               logger.error("[UtrController][onSubmit] Error while storing user answers")

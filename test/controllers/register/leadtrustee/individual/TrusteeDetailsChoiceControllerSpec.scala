@@ -27,7 +27,7 @@ import pages.register.leadtrustee.individual.{TrusteeDetailsChoicePage, Trustees
 import play.api.data.Form
 import play.api.inject.bind
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import views.html.register.leadtrustee.individual.TrusteeDetailsChoiceView
 
 class TrusteeDetailsChoiceControllerSpec extends SpecBase {
@@ -65,7 +65,7 @@ class TrusteeDetailsChoiceControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form, fakeDraftId, index, trusteeName.toString)(request, messages).toString
+        view(form, fakeDraftId, index, trusteeName.toString)(using request, messages).toString
 
       application.stop()
     }
@@ -88,7 +88,7 @@ class TrusteeDetailsChoiceControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form.fill(validAnswer), fakeDraftId, index, trusteeName.toString)(request, messages).toString
+        view(form.fill(validAnswer), fakeDraftId, index, trusteeName.toString)(using request, messages).toString
 
       application.stop()
     }
@@ -109,7 +109,7 @@ class TrusteeDetailsChoiceControllerSpec extends SpecBase {
       status(result) mustEqual BAD_REQUEST
 
       contentAsString(result) mustEqual
-        view(boundForm, fakeDraftId, index, trusteeName.toString)(request, messages).toString
+        view(boundForm, fakeDraftId, index, trusteeName.toString)(using request, messages).toString
 
       application.stop()
     }

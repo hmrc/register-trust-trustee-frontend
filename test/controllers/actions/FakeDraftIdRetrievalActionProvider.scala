@@ -17,27 +17,24 @@
 package controllers.actions
 
 import controllers.actions.register.{DraftIdDataRetrievalAction, DraftIdRetrievalActionProvider}
-import models.{Status, UserAnswers}
-import org.mockito.ArgumentMatchers._
-import org.mockito.Mockito.when
+import models.UserAnswers
+import org.mockito.ArgumentMatchers.*
 import org.mockito.Mockito
+import org.mockito.Mockito.when
 import repositories.RegistrationsRepository
 
 import scala.concurrent.{ExecutionContext, Future}
 
 class FakeDraftIdRetrievalActionProvider(
-  draftId: String,
-  status: Status = Status.InProgress,
-  dataToReturn: Option[UserAnswers],
-  registrationsRepository: RegistrationsRepository
+  dataToReturn: Option[UserAnswers]
 ) extends DraftIdRetrievalActionProvider {
 
-  implicit val executionContext: ExecutionContext =
+  given executionContext: ExecutionContext =
     scala.concurrent.ExecutionContext.Implicits.global
 
   val mockedRepository: RegistrationsRepository = Mockito.mock(classOf[RegistrationsRepository])
 
-  when(mockedRepository.get(any())(any())).thenReturn(Future.successful(dataToReturn))
+  when(mockedRepository.get(any())(using any())).thenReturn(Future.successful(dataToReturn))
 
   override def apply(draftId: String) = new DraftIdDataRetrievalAction(draftId, mockedRepository, executionContext)
 

@@ -18,7 +18,7 @@ package controllers.register.leadtrustee.individual
 
 import config.FrontendAppConfig
 import config.annotations.LeadTrusteeIndividual
-import controllers.actions._
+import controllers.actions.*
 import controllers.actions.register.TrusteeNameRequest
 import controllers.actions.register.leadtrustee.individual.NameRequiredActionImpl
 import forms.DetailsChoiceFormProvider
@@ -40,7 +40,7 @@ import scala.util.{Failure, Success}
 
 class TrusteeDetailsChoiceController @Inject() (
   override val messagesApi: MessagesApi,
-  implicit val frontendAppConfig: FrontendAppConfig,
+  frontendAppConfig: FrontendAppConfig,
   registrationsRepository: RegistrationsRepository,
   @LeadTrusteeIndividual navigator: Navigator,
   standardActionSets: StandardActionSets,
@@ -49,7 +49,7 @@ class TrusteeDetailsChoiceController @Inject() (
   val controllerComponents: MessagesControllerComponents,
   view: TrusteeDetailsChoiceView,
   errorPageView: InternalServerErrorPageView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport with Logging {
 
   private val form: Form[DetailsChoice] = formProvider.withPrefix("leadTrustee.individual.trusteeDetailsChoice")
@@ -70,13 +70,13 @@ class TrusteeDetailsChoiceController @Inject() (
     form
       .bindFromRequest()
       .fold(
-        (formWithErrors: Form[_]) =>
+        (formWithErrors: Form[?]) =>
           Future.successful(BadRequest(view(formWithErrors, draftId, index, request.trusteeName))),
         value =>
           request.userAnswers.set(TrusteeDetailsChoicePage(index), value) match {
             case Success(updatedAnswers) =>
               registrationsRepository.set(updatedAnswers).map { _ =>
-                Redirect(navigator.nextPage(TrusteeDetailsChoicePage(index), draftId, updatedAnswers))
+                Redirect(navigator.nextPage(TrusteeDetailsChoicePage(index), draftId, updatedAnswers)(using frontendAppConfig))
               }
             case Failure(_)              =>
               logger.error("[TrusteeDetailsChoiceController][onSubmit] Error while storing user answers")

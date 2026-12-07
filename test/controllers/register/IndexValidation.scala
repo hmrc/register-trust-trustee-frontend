@@ -25,7 +25,7 @@ import play.api.Application
 import play.api.http.Writeable
 import play.api.libs.json.{Reads, Writes}
 import play.api.mvc.Request
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import views.html.PageNotFoundView
 
 trait IndexValidation extends SpecBase with ScalaCheckPropertyChecks with Generators {
@@ -34,10 +34,10 @@ trait IndexValidation extends SpecBase with ScalaCheckPropertyChecks with Genera
     generator: Gen[A],
     createPage: Int => QuestionPage[A],
     requestForIndex: Int => Request[B]
-  )(implicit writes: Writes[A], writeable: Writeable[B], reads: Reads[A]): Unit =
+  )(using writes: Writes[A], writeable: Writeable[B], reads: Reads[A]): Unit =
 
     "return not found if a given index is out of bounds" in {
-      implicit val generatorDrivenConfig: PropertyCheckConfiguration = PropertyCheckConfiguration(
+      given generatorDrivenConfig: PropertyCheckConfiguration = PropertyCheckConfiguration(
         minSuccessful = 2
       )
 
@@ -61,7 +61,7 @@ trait IndexValidation extends SpecBase with ScalaCheckPropertyChecks with Genera
     answers: List[(A, Int)],
     application: Application,
     requestForIndex: Int => Request[B]
-  )(implicit writeable: Writeable[B]) = {
+  )(using writeable: Writeable[B]) = {
     val gen = for {
       index <- Gen.oneOf(Gen.chooseNum(answers.size + 1, answers.size + 100), Gen.chooseNum(-100, -1))
     } yield index
@@ -71,7 +71,7 @@ trait IndexValidation extends SpecBase with ScalaCheckPropertyChecks with Genera
 
       val view = application.injector.instanceOf[PageNotFoundView]
 
-      val applyView = view.apply()(requestForIndex(index), messages)
+      val applyView = view.apply()(using requestForIndex(index), messages)
       status(result) mustEqual NOT_FOUND
       contentAsString(result) mustEqual applyView.toString
     }

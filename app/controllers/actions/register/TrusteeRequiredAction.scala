@@ -16,16 +16,16 @@
 
 package controllers.actions.register
 
-import play.api.mvc.Results.Redirect
-import javax.inject.Inject
 import models.requests.RegistrationDataRequest
 import play.api.Logging
+import play.api.mvc.Results.Redirect
 import play.api.mvc.{ActionRefiner, Result}
 import sections.Trustee
 
+import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
-class TrusteeRequiredAction(index: Int, draftId: String)(implicit val executionContext: ExecutionContext)
+class TrusteeRequiredAction(index: Int, draftId: String)(override protected val executionContext: ExecutionContext)
     extends ActionRefiner[RegistrationDataRequest, RemoveIndexRequest] with Logging {
 
   override protected def refine[A](request: RegistrationDataRequest[A]): Future[Either[Result, RemoveIndexRequest[A]]] =
@@ -41,6 +41,6 @@ class TrusteeRequiredAction(index: Int, draftId: String)(implicit val executionC
 
 }
 
-class TrusteeRequiredActionImpl @Inject() (implicit val executionContext: ExecutionContext) {
-  def apply(index: Int, draftId: String): TrusteeRequiredAction = new TrusteeRequiredAction(index, draftId)
+class TrusteeRequiredActionImpl @Inject()(executionContext: ExecutionContext) {
+  def apply(index: Int, draftId: String): TrusteeRequiredAction = new TrusteeRequiredAction(index, draftId)(executionContext)
 }

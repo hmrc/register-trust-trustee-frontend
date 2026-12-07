@@ -14,7 +14,7 @@
  * limitations under the License.
  *@
 
-@import controllers.register.routes._
+@import controllers.register.routes.*
 @import models.registration.pages.AddATrustee
 @import views.html.components.{ErrorSummary, Heading, InputRadio, SubmitButton, AddToList}
 @import viewmodels.AddRow
@@ -29,13 +29,13 @@
     addToList: AddToList
 )
 
-@(form: Form[_],
+@(form: Form[?],
     onSubmit: Call,
     inProgressTrustees: Seq[AddRow],
     completeTrustees: Seq[AddRow],
     isLeadTrusteeDefined: Boolean,
     heading: String
-)(implicit request: Request[_], messages: Messages)
+)(using request: Request[?], messages: Messages)
 
 @main_template(
     title = s"${errorPrefix(form)}$heading",
@@ -48,9 +48,9 @@
 
         @iHeading(heading)
 
-        @addToList(inProgressTrustees, "inprogress", "trustee")
+        @addToList(inProgressTrustees, "inprogress")
 
-        @addToList(completeTrustees, "complete", "trustee")
+        @addToList(completeTrustees, "complete")
 
         @if(!isLeadTrusteeDefined) {
             <div id="inset-text--addATrustee" class="govuk-inset-text">

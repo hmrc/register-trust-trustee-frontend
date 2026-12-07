@@ -31,9 +31,9 @@ import java.time.LocalDate
 
 class AnswerRowConverter @Inject() (checkAnswersFormatters: CheckAnswersFormatters) {
 
-  def bind(userAnswers: UserAnswers, name: String)(implicit messages: Messages): Bound = new Bound(userAnswers, name)
+  def bind(userAnswers: UserAnswers, name: String)(using messages: Messages): Bound = new Bound(userAnswers, name)
 
-  class Bound(userAnswers: UserAnswers, name: String)(implicit messages: Messages) {
+  class Bound(userAnswers: UserAnswers, name: String)(using messages: Messages) {
 
     def nameQuestion(
       query: Gettable[FullName],
@@ -99,8 +99,7 @@ class AnswerRowConverter @Inject() (checkAnswersFormatters: CheckAnswersFormatte
       question(query, labelKey, format, changeUrl, name, canEdit)
     }
 
-    def addressQuestion[T <: Address](query: Gettable[T], labelKey: String, changeUrl: String)(implicit
-      reads: Reads[T]
+    def addressQuestion[T <: Address](query: Gettable[T], labelKey: String, changeUrl: String)(using reads: Reads[T]
     ): Option[AnswerRow] = {
       val format = (x: T) => checkAnswersFormatters.addressFormatter(x)
       question(query, labelKey, format, changeUrl, name)
@@ -121,7 +120,7 @@ class AnswerRowConverter @Inject() (checkAnswersFormatters: CheckAnswersFormatte
       changeUrl: String,
       enumPrefix: String,
       canEdit: Boolean = true
-    )(implicit messages: Messages, rds: Reads[T]): Option[AnswerRow] = {
+    )(using messages: Messages, rds: Reads[T]): Option[AnswerRow] = {
       val format = (x: T) => checkAnswersFormatters.formatEnum(enumPrefix, x)
       question(query, labelKey, format, changeUrl, name, canEdit)
     }
@@ -133,7 +132,7 @@ class AnswerRowConverter @Inject() (checkAnswersFormatters: CheckAnswersFormatte
       changeUrl: String,
       labelArg: String = "",
       canEdit: Boolean = true
-    )(implicit rds: Reads[T]): Option[AnswerRow] =
+    )(using rds: Reads[T]): Option[AnswerRow] =
       userAnswers.get(query) map { x =>
         AnswerRow(
           label = s"$labelKey.checkYourAnswersLabel",

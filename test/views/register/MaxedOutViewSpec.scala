@@ -36,7 +36,7 @@ class MaxedOutViewSpec extends OptionsViewBehaviours with TabularDataViewBehavio
   private val total                        = numberInProgress + numberComplete
 
   private def applyView(): HtmlFormat.Appendable =
-    view.apply(fakeDraftId, inProgressRows, completeRows, s"You have added $total trustees")(fakeRequest, messages)
+    view.apply(fakeDraftId, inProgressRows, completeRows, s"You have added $total trustees")(using fakeRequest, messages)
 
   "MaxedOutView" must {
 

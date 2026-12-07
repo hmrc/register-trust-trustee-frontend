@@ -17,10 +17,11 @@
 package connectors
 
 import config.FrontendAppConfig
-import play.api.http.Status.NOT_FOUND
 import models.{RegistrationSubmission, SubmissionDraftResponse}
+import play.api.http.Status.NOT_FOUND
 import play.api.libs.json.Json
-import uk.gov.hmrc.http.HttpReads.Implicits._
+import play.api.libs.ws.JsonBodyWritables.writeableOf_JsValue
+import uk.gov.hmrc.http.HttpReads.Implicits.*
 import uk.gov.hmrc.http.client.HttpClientV2
 import uk.gov.hmrc.http.{HeaderCarrier, HttpResponse, StringContextOps, UpstreamErrorResponse}
 
@@ -31,8 +32,7 @@ class SubmissionDraftConnector @Inject() (http: HttpClientV2, config: FrontendAp
 
   private val submissionsBaseUrl = s"${config.trustsUrl}/trusts/register/submission-drafts"
 
-  def setDraftSectionSet(draftId: String, section: String, data: RegistrationSubmission.DataSet)(implicit
-    hc: HeaderCarrier,
+  def setDraftSectionSet(draftId: String, section: String, data: RegistrationSubmission.DataSet)(using hc: HeaderCarrier,
     ec: ExecutionContext
   ): Future[HttpResponse] =
     http
@@ -40,15 +40,14 @@ class SubmissionDraftConnector @Inject() (http: HttpClientV2, config: FrontendAp
       .withBody(Json.toJson(data))
       .execute[HttpResponse]
 
-  def getDraftSection(draftId: String, section: String)(implicit
-    hc: HeaderCarrier,
+  def getDraftSection(draftId: String, section: String)(using hc: HeaderCarrier,
     ec: ExecutionContext
   ): Future[SubmissionDraftResponse] =
     http
       .get(url"$submissionsBaseUrl/$draftId/$section")
       .execute[SubmissionDraftResponse]
 
-  def getIsTrustTaxable(draftId: String)(implicit hc: HeaderCarrier, ec: ExecutionContext): Future[Boolean] =
+  def getIsTrustTaxable(draftId: String)(using hc: HeaderCarrier, ec: ExecutionContext): Future[Boolean] =
     http
       .get(url"$submissionsBaseUrl/$draftId/is-trust-taxable")
       .execute[Boolean]
@@ -56,7 +55,7 @@ class SubmissionDraftConnector @Inject() (http: HttpClientV2, config: FrontendAp
         true
       }
 
-  def getTrustUtr(draftId: String)(implicit hc: HeaderCarrier, ec: ExecutionContext): Future[Option[String]] =
+  def getTrustUtr(draftId: String)(using hc: HeaderCarrier, ec: ExecutionContext): Future[Option[String]] =
     http
       .get(url"$submissionsBaseUrl/$draftId/trust-utr")
       .execute[String]

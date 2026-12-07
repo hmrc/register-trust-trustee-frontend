@@ -18,10 +18,8 @@ package controllers.register.trustees.organisation
 
 import config.FrontendAppConfig
 import config.annotations.TrusteeOrganisation
-import controllers.actions._
+import controllers.actions.*
 import forms.StringFormProvider
-
-import javax.inject.Inject
 import navigation.Navigator
 import pages.register.trustees.organisation.NamePage
 import play.api.Logging
@@ -33,12 +31,13 @@ import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
 import views.html.InternalServerErrorPageView
 import views.html.register.trustees.organisation.NameView
 
+import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 import scala.util.{Failure, Success}
 
 class NameController @Inject() (
   override val messagesApi: MessagesApi,
-  implicit val frontendAppConfig: FrontendAppConfig,
+  frontendAppConfig: FrontendAppConfig,
   registrationsRepository: RegistrationsRepository,
   @TrusteeOrganisation navigator: Navigator,
   standardActionSets: StandardActionSets,
@@ -46,7 +45,7 @@ class NameController @Inject() (
   val controllerComponents: MessagesControllerComponents,
   view: NameView,
   errorPageView: InternalServerErrorPageView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport with Logging {
 
   private val form: Form[String] = formProvider.withConfig("trustee.organisation.name", 56)
@@ -68,12 +67,12 @@ class NameController @Inject() (
     form
       .bindFromRequest()
       .fold(
-        (formWithErrors: Form[_]) => Future.successful(BadRequest(view(formWithErrors, draftId, index))),
+        (formWithErrors: Form[?]) => Future.successful(BadRequest(view(formWithErrors, draftId, index))),
         value =>
           request.userAnswers.set(NamePage(index), value) match {
             case Success(updatedAnswers) =>
               registrationsRepository.set(updatedAnswers).map { _ =>
-                Redirect(navigator.nextPage(NamePage(index), draftId, updatedAnswers))
+                Redirect(navigator.nextPage(NamePage(index), draftId, updatedAnswers)(using frontendAppConfig))
               }
             case Failure(_)              =>
               logger.error("[NameController][onSubmit] Error while storing user answers")

@@ -32,12 +32,12 @@ import scala.concurrent.{ExecutionContext, Future}
 
 class MatchingFailedController @Inject() (
   val controllerComponents: MessagesControllerComponents,
-  implicit val frontendAppConfig: FrontendAppConfig,
+  frontendAppConfig: FrontendAppConfig,
   standardActionSets: StandardActionSets,
   view: MatchingFailedView,
   errorHandler: ErrorHandler,
   service: TrustsIndividualCheckService
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport with Logging {
 
   private def actions(index: Int, draftId: String): ActionBuilder[RegistrationDataRequest, AnyContent] =

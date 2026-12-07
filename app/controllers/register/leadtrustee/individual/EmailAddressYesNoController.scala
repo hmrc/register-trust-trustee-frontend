@@ -18,11 +18,9 @@ package controllers.register.leadtrustee.individual
 
 import config.FrontendAppConfig
 import config.annotations.LeadTrusteeIndividual
-import controllers.actions._
+import controllers.actions.*
 import controllers.actions.register.leadtrustee.individual.NameRequiredActionImpl
 import forms.YesNoFormProvider
-
-import javax.inject.Inject
 import navigation.Navigator
 import pages.register.leadtrustee.individual.EmailAddressYesNoPage
 import play.api.Logging
@@ -34,12 +32,13 @@ import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
 import views.html.InternalServerErrorPageView
 import views.html.register.leadtrustee.individual.EmailAddressYesNoView
 
+import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 import scala.util.{Failure, Success}
 
 class EmailAddressYesNoController @Inject() (
   override val messagesApi: MessagesApi,
-  implicit val frontendAppConfig: FrontendAppConfig,
+  frontendAppConfig: FrontendAppConfig,
   registrationsRepository: RegistrationsRepository,
   @LeadTrusteeIndividual navigator: Navigator,
   standardActionSets: StandardActionSets,
@@ -48,7 +47,7 @@ class EmailAddressYesNoController @Inject() (
   val controllerComponents: MessagesControllerComponents,
   view: EmailAddressYesNoView,
   errorPageView: InternalServerErrorPageView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport with Logging {
 
   private val form = formProvider.withPrefix("leadTrustee.individual.emailAddressYesNo")
@@ -69,13 +68,13 @@ class EmailAddressYesNoController @Inject() (
     form
       .bindFromRequest()
       .fold(
-        (formWithErrors: Form[_]) =>
+        (formWithErrors: Form[?]) =>
           Future.successful(BadRequest(view(formWithErrors, draftId, index, request.trusteeName))),
         value =>
           request.userAnswers.set(EmailAddressYesNoPage(index), value) match {
             case Success(updatedAnswers) =>
               registrationsRepository.set(updatedAnswers).map { _ =>
-                Redirect(navigator.nextPage(EmailAddressYesNoPage(index), draftId, updatedAnswers))
+                Redirect(navigator.nextPage(EmailAddressYesNoPage(index), draftId, updatedAnswers)(using frontendAppConfig))
               }
             case Failure(_)              =>
               logger.error("[EmailAddressYesNoController][onSubmit] Error while storing user answers")

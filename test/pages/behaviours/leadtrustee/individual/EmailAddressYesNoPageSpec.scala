@@ -19,7 +19,7 @@ package pages.behaviours.leadtrustee.individual
 import models.UserAnswers
 import org.scalacheck.Arbitrary.arbitrary
 import pages.behaviours.PageBehaviours
-import pages.register.leadtrustee.individual._
+import pages.register.leadtrustee.individual.*
 
 class EmailAddressYesNoPageSpec extends PageBehaviours {
 

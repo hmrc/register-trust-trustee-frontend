@@ -17,16 +17,20 @@
 package controllers.actions.register.leadtrustee.organisation
 
 import controllers.actions.register.TrusteeNameRequest
-import javax.inject.Inject
 import models.requests.RegistrationDataRequest
 import pages.register.leadtrustee.organisation.NamePage
 import play.api.i18n.{I18nSupport, MessagesApi}
 import play.api.mvc.ActionTransformer
 
+import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
-class NameRequiredAction(index: Int)(implicit val executionContext: ExecutionContext, val messagesApi: MessagesApi)
+class NameRequiredAction(index: Int)(using ec: ExecutionContext, api: MessagesApi)
     extends ActionTransformer[RegistrationDataRequest, TrusteeNameRequest] with I18nSupport {
+
+  override protected def executionContext: ExecutionContext = ec
+
+  override val messagesApi: MessagesApi = api
 
   override protected def transform[A](request: RegistrationDataRequest[A]): Future[TrusteeNameRequest[A]] =
     Future.successful(TrusteeNameRequest[A](request, getName(request)))
@@ -34,11 +38,11 @@ class NameRequiredAction(index: Int)(implicit val executionContext: ExecutionCon
   private def getName[A](request: RegistrationDataRequest[A]): String =
     request.userAnswers.get(NamePage(index)) match {
       case Some(name) => name
-      case _          => request.messages(messagesApi)("leadTrustee.default")
+      case _          => request.messages(using messagesApi)("leadTrustee.default")
     }
 
 }
 
-class NameRequiredActionImpl @Inject() (implicit val executionContext: ExecutionContext, val messagesApi: MessagesApi) {
-  def apply(index: Int): NameRequiredAction = new NameRequiredAction(index)
+class NameRequiredActionImpl @Inject()(executionContext: ExecutionContext, messagesApi: MessagesApi) {
+  def apply(index: Int): NameRequiredAction = new NameRequiredAction(index)(using executionContext, messagesApi)
 }

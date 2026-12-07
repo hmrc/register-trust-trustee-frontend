@@ -14,9 +14,8 @@
  * limitations under the License.
  *@
 
-@import controllers.register.leadtrustee.individual.routes._
-@import views.html.components.{Heading, ErrorSummary, InternationalAddress, SubmitButton}
-@import config.FrontendAppConfig
+@import controllers.register.leadtrustee.individual.routes.*
+@import views.html.components.{ErrorSummary, InternationalAddress, SubmitButton}
 @import utils.InputOption
 
 @this(
@@ -24,12 +23,10 @@
         errorSummary: ErrorSummary,
         formHelper: FormWithCSRF,
         internationalAddress: InternationalAddress,
-        submitButton: SubmitButton,
-        heading: Heading,
-        appConfig: FrontendAppConfig
+        submitButton: SubmitButton
 )
 
-@(form: Form[_], index: Int, draftId: String, countryOptions: Seq[InputOption], name: String)(implicit request: Request[_], messages: Messages)
+@(form: Form[?], index: Int, draftId: String, countryOptions: Seq[InputOption], name: String)(using request: Request[?], messages: Messages)
 
 @main_template(
     title = s"${errorPrefix(form)}${messages("leadTrustee.individual.internationalAddress.title")}",

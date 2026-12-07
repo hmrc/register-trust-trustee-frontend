@@ -17,28 +17,26 @@
 package utils.print
 
 import com.google.inject.Inject
-import controllers.register.leadtrustee.individual.mld5.{routes => mld5Rts}
-import controllers.register.leadtrustee.individual.{routes => rts}
-import controllers.register.{routes => regRts}
+import controllers.register.leadtrustee.individual.mld5.routes as mld5Rts
+import controllers.register.leadtrustee.individual.routes as rts
+import controllers.register.routes as regRts
 import models.UserAnswers
 import models.core.pages.IndividualOrBusiness
 import pages.register.TrusteeIndividualOrBusinessPage
-import pages.register.leadtrustee.individual._
+import pages.register.leadtrustee.individual.*
 import pages.register.trustees.individual.DateOfBirthPage
 import play.api.i18n.Messages
 import viewmodels.{AnswerRow, AnswerSection}
 
 class LeadTrusteeIndividualPrintHelper @Inject() (answerRowConverter: AnswerRowConverter) {
 
-  def checkDetailsSection(userAnswers: UserAnswers, name: String, index: Int, draftId: String)(implicit
-    messages: Messages
+  def checkDetailsSection(userAnswers: UserAnswers, name: String, index: Int, draftId: String)(using messages: Messages
   ): AnswerSection =
     AnswerSection(
       rows = answers(userAnswers, name, index, draftId)
     )
 
-  private def answers(userAnswers: UserAnswers, name: String, index: Int, draftId: String)(implicit
-    messages: Messages
+  private def answers(userAnswers: UserAnswers, name: String, index: Int, draftId: String)(using messages: Messages
   ): Seq[AnswerRow] = {
 
     val bound: answerRowConverter.Bound = answerRowConverter.bind(userAnswers, name)

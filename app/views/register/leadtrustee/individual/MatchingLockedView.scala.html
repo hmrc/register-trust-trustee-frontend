@@ -14,19 +14,16 @@
  * limitations under the License.
  *@
 
-@import config.FrontendAppConfig
-@import controllers.register.leadtrustee.individual.routes._
+@import controllers.register.leadtrustee.individual.routes.*
 @import views.html.components.{HeadingWithCaption, Link}
 
 @this(
     main_template: MainTemplate,
-    formHelper: FormWithCSRF,
     headingWithCaption: HeadingWithCaption,
-    appConfig: FrontendAppConfig,
     link: Link
 )
 
-@(draftId: String, index: Int, name: String)(implicit request: Request[_], messages: Messages)
+@(draftId: String, index: Int, name: String)(using request: Request[?], messages: Messages)
 
 @main_template(
     title = messages("leadTrustee.individual.matching.locked.title")

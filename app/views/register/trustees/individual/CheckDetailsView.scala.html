@@ -14,7 +14,7 @@
  * limitations under the License.
  *@
 
-@import controllers.register.trustees.individual.routes._
+@import controllers.register.trustees.individual.routes.*
 @import utils.SectionFormatter.formatSection
 @import viewmodels.AnswerSection
 @import viewmodels.Section
@@ -28,7 +28,7 @@
     formHelper: FormWithCSRF
 )
 
-@(answerSection: Section, draftId: String, index: Int)(implicit request: Request[_], messages: Messages)
+@(answerSection: Section, draftId: String, index: Int)(using request: Request[?], messages: Messages)
 
 @main_template(
     title = messages("trustee.individual.checkDetails.title"),

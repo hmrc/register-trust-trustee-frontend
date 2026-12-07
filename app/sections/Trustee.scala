@@ -22,6 +22,6 @@ import viewmodels.addAnother.TrusteeViewModel
 
 case class Trustee(index: Int) extends QuestionPage[TrusteeViewModel] {
 
-  override def path: JsPath = JsPath \ Trustees \ index
+  override def path: JsPath = Trustees.path \ index
 
 }

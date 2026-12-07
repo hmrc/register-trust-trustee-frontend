@@ -21,8 +21,6 @@ import config.annotations.LeadTrusteeIndividual
 import controllers.actions.StandardActionSets
 import controllers.actions.register.leadtrustee.individual.NameRequiredActionImpl
 import forms.EmailAddressFormProvider
-
-import javax.inject.Inject
 import navigation.Navigator
 import pages.register.leadtrustee.individual.EmailAddressPage
 import play.api.Logging
@@ -34,12 +32,13 @@ import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
 import views.html.InternalServerErrorPageView
 import views.html.register.leadtrustee.individual.EmailAddressView
 
+import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 import scala.util.{Failure, Success}
 
 class EmailAddressController @Inject() (
   val controllerComponents: MessagesControllerComponents,
-  implicit val frontendAppConfig: FrontendAppConfig,
+  frontendAppConfig: FrontendAppConfig,
   standardActionSets: StandardActionSets,
   nameAction: NameRequiredActionImpl,
   formProvider: EmailAddressFormProvider,
@@ -47,7 +46,7 @@ class EmailAddressController @Inject() (
   registrationsRepository: RegistrationsRepository,
   @LeadTrusteeIndividual navigator: Navigator,
   errorPageView: InternalServerErrorPageView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport with Logging {
 
   private val form: Form[String] = formProvider.withPrefix("leadTrustee.individual.email")
@@ -73,7 +72,7 @@ class EmailAddressController @Inject() (
           request.userAnswers.set(EmailAddressPage(index), value) match {
             case Success(updatedAnswers) =>
               registrationsRepository.set(updatedAnswers).map { _ =>
-                Redirect(navigator.nextPage(EmailAddressPage(index), draftId, updatedAnswers))
+                Redirect(navigator.nextPage(EmailAddressPage(index), draftId, updatedAnswers)(using frontendAppConfig))
               }
             case Failure(_)              =>
               logger.error("[EmailAddressController][onSubmit] Error while storing user answers")

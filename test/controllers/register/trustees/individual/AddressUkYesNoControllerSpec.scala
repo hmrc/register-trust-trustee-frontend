@@ -24,7 +24,7 @@ import navigation.{FakeNavigator, Navigator}
 import pages.register.trustees.individual.{AddressUkYesNoPage, NamePage}
 import play.api.inject.bind
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import views.html.register.trustees.individual.AddressUkYesNoView
 
 class AddressUkYesNoControllerSpec extends SpecBase {
@@ -58,7 +58,7 @@ class AddressUkYesNoControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form, fakeDraftId, index, trusteeName)(request, messages).toString
+        view(form, fakeDraftId, index, trusteeName)(using request, messages).toString
 
       application.stop()
     }
@@ -84,7 +84,7 @@ class AddressUkYesNoControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form.fill(true), fakeDraftId, index, trusteeName)(request, messages).toString
+        view(form.fill(true), fakeDraftId, index, trusteeName)(using request, messages).toString
 
       application.stop()
     }
@@ -143,7 +143,7 @@ class AddressUkYesNoControllerSpec extends SpecBase {
       status(result) mustEqual BAD_REQUEST
 
       contentAsString(result) mustEqual
-        view(boundForm, fakeDraftId, index, trusteeName)(request, messages).toString
+        view(boundForm, fakeDraftId, index, trusteeName)(using request, messages).toString
 
       application.stop()
     }

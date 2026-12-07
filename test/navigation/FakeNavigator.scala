@@ -18,13 +18,12 @@ package navigation
 
 import config.FrontendAppConfig
 import models.ReadableUserAnswers
-import pages._
+import pages.*
 import play.api.mvc.Call
 
 class FakeNavigator(val desiredRoute: Call = Call("GET", "/foo")) extends Navigator {
 
-  override def nextPage(page: Page, fakeDraftId: String, userAnswers: ReadableUserAnswers)(implicit
-    config: FrontendAppConfig
+  override def nextPage(page: Page, fakeDraftId: String, userAnswers: ReadableUserAnswers)(using config: FrontendAppConfig
   ): Call = desiredRoute
 
 }

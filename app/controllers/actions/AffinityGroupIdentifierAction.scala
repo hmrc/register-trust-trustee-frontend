@@ -20,10 +20,10 @@ import com.google.inject.Inject
 import config.FrontendAppConfig
 import models.requests.IdentifierRequest
 import play.api.Logging
-import play.api.mvc.Results._
-import play.api.mvc.{Request, Result, _}
+import play.api.mvc.Results.*
+import play.api.mvc.*
+import uk.gov.hmrc.auth.core.*
 import uk.gov.hmrc.auth.core.AffinityGroup.{Agent, Organisation}
-import uk.gov.hmrc.auth.core._
 import uk.gov.hmrc.auth.core.retrieve.v2.Retrievals
 import uk.gov.hmrc.auth.core.retrieve.~
 import uk.gov.hmrc.http.{HeaderCarrier, UnauthorizedException}
@@ -100,7 +100,9 @@ class AffinityGroupIdentifierAction[A] @Inject() (
 
   def apply(request: Request[A]): Future[Result] = {
 
-    implicit val hc: HeaderCarrier = HeaderCarrierConverter.fromRequestAndSession(request, request.session)
+    given hc: HeaderCarrier = HeaderCarrierConverter.fromRequestAndSession(request, request.session)
+
+    given ec: ExecutionContext = executionContext
 
     val retrievals = Retrievals.internalId and
       Retrievals.affinityGroup and
@@ -117,10 +119,10 @@ class AffinityGroupIdentifierAction[A] @Inject() (
       case _                                                  =>
         logger.warn(s"[Session ID: ${Session.id(hc)}] Unable to retrieve internal id")
         throw new UnauthorizedException("Unable to retrieve internal Id")
-    } recover trustsAuthFunctions.recoverFromAuthorisation
+    }.recover(trustsAuthFunctions.recoverFromAuthorisation)(using executionContext)
   }
 
   override def parser: BodyParser[A]                       = action.parser
-  implicit override def executionContext: ExecutionContext = action.executionContext
+  override def executionContext: ExecutionContext = action.executionContext
 
 }

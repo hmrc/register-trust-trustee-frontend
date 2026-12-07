@@ -20,9 +20,9 @@ import mapping.registration.IdentificationMapper.{buildAddress, buildPassport}
 import models.IdentificationType
 import models.core.pages.IndividualOrBusiness.Individual
 import models.core.pages.{Address, FullName, IndividualOrBusiness}
-import models.registration.pages.DetailsChoice._
+import models.registration.pages.DetailsChoice.*
 import models.registration.pages.{DetailsChoice, PassportOrIdCardDetails}
-import play.api.libs.functional.syntax._
+import play.api.libs.functional.syntax.*
 import play.api.libs.json.{JsError, JsSuccess, Reads, __}
 
 import java.time.LocalDate
@@ -81,7 +81,7 @@ object LeadTrusteeIndividual extends TrusteeReads[LeadTrusteeIndividual] {
         yesNoReads[String]("emailAddressYesNo", "email") and
         (__ \ "countryOfResidence").readNullable[String] and
         (__ \ "nationality").readNullable[String]
-    )(LeadTrusteeIndividual.apply _)
+    )(LeadTrusteeIndividual.apply)
 
   }
 

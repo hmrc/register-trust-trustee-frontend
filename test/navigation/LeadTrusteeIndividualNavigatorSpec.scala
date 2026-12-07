@@ -18,14 +18,14 @@ package navigation
 
 import base.SpecBase
 import config.FrontendAppConfig
-import controllers.register.leadtrustee.individual.mld5.{routes => mld5Rts}
-import controllers.register.leadtrustee.individual.{routes => rts}
+import controllers.register.leadtrustee.individual.mld5.routes as mld5Rts
+import controllers.register.leadtrustee.individual.routes as rts
 import models.core.pages.{FullName, InternationalAddress, UKAddress}
 import models.registration.pages.DetailsChoice.{IdCard, Passport}
 import models.registration.pages.PassportOrIdCardDetails
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
-import pages.register.leadtrustee.individual._
-import pages.register.leadtrustee.individual.mld5._
+import pages.register.leadtrustee.individual.*
+import pages.register.leadtrustee.individual.mld5.*
 
 import java.time.LocalDate
 
@@ -33,7 +33,7 @@ class LeadTrusteeIndividualNavigatorSpec extends SpecBase with ScalaCheckPropert
 
   val navigator                          = new LeadTrusteeIndividualNavigator
   val index                              = 0
-  implicit val config: FrontendAppConfig = frontendAppConfig
+  given config: FrontendAppConfig = frontendAppConfig
 
   "LeadTrusteeIndividual Navigator" must {
 

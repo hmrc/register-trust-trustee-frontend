@@ -18,13 +18,13 @@ package services
 
 import base.SpecBase
 import connectors.TrustsIndividualCheckConnector
-import models._
+import models.*
 import models.core.pages.FullName
-import org.mockito.ArgumentMatchers.{any, eq => eqTo}
+import org.mockito.ArgumentMatchers.{any, eq as eqTo}
 import org.mockito.Mockito
 import org.mockito.Mockito.{never, verify, when}
 import org.scalatest.RecoverMethods.recoverToSucceededIf
-import pages.register.leadtrustee.individual._
+import pages.register.leadtrustee.individual.*
 import uk.gov.hmrc.http.{HeaderCarrier, SessionId}
 
 import java.time.LocalDate
@@ -34,8 +34,6 @@ class TrustsIndividualCheckServiceSpec extends SpecBase {
 
   private val sessionId = "sessionId"
   private val id        = s"$sessionId~$fakeDraftId"
-
-  implicit override val hc: HeaderCarrier = HeaderCarrier(sessionId = Some(SessionId(sessionId)))
 
   private val index = 0
 
@@ -78,14 +76,14 @@ class TrustsIndividualCheckServiceSpec extends SpecBase {
             val mockConnector = Mockito.mock(classOf[TrustsIndividualCheckConnector])
             val service       = new TrustsIndividualCheckService(mockConnector)
 
-            when(mockConnector.matchLeadTrustee(any())(any(), any()))
+            when(mockConnector.matchLeadTrustee(any())(using any(), any()))
               .thenReturn(Future.successful(SuccessfulOrUnsuccessfulMatchResponse(id, idMatch = true)))
 
             val result = service.matchLeadTrustee(userAnswers, index)
 
             whenReady(result) { res =>
               res mustBe SuccessfulMatchResponse
-              verify(mockConnector).matchLeadTrustee(eqTo(idMatchRequest))(any(), any())
+              verify(mockConnector).matchLeadTrustee(eqTo(idMatchRequest))(using any(), any())
             }
           }
         }
@@ -97,14 +95,14 @@ class TrustsIndividualCheckServiceSpec extends SpecBase {
             val mockConnector = Mockito.mock(classOf[TrustsIndividualCheckConnector])
             val service       = new TrustsIndividualCheckService(mockConnector)
 
-            when(mockConnector.matchLeadTrustee(any())(any(), any()))
+            when(mockConnector.matchLeadTrustee(any())(using any(), any()))
               .thenReturn(Future.successful(SuccessfulOrUnsuccessfulMatchResponse(id, idMatch = false)))
 
             val result = service.matchLeadTrustee(userAnswers, index)
 
             whenReady(result) { res =>
               res mustBe UnsuccessfulMatchResponse
-              verify(mockConnector).matchLeadTrustee(eqTo(idMatchRequest))(any(), any())
+              verify(mockConnector).matchLeadTrustee(eqTo(idMatchRequest))(using any(), any())
             }
           }
 
@@ -113,14 +111,14 @@ class TrustsIndividualCheckServiceSpec extends SpecBase {
             val mockConnector = Mockito.mock(classOf[TrustsIndividualCheckConnector])
             val service       = new TrustsIndividualCheckService(mockConnector)
 
-            when(mockConnector.matchLeadTrustee(any())(any(), any()))
+            when(mockConnector.matchLeadTrustee(any())(using any(), any()))
               .thenReturn(Future.successful(NinoNotFoundResponse))
 
             val result = service.matchLeadTrustee(userAnswers, index)
 
             whenReady(result) { res =>
               res mustBe UnsuccessfulMatchResponse
-              verify(mockConnector).matchLeadTrustee(eqTo(idMatchRequest))(any(), any())
+              verify(mockConnector).matchLeadTrustee(eqTo(idMatchRequest))(using any(), any())
             }
           }
         }
@@ -131,14 +129,14 @@ class TrustsIndividualCheckServiceSpec extends SpecBase {
             val mockConnector = Mockito.mock(classOf[TrustsIndividualCheckConnector])
             val service       = new TrustsIndividualCheckService(mockConnector)
 
-            when(mockConnector.matchLeadTrustee(any())(any(), any()))
+            when(mockConnector.matchLeadTrustee(any())(using any(), any()))
               .thenReturn(Future.successful(AttemptLimitExceededResponse))
 
             val result = service.matchLeadTrustee(userAnswers, index)
 
             whenReady(result) { res =>
               res mustBe LockedMatchResponse
-              verify(mockConnector).matchLeadTrustee(eqTo(idMatchRequest))(any(), any())
+              verify(mockConnector).matchLeadTrustee(eqTo(idMatchRequest))(using any(), any())
             }
           }
         }
@@ -149,14 +147,14 @@ class TrustsIndividualCheckServiceSpec extends SpecBase {
             val mockConnector = Mockito.mock(classOf[TrustsIndividualCheckConnector])
             val service       = new TrustsIndividualCheckService(mockConnector)
 
-            when(mockConnector.matchLeadTrustee(any())(any(), any()))
+            when(mockConnector.matchLeadTrustee(any())(using any(), any()))
               .thenReturn(Future.successful(ServiceUnavailableResponse))
 
             val result = service.matchLeadTrustee(userAnswers, index)
 
             whenReady(result) { res =>
               res mustBe ServiceUnavailableErrorResponse
-              verify(mockConnector).matchLeadTrustee(eqTo(idMatchRequest))(any(), any())
+              verify(mockConnector).matchLeadTrustee(eqTo(idMatchRequest))(using any(), any())
             }
           }
         }
@@ -168,14 +166,14 @@ class TrustsIndividualCheckServiceSpec extends SpecBase {
             val mockConnector = Mockito.mock(classOf[TrustsIndividualCheckConnector])
             val service       = new TrustsIndividualCheckService(mockConnector)
 
-            when(mockConnector.matchLeadTrustee(any())(any(), any()))
+            when(mockConnector.matchLeadTrustee(any())(using any(), any()))
               .thenReturn(Future.successful(InvalidIdMatchResponse))
 
             val result = service.matchLeadTrustee(userAnswers, index)
 
             whenReady(result) { res =>
               res mustBe TechnicalDifficultiesErrorResponse
-              verify(mockConnector).matchLeadTrustee(eqTo(idMatchRequest))(any(), any())
+              verify(mockConnector).matchLeadTrustee(eqTo(idMatchRequest))(using any(), any())
             }
           }
 
@@ -184,14 +182,14 @@ class TrustsIndividualCheckServiceSpec extends SpecBase {
             val mockConnector = Mockito.mock(classOf[TrustsIndividualCheckConnector])
             val service       = new TrustsIndividualCheckService(mockConnector)
 
-            when(mockConnector.matchLeadTrustee(any())(any(), any()))
+            when(mockConnector.matchLeadTrustee(any())(using any(), any()))
               .thenReturn(Future.successful(InternalServerErrorResponse))
 
             val result = service.matchLeadTrustee(userAnswers, index)
 
             whenReady(result) { res =>
               res mustBe TechnicalDifficultiesErrorResponse
-              verify(mockConnector).matchLeadTrustee(eqTo(idMatchRequest))(any(), any())
+              verify(mockConnector).matchLeadTrustee(eqTo(idMatchRequest))(using any(), any())
             }
           }
         }
@@ -207,7 +205,7 @@ class TrustsIndividualCheckServiceSpec extends SpecBase {
 
           whenReady(result) { res =>
             res mustBe IssueBuildingPayloadResponse
-            verify(mockConnector, never()).matchLeadTrustee(any())(any(), any())
+            verify(mockConnector, never()).matchLeadTrustee(any())(using any(), any())
           }
         }
       }
@@ -218,21 +216,21 @@ class TrustsIndividualCheckServiceSpec extends SpecBase {
       "header carrier has a session ID" must {
         "make call to connector" in {
 
-          implicit val hc: HeaderCarrier = HeaderCarrier(sessionId = Some(SessionId(sessionId)))
+          given hc: HeaderCarrier = HeaderCarrier(sessionId = Some(SessionId(sessionId)))
 
           val mockConnector = Mockito.mock(classOf[TrustsIndividualCheckConnector])
           val service       = new TrustsIndividualCheckService(mockConnector)
 
           val numberOfFailedAttempts = 1
 
-          when(mockConnector.failedAttempts(any())(any(), any()))
+          when(mockConnector.failedAttempts(any())(using any(), any()))
             .thenReturn(Future.successful(numberOfFailedAttempts))
 
           val result = service.failedAttempts(fakeDraftId)
 
           whenReady(result) { res =>
             res mustBe numberOfFailedAttempts
-            verify(mockConnector).failedAttempts(any())(any(), any())
+            verify(mockConnector).failedAttempts(any())(using any(), any())
           }
         }
       }
@@ -240,7 +238,7 @@ class TrustsIndividualCheckServiceSpec extends SpecBase {
       "header carrier doesn't have a session ID" must {
         "throw error" in {
 
-          implicit val hc: HeaderCarrier = HeaderCarrier(sessionId = None)
+          given hc: HeaderCarrier = HeaderCarrier(sessionId = None)
 
           val mockConnector = Mockito.mock(classOf[TrustsIndividualCheckConnector])
           val service       = new TrustsIndividualCheckService(mockConnector)

@@ -18,7 +18,7 @@ package pages.register.leadtrustee.individual
 
 import models.UserAnswers
 import models.registration.pages.DetailsChoice
-import models.registration.pages.DetailsChoice._
+import models.registration.pages.DetailsChoice.*
 import pages.QuestionPage
 import play.api.libs.json.JsPath
 import sections.Trustees

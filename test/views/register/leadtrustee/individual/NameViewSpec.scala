@@ -34,8 +34,8 @@ class NameViewSpec extends QuestionViewBehaviours[FullName] {
 
     "not read-only" must {
 
-      def applyView(form: Form[_]): HtmlFormat.Appendable =
-        view.apply(form, fakeDraftId, index, readOnly = false)(fakeRequest, messages)
+      def applyView(form: Form[?]): HtmlFormat.Appendable =
+        view.apply(form, fakeDraftId, index, readOnly = false)(using fakeRequest, messages)
 
       behave like normalPage(applyView(form), prefix)
 
@@ -55,8 +55,8 @@ class NameViewSpec extends QuestionViewBehaviours[FullName] {
 
     "read-only" must {
 
-      def applyView(form: Form[_]): HtmlFormat.Appendable =
-        view.apply(form, fakeDraftId, index, readOnly = true)(fakeRequest, messages)
+      def applyView(form: Form[?]): HtmlFormat.Appendable =
+        view.apply(form, fakeDraftId, index, readOnly = true)(using fakeRequest, messages)
 
       behave like normalPage(applyView(form), prefix)
 

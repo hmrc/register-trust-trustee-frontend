@@ -18,12 +18,10 @@ package controllers.register.trustees.individual
 
 import config.FrontendAppConfig
 import config.annotations.TrusteeIndividual
-import controllers.actions._
+import controllers.actions.*
 import controllers.actions.register.trustees.individual.NameRequiredActionImpl
 import controllers.filters.IndexActionFilterProvider
 import forms.InternationalAddressFormProvider
-
-import javax.inject.Inject
 import navigation.Navigator
 import pages.register.trustees.individual.InternationalAddressPage
 import play.api.Logging
@@ -37,12 +35,13 @@ import utils.countryOptions.CountryOptionsNonUK
 import views.html.InternalServerErrorPageView
 import views.html.register.trustees.individual.InternationalAddressView
 
+import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 import scala.util.{Failure, Success}
 
 class InternationalAddressController @Inject() (
   override val messagesApi: MessagesApi,
-  implicit val frontendAppConfig: FrontendAppConfig,
+  frontendAppConfig: FrontendAppConfig,
   registrationsRepository: RegistrationsRepository,
   @TrusteeIndividual navigator: Navigator,
   standardActionSets: StandardActionSets,
@@ -53,7 +52,7 @@ class InternationalAddressController @Inject() (
   view: InternationalAddressView,
   val countryOptions: CountryOptionsNonUK,
   errorPageView: InternalServerErrorPageView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport with Logging {
 
   private val form = formProvider()
@@ -74,7 +73,7 @@ class InternationalAddressController @Inject() (
     form
       .bindFromRequest()
       .fold(
-        (formWithErrors: Form[_]) =>
+        (formWithErrors: Form[?]) =>
           Future.successful(
             BadRequest(view(formWithErrors, countryOptions.options(), draftId, index, request.trusteeName))
           ),
@@ -82,7 +81,7 @@ class InternationalAddressController @Inject() (
           request.userAnswers.set(InternationalAddressPage(index), value) match {
             case Success(updatedAnswers) =>
               registrationsRepository.set(updatedAnswers).map { _ =>
-                Redirect(navigator.nextPage(InternationalAddressPage(index), draftId, updatedAnswers))
+                Redirect(navigator.nextPage(InternationalAddressPage(index), draftId, updatedAnswers)(using frontendAppConfig))
               }
             case Failure(_)              =>
               logger.error("[InternationalAddressController][onSubmit] Error while storing user answers")

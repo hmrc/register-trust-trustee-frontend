@@ -21,8 +21,6 @@ import config.annotations.LeadTrusteeIndividual
 import controllers.actions.StandardActionSets
 import controllers.actions.register.leadtrustee.individual.NameRequiredActionImpl
 import forms.InternationalAddressFormProvider
-
-import javax.inject.Inject
 import models.core.pages.InternationalAddress
 import navigation.Navigator
 import pages.register.leadtrustee.individual.InternationalAddressPage
@@ -36,12 +34,13 @@ import utils.countryOptions.CountryOptionsNonUK
 import views.html.InternalServerErrorPageView
 import views.html.register.leadtrustee.individual.InternationalAddressView
 
+import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 import scala.util.{Failure, Success}
 
 class InternationalAddressController @Inject() (
   override val messagesApi: MessagesApi,
-  implicit val frontendAppConfig: FrontendAppConfig,
+  frontendAppConfig: FrontendAppConfig,
   registrationsRepository: RegistrationsRepository,
   @LeadTrusteeIndividual navigator: Navigator,
   standardActionSets: StandardActionSets,
@@ -51,7 +50,7 @@ class InternationalAddressController @Inject() (
   val countryOptions: CountryOptionsNonUK,
   view: InternationalAddressView,
   errorPageView: InternalServerErrorPageView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport with Logging {
 
   private val form: Form[InternationalAddress] = formProvider()
@@ -80,7 +79,7 @@ class InternationalAddressController @Inject() (
           request.userAnswers.set(InternationalAddressPage(index), value) match {
             case Success(updatedAnswers) =>
               registrationsRepository.set(updatedAnswers).map { _ =>
-                Redirect(navigator.nextPage(InternationalAddressPage(index), draftId, updatedAnswers))
+                Redirect(navigator.nextPage(InternationalAddressPage(index), draftId, updatedAnswers)(using frontendAppConfig))
               }
             case Failure(_)              =>
               logger.error("[InternationalAddressController][onSubmit] Error while storing user answers")

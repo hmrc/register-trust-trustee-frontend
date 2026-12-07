@@ -16,12 +16,10 @@
 
 package controllers.register
 
-import controllers.actions._
+import controllers.actions.*
 import controllers.actions.register.{RemoveIndexRequest, TrusteeRequiredActionImpl}
 import forms.RemoveIndexFormProvider
 import play.api.Logging
-
-import javax.inject.Inject
 import play.api.data.Form
 import play.api.i18n.{I18nSupport, Messages, MessagesApi}
 import play.api.mvc.{Action, AnyContent, MessagesControllerComponents, Result}
@@ -31,6 +29,7 @@ import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
 import viewmodels.addAnother.TrusteeViewModel
 import views.html.{InternalServerErrorPageView, RemoveIndexView}
 
+import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 import scala.util.{Failure, Success}
 
@@ -43,7 +42,7 @@ class RemoveIndexController @Inject() (
   val controllerComponents: MessagesControllerComponents,
   view: RemoveIndexView,
   errorPageView: InternalServerErrorPageView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport with Logging {
 
   private def actions(index: Int, draftId: String) =
@@ -65,7 +64,7 @@ class RemoveIndexController @Inject() (
     form
       .bindFromRequest()
       .fold(
-        (formWithErrors: Form[_]) =>
+        (formWithErrors: Form[?]) =>
           Future.successful(
             BadRequest(view(formWithErrors, draftId, index, name(request.trustee), prefix(request.trustee)))
           ),
@@ -86,7 +85,7 @@ class RemoveIndexController @Inject() (
       )
   }
 
-  private def name(trustee: TrusteeViewModel)(implicit request: RemoveIndexRequest[AnyContent]): String =
+  private def name(trustee: TrusteeViewModel)(using request: RemoveIndexRequest[AnyContent]): String =
     trustee.name match {
       case Some(name) => name
       case None       => Messages(s"${prefix(trustee)}.default")

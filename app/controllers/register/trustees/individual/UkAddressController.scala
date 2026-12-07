@@ -18,13 +18,11 @@ package controllers.register.trustees.individual
 
 import config.FrontendAppConfig
 import config.annotations.TrusteeIndividual
-import controllers.actions._
+import controllers.actions.*
 import controllers.actions.register.trustees.individual.NameRequiredActionImpl
 import controllers.filters.IndexActionFilterProvider
 import forms.UKAddressFormProvider
 import models.core.pages.UKAddress
-
-import javax.inject.Inject
 import navigation.Navigator
 import pages.register.trustees.individual.UkAddressPage
 import play.api.Logging
@@ -37,12 +35,13 @@ import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
 import views.html.InternalServerErrorPageView
 import views.html.register.trustees.individual.UkAddressView
 
+import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 import scala.util.{Failure, Success}
 
 class UkAddressController @Inject() (
   override val messagesApi: MessagesApi,
-  implicit val frontendAppConfig: FrontendAppConfig,
+  frontendAppConfig: FrontendAppConfig,
   registrationsRepository: RegistrationsRepository,
   @TrusteeIndividual navigator: Navigator,
   standardActionSets: StandardActionSets,
@@ -52,7 +51,7 @@ class UkAddressController @Inject() (
   val controllerComponents: MessagesControllerComponents,
   view: UkAddressView,
   errorPageView: InternalServerErrorPageView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport with Logging {
 
   private val form: Form[UKAddress] = formProvider()
@@ -73,13 +72,13 @@ class UkAddressController @Inject() (
     form
       .bindFromRequest()
       .fold(
-        (formWithErrors: Form[_]) =>
+        (formWithErrors: Form[?]) =>
           Future.successful(BadRequest(view(formWithErrors, request.trusteeName, index, draftId))),
         value =>
           request.userAnswers.set(UkAddressPage(index), value) match {
             case Success(updatedAnswers) =>
               registrationsRepository.set(updatedAnswers).map { _ =>
-                Redirect(navigator.nextPage(UkAddressPage(index), draftId, updatedAnswers))
+                Redirect(navigator.nextPage(UkAddressPage(index), draftId, updatedAnswers)(using frontendAppConfig))
               }
             case Failure(_)              =>
               logger.error("[UkAddressController][onSubmit] Error while storing user answers")

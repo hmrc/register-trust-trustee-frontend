@@ -17,12 +17,12 @@
 package mapping.reads
 
 import mapping.registration.IdentificationMapper.{buildAddress, buildPassport}
-import models.{IdentificationType, YesNoDontKnow}
 import models.core.pages.IndividualOrBusiness.Individual
 import models.core.pages.{Address, FullName, IndividualOrBusiness}
 import models.registration.pages.PassportOrIdCardDetails
-import play.api.libs.functional.syntax._
-import play.api.libs.json._
+import models.{IdentificationType, YesNoDontKnow}
+import play.api.libs.functional.syntax.*
+import play.api.libs.json.*
 
 import java.time.LocalDate
 
@@ -78,7 +78,7 @@ object TrusteeIndividual extends TrusteeReads[TrusteeIndividual] {
         (__ \ "countryOfResidence").readNullable[String] and
         (__ \ "nationality").readNullable[String] and
         readMentalCapacity
-    )(TrusteeIndividual.apply _)
+    )(TrusteeIndividual.apply)
 
   }
 

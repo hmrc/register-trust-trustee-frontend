@@ -18,23 +18,21 @@ package navigation
 
 import base.SpecBase
 import config.FrontendAppConfig
-import controllers.register.trustees.organisation.mld5.{routes => mld5Rts}
-import controllers.register.trustees.organisation.routes._
+import controllers.register.trustees.organisation.mld5.routes as mld5Rts
+import controllers.register.trustees.organisation.routes.*
 import generators.Generators
-import models._
+import models.*
 import org.scalacheck.Arbitrary.arbitrary
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
-import pages.register.trustees.organisation._
-import pages.register.trustees.organisation.mld5.{
-  CountryOfResidenceInTheUkYesNoPage, CountryOfResidencePage, CountryOfResidenceYesNoPage
-}
+import pages.register.trustees.organisation.*
+import pages.register.trustees.organisation.mld5.{CountryOfResidenceInTheUkYesNoPage, CountryOfResidencePage, CountryOfResidenceYesNoPage}
 
 class TrusteeOrganisationNavigatorSpec extends SpecBase with ScalaCheckPropertyChecks with Generators {
 
   val navigator = new TrusteeOrganisationNavigator
   val index     = 0
 
-  implicit val config: FrontendAppConfig = frontendAppConfig
+  given config: FrontendAppConfig = frontendAppConfig
 
   "TrusteeOrganisation Navigator" when {
 

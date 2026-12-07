@@ -32,7 +32,7 @@ class PassportDetailsViewSpec extends QuestionViewBehaviours[PassportOrIdCardDet
 
   val name: FullName = FullName("First", None, "last")
 
-  lazy val form: Form[PassportOrIdCardDetails] =
+  override val form: Form[PassportOrIdCardDetails] =
     injector.instanceOf[PassportOrIdCardFormProvider].apply("leadTrustee.individual.passportDetails")
 
   lazy val countryOptions: Seq[InputOption] = injector.instanceOf[CountryOptions].options()
@@ -43,8 +43,8 @@ class PassportDetailsViewSpec extends QuestionViewBehaviours[PassportOrIdCardDet
 
     val countryOptions: Seq[InputOption] = app.injector.instanceOf[CountryOptionsNonUK].options()
 
-    def applyView(form: Form[_]): HtmlFormat.Appendable =
-      view.apply(form, countryOptions, draftId, 0, name.toString)(fakeRequest, messages)
+    def applyView(form: Form[?]): HtmlFormat.Appendable =
+      view.apply(form, countryOptions, draftId, 0, name.toString)(using fakeRequest, messages)
 
     behave like normalPage(applyView(form), messageKeyPrefix)
 

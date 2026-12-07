@@ -17,7 +17,7 @@
 package pages.behaviours.leadtrustee.individual
 
 import pages.behaviours.PageBehaviours
-import pages.register.leadtrustee.individual._
+import pages.register.leadtrustee.individual.*
 
 class MatchedYesNoPageSpec extends PageBehaviours {
 

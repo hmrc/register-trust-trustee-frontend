@@ -16,11 +16,11 @@
 
 package pages.register.leadtrustee.individual
 
-import java.time.LocalDate
-
 import pages.QuestionPage
 import play.api.libs.json.JsPath
 import sections.Trustees
+
+import java.time.LocalDate
 
 final case class TrusteesDateOfBirthPage(index: Int) extends QuestionPage[LocalDate] {
 

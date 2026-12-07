@@ -18,20 +18,20 @@ package controllers.register
 
 import base.SpecBase
 import forms.YesNoFormProvider
-import models.Status._
+import models.Status.*
 import models.UserAnswers
-import models.core.pages.IndividualOrBusiness._
+import models.core.pages.IndividualOrBusiness.*
 import models.core.pages.{FullName, TrusteeOrLeadTrustee}
 import org.mockito.ArgumentCaptor
 import org.mockito.ArgumentMatchers.any
 import org.mockito.Mockito.{reset, times, verify, when}
 import pages.entitystatus.TrusteeStatus
-import pages.register.leadtrustee.{individual => ltind, organisation => ltorg}
-import pages.register.trustees.{individual => tind, organisation => torg}
+import pages.register.leadtrustee.{individual as ltind, organisation as ltorg}
+import pages.register.trustees.{individual as tind, organisation as torg}
 import pages.register.{TrusteeIndividualOrBusinessPage, TrusteeOrLeadTrusteePage}
 import play.api.data.Form
 import play.api.test.FakeRequest
-import play.api.test.Helpers.{route, _}
+import play.api.test.Helpers.{route, *}
 import sections.Trustee
 import views.html.RemoveIndexView
 
@@ -79,7 +79,7 @@ class RemoveIndexControllerSpec extends SpecBase with IndexValidation {
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(form(prefix), fakeDraftId, index, defaultTrusteeName, prefix)(request, messages).toString
+          view(form(prefix), fakeDraftId, index, defaultTrusteeName, prefix)(using request, messages).toString
 
         application.stop()
       }
@@ -107,7 +107,7 @@ class RemoveIndexControllerSpec extends SpecBase with IndexValidation {
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(form(prefix), fakeDraftId, index, defaultLeadTrusteeName, prefix)(request, messages).toString
+          view(form(prefix), fakeDraftId, index, defaultLeadTrusteeName, prefix)(using request, messages).toString
 
         application.stop()
       }
@@ -140,7 +140,7 @@ class RemoveIndexControllerSpec extends SpecBase with IndexValidation {
           status(result) mustEqual OK
 
           contentAsString(result) mustEqual
-            view(form(prefix), fakeDraftId, index, defaultTrusteeName, prefix)(request, messages).toString
+            view(form(prefix), fakeDraftId, index, defaultTrusteeName, prefix)(using request, messages).toString
 
           application.stop()
         }
@@ -163,7 +163,7 @@ class RemoveIndexControllerSpec extends SpecBase with IndexValidation {
           status(result) mustEqual OK
 
           contentAsString(result) mustEqual
-            view(form(prefix), fakeDraftId, index, fakeFullName.toString, prefix)(request, messages).toString
+            view(form(prefix), fakeDraftId, index, fakeFullName.toString, prefix)(using request, messages).toString
 
           application.stop()
         }
@@ -197,7 +197,7 @@ class RemoveIndexControllerSpec extends SpecBase with IndexValidation {
           status(result) mustEqual OK
 
           contentAsString(result) mustEqual
-            view(form(prefix), fakeDraftId, index, defaultTrusteeName, prefix)(request, messages).toString
+            view(form(prefix), fakeDraftId, index, defaultTrusteeName, prefix)(using request, messages).toString
 
           application.stop()
         }
@@ -220,7 +220,7 @@ class RemoveIndexControllerSpec extends SpecBase with IndexValidation {
           status(result) mustEqual OK
 
           contentAsString(result) mustEqual
-            view(form(prefix), fakeDraftId, index, fakeName, prefix)(request, messages).toString
+            view(form(prefix), fakeDraftId, index, fakeName, prefix)(using request, messages).toString
 
           application.stop()
         }
@@ -254,7 +254,7 @@ class RemoveIndexControllerSpec extends SpecBase with IndexValidation {
           status(result) mustEqual OK
 
           contentAsString(result) mustEqual
-            view(form(prefix), fakeDraftId, index, defaultLeadTrusteeName, prefix)(request, messages).toString
+            view(form(prefix), fakeDraftId, index, defaultLeadTrusteeName, prefix)(using request, messages).toString
 
           application.stop()
         }
@@ -277,7 +277,7 @@ class RemoveIndexControllerSpec extends SpecBase with IndexValidation {
           status(result) mustEqual OK
 
           contentAsString(result) mustEqual
-            view(form(prefix), fakeDraftId, index, fakeFullName.toString, prefix)(request, messages).toString
+            view(form(prefix), fakeDraftId, index, fakeFullName.toString, prefix)(using request, messages).toString
 
           application.stop()
         }
@@ -311,7 +311,7 @@ class RemoveIndexControllerSpec extends SpecBase with IndexValidation {
           status(result) mustEqual OK
 
           contentAsString(result) mustEqual
-            view(form(prefix), fakeDraftId, index, defaultLeadTrusteeName, prefix)(request, messages).toString
+            view(form(prefix), fakeDraftId, index, defaultLeadTrusteeName, prefix)(using request, messages).toString
 
           application.stop()
         }
@@ -334,7 +334,7 @@ class RemoveIndexControllerSpec extends SpecBase with IndexValidation {
           status(result) mustEqual OK
 
           contentAsString(result) mustEqual
-            view(form(prefix), fakeDraftId, index, fakeName, prefix)(request, messages).toString
+            view(form(prefix), fakeDraftId, index, fakeName, prefix)(using request, messages).toString
 
           application.stop()
         }
@@ -368,8 +368,8 @@ class RemoveIndexControllerSpec extends SpecBase with IndexValidation {
       "YES is submitted and trustee is removed" in {
 
         reset(registrationsRepository)
-        when(registrationsRepository.set(any())(any(), any())).thenReturn(Future.successful(true))
-        when(registrationsRepository.get(any())(any())).thenReturn(Future.successful(None))
+        when(registrationsRepository.set(any())(using any(), any())).thenReturn(Future.successful(true))
+        when(registrationsRepository.get(any())(using any())).thenReturn(Future.successful(None))
 
         val application =
           applicationBuilder(userAnswers = Some(userAnswers)).build()
@@ -384,7 +384,7 @@ class RemoveIndexControllerSpec extends SpecBase with IndexValidation {
         redirectLocation(result).value mustEqual addToPageRoute
 
         val uaCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
-        verify(registrationsRepository, times(1)).set(uaCaptor.capture)(any(), any())
+        verify(registrationsRepository, times(1)).set(uaCaptor.capture)(using any(), any())
         uaCaptor.getValue.get(Trustee(index)) mustNot be(defined)
 
         application.stop()
@@ -393,8 +393,8 @@ class RemoveIndexControllerSpec extends SpecBase with IndexValidation {
       "NO is submitted and trustee is not removed" in {
 
         reset(registrationsRepository)
-        when(registrationsRepository.set(any())(any(), any())).thenReturn(Future.successful(true))
-        when(registrationsRepository.get(any())(any())).thenReturn(Future.successful(None))
+        when(registrationsRepository.set(any())(using any(), any())).thenReturn(Future.successful(true))
+        when(registrationsRepository.get(any())(using any())).thenReturn(Future.successful(None))
 
         val application =
           applicationBuilder(userAnswers = Some(userAnswers)).build()
@@ -409,7 +409,7 @@ class RemoveIndexControllerSpec extends SpecBase with IndexValidation {
         redirectLocation(result).value mustEqual addToPageRoute
 
         val uaCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
-        verify(registrationsRepository, times(0)).set(uaCaptor.capture)(any(), any())
+        verify(registrationsRepository, times(0)).set(uaCaptor.capture)(using any(), any())
 
         application.stop()
       }
@@ -442,7 +442,7 @@ class RemoveIndexControllerSpec extends SpecBase with IndexValidation {
       status(result) mustEqual BAD_REQUEST
 
       contentAsString(result) mustEqual
-        view(boundForm, fakeDraftId, index, defaultTrusteeName, prefix)(request, messages).toString
+        view(boundForm, fakeDraftId, index, defaultTrusteeName, prefix)(using request, messages).toString
 
       application.stop()
     }

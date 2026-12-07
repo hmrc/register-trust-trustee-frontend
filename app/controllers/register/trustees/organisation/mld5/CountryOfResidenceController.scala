@@ -28,19 +28,18 @@ import play.api.data.Form
 import play.api.i18n.{I18nSupport, MessagesApi}
 import play.api.mvc.{Action, AnyContent, MessagesControllerComponents}
 import repositories.RegistrationsRepository
+import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
 import utils.countryOptions.CountryOptionsNonUK
+import views.html.InternalServerErrorPageView
 import views.html.register.trustees.organisation.mld5.CountryOfResidenceView
 
 import javax.inject.Inject
-import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
-import views.html.InternalServerErrorPageView
-
 import scala.concurrent.{ExecutionContext, Future}
 import scala.util.{Failure, Success}
 
 class CountryOfResidenceController @Inject() (
   override val messagesApi: MessagesApi,
-  implicit val frontendAppConfig: FrontendAppConfig,
+  frontendAppConfig: FrontendAppConfig,
   registrationsRepository: RegistrationsRepository,
   @TrusteeOrganisation navigator: Navigator,
   actions: StandardActionSets,
@@ -50,7 +49,7 @@ class CountryOfResidenceController @Inject() (
   view: CountryOfResidenceView,
   val countryOptions: CountryOptionsNonUK,
   errorPageView: InternalServerErrorPageView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport with Logging {
 
   private val form: Form[String] = formProvider.withPrefix("trustee.organisation.5mld.countryOfResidence")
@@ -70,7 +69,7 @@ class CountryOfResidenceController @Inject() (
       form
         .bindFromRequest()
         .fold(
-          (formWithErrors: Form[_]) =>
+          (formWithErrors: Form[?]) =>
             Future.successful(
               BadRequest(view(formWithErrors, countryOptions.options(), draftId, index, request.trusteeName))
             ),
@@ -78,7 +77,7 @@ class CountryOfResidenceController @Inject() (
             request.userAnswers.set(CountryOfResidencePage(index), value) match {
               case Success(updatedAnswers) =>
                 registrationsRepository.set(updatedAnswers).map { _ =>
-                  Redirect(navigator.nextPage(CountryOfResidencePage(index), draftId, updatedAnswers))
+                  Redirect(navigator.nextPage(CountryOfResidencePage(index), draftId, updatedAnswers)(using frontendAppConfig))
                 }
               case Failure(_)              =>
                 logger.error("[CountryOfResidenceController][onSubmit] Error while storing user answers")

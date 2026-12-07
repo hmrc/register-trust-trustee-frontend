@@ -17,13 +17,9 @@
 package controllers.register
 
 import config.FrontendAppConfig
-import controllers.actions.register.{
-  DraftIdRetrievalActionProvider, RegistrationDataRequiredAction, RegistrationIdentifierAction
-}
+import controllers.actions.register.{DraftIdRetrievalActionProvider, RegistrationDataRequiredAction, RegistrationIdentifierAction}
 import controllers.filters.IndexActionFilterProvider
 import forms.TrusteeOrLeadTrusteeFormProvider
-
-import javax.inject.Inject
 import models.core.pages.TrusteeOrLeadTrustee.Trustee
 import navigation.Navigator
 import pages.register.TrusteeOrLeadTrusteePage
@@ -38,12 +34,13 @@ import viewmodels.addAnother.TrusteeViewModel
 import views.html.InternalServerErrorPageView
 import views.html.register.TrusteeOrLeadTrusteeView
 
+import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 import scala.util.{Failure, Success}
 
 class TrusteeOrLeadTrusteeController @Inject() (
   override val messagesApi: MessagesApi,
-  implicit val frontendAppConfig: FrontendAppConfig,
+  frontendAppConfig: FrontendAppConfig,
   registrationsRepository: RegistrationsRepository,
   navigator: Navigator,
   identify: RegistrationIdentifierAction,
@@ -54,7 +51,7 @@ class TrusteeOrLeadTrusteeController @Inject() (
   val controllerComponents: MessagesControllerComponents,
   view: TrusteeOrLeadTrusteeView,
   errorPageView: InternalServerErrorPageView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport with Logging {
 
   private val form = formProvider()
@@ -91,7 +88,7 @@ class TrusteeOrLeadTrusteeController @Inject() (
           request.userAnswers.set(TrusteeOrLeadTrusteePage(index), Trustee) match {
             case Success(updatedAnswers) =>
               registrationsRepository.set(updatedAnswers).map { _ =>
-                Redirect(navigator.nextPage(TrusteeOrLeadTrusteePage(index), draftId, updatedAnswers))
+                Redirect(navigator.nextPage(TrusteeOrLeadTrusteePage(index), draftId, updatedAnswers)(using frontendAppConfig))
               }
             case Failure(_)              =>
               logger.error("[TrusteeOrLeadTrusteeController][onPageLoad] Error while storing user answers")
@@ -109,12 +106,12 @@ class TrusteeOrLeadTrusteeController @Inject() (
     form
       .bindFromRequest()
       .fold(
-        (formWithErrors: Form[_]) => Future.successful(BadRequest(view(formWithErrors, draftId, index))),
+        (formWithErrors: Form[?]) => Future.successful(BadRequest(view(formWithErrors, draftId, index))),
         value =>
           request.userAnswers.set(TrusteeOrLeadTrusteePage(index), value) match {
             case Success(updatedAnswers) =>
               registrationsRepository.set(updatedAnswers).map { _ =>
-                Redirect(navigator.nextPage(TrusteeOrLeadTrusteePage(index), draftId, updatedAnswers))
+                Redirect(navigator.nextPage(TrusteeOrLeadTrusteePage(index), draftId, updatedAnswers)(using frontendAppConfig))
               }
             case Failure(_)              =>
               logger.error("[TrusteeOrLeadTrusteeController][onSubmit] Error while storing user answers")

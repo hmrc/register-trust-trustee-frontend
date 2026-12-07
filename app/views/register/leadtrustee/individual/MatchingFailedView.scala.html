@@ -14,7 +14,7 @@
  * limitations under the License.
  *@
 
-@import controllers.register.leadtrustee.individual.routes._
+@import controllers.register.leadtrustee.individual.routes.*
 @import views.html.components.{HeadingWithCaption, SubmitButton}
 
 @this(
@@ -24,7 +24,7 @@
     formHelper: FormWithCSRF
 )
 
-@(draftId: String, index: Int, numberOfFailedAttempts: Int, numberOfRemainingAttempts: Int)(implicit request: Request[_], messages: Messages)
+@(draftId: String, index: Int, numberOfFailedAttempts: Int, numberOfRemainingAttempts: Int)(using request: Request[?], messages: Messages)
 
 @main_template(
     title = messages("leadTrustee.individual.matching.failed.title")

@@ -36,7 +36,7 @@ class IndexController @Inject() (
   identify: RegistrationIdentifierAction,
   trustsStoreService: TrustsStoreService,
   submissionDraftConnector: SubmissionDraftConnector
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport {
 
   def onPageLoad(draftId: String): Action[AnyContent] = identify.async { implicit request =>

@@ -18,12 +18,10 @@ package controllers.register.trustees.individual.mld5
 
 import config.FrontendAppConfig
 import config.annotations.TrusteeIndividual
-import controllers.actions._
-import forms.CountryFormProvider
-
-import javax.inject.Inject
-import navigation.Navigator
+import controllers.actions.*
 import controllers.actions.register.trustees.individual.NameRequiredActionImpl
+import forms.CountryFormProvider
+import navigation.Navigator
 import pages.register.trustees.individual.mld5.CountryOfNationalityPage
 import play.api.Logging
 import play.api.data.Form
@@ -31,17 +29,17 @@ import play.api.i18n.{I18nSupport, MessagesApi}
 import play.api.mvc.{Action, AnyContent, MessagesControllerComponents}
 import repositories.RegistrationsRepository
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
-import views.html.register.trustees.individual.mld5.CountryOfNationalityView
-
-import scala.concurrent.{ExecutionContext, Future}
 import utils.countryOptions.CountryOptionsNonUK
 import views.html.InternalServerErrorPageView
+import views.html.register.trustees.individual.mld5.CountryOfNationalityView
 
+import javax.inject.Inject
+import scala.concurrent.{ExecutionContext, Future}
 import scala.util.{Failure, Success}
 
 class CountryOfNationalityController @Inject() (
   override val messagesApi: MessagesApi,
-  implicit val frontendAppConfig: FrontendAppConfig,
+  frontendAppConfig: FrontendAppConfig,
   registrationsRepository: RegistrationsRepository,
   @TrusteeIndividual navigator: Navigator,
   standardActionSets: StandardActionSets,
@@ -51,7 +49,7 @@ class CountryOfNationalityController @Inject() (
   view: CountryOfNationalityView,
   val countryOptions: CountryOptionsNonUK,
   errorPageView: InternalServerErrorPageView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport with Logging {
 
   private val form: Form[String] = formProvider.withPrefix("trustee.individual.5mld.countryOfNationality")
@@ -71,7 +69,7 @@ class CountryOfNationalityController @Inject() (
       form
         .bindFromRequest()
         .fold(
-          (formWithErrors: Form[_]) =>
+          (formWithErrors: Form[?]) =>
             Future.successful(
               BadRequest(view(formWithErrors, countryOptions.options(), draftId, index, request.trusteeName))
             ),
@@ -79,7 +77,7 @@ class CountryOfNationalityController @Inject() (
             request.userAnswers.set(CountryOfNationalityPage(index), value) match {
               case Success(updatedAnswers) =>
                 registrationsRepository.set(updatedAnswers).map { _ =>
-                  Redirect(navigator.nextPage(CountryOfNationalityPage(index), draftId, updatedAnswers))
+                  Redirect(navigator.nextPage(CountryOfNationalityPage(index), draftId, updatedAnswers)(using frontendAppConfig))
                 }
               case Failure(_)              =>
                 logger.error("[CountryOfNationalityController][onSubmit] Error while storing user answers")

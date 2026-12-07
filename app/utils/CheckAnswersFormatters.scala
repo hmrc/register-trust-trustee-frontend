@@ -19,8 +19,8 @@ package utils
 import models.UserAnswers
 import models.core.pages.{Address, InternationalAddress, UKAddress}
 import models.registration.pages.PassportOrIdCardDetails
-import pages.register.trustees.individual.{NamePage => IndividualNamePage}
-import pages.register.trustees.organisation.{NamePage => OrganisationNamePage}
+import pages.register.trustees.individual.NamePage as IndividualNamePage
+import pages.register.trustees.organisation.NamePage as OrganisationNamePage
 import play.api.i18n.Messages
 import play.twirl.api.Html
 import play.twirl.api.HtmlFormat.escape
@@ -33,13 +33,13 @@ import javax.inject.Inject
 
 class CheckAnswersFormatters @Inject() (languageUtils: LanguageUtils, countryOptions: CountryOptions) {
 
-  def formatDate(date: LocalDate)(implicit messages: Messages): Html =
+  def formatDate(date: LocalDate)(using messages: Messages): Html =
     escape(languageUtils.Dates.formatDate(date))
 
   def utr(answer: String): Html =
     escape(answer)
 
-  def yesOrNo(answer: Boolean)(implicit messages: Messages): Html =
+  def yesOrNo(answer: Boolean)(using messages: Messages): Html =
     if (answer) {
       escape(messages("site.yes"))
     } else {
@@ -48,7 +48,7 @@ class CheckAnswersFormatters @Inject() (languageUtils: LanguageUtils, countryOpt
 
   def formatNino(nino: String): Html = escape(Nino(nino).formatted)
 
-  def country(code: String)(implicit messages: Messages): String =
+  def country(code: String)(using messages: Messages): String =
     countryOptions.options().find(_.value.equals(code)).map(_.label).getOrElse("")
 
   def currency(value: String): Html = escape(s"£$value")
@@ -61,7 +61,7 @@ class CheckAnswersFormatters @Inject() (languageUtils: LanguageUtils, countryOpt
   def orgName(index: Int, userAnswers: UserAnswers): String =
     userAnswers.get(OrganisationNamePage(index)).getOrElse("")
 
-  def formatEnum[T](key: String, answer: T)(implicit messages: Messages): Html =
+  def formatEnum[T](key: String, answer: T)(using messages: Messages): Html =
     escape(messages(s"$key.$answer"))
 
   def ukAddress(address: UKAddress): Html = {
@@ -77,7 +77,7 @@ class CheckAnswersFormatters @Inject() (languageUtils: LanguageUtils, countryOpt
     Html(lines.mkString("<br />"))
   }
 
-  def internationalAddress(address: InternationalAddress)(implicit messages: Messages): Html = {
+  def internationalAddress(address: InternationalAddress)(using messages: Messages): Html = {
     val lines =
       Seq(
         Some(escape(address.line1)),
@@ -89,13 +89,13 @@ class CheckAnswersFormatters @Inject() (languageUtils: LanguageUtils, countryOpt
     Html(lines.mkString("<br />"))
   }
 
-  def addressFormatter(address: Address)(implicit messages: Messages): Html =
+  def addressFormatter(address: Address)(using messages: Messages): Html =
     address match {
       case a: UKAddress            => ukAddress(a)
       case a: InternationalAddress => internationalAddress(a)
     }
 
-  def passportOrIDCard(passportOrIdCard: PassportOrIdCardDetails)(implicit messages: Messages): Html = {
+  def passportOrIDCard(passportOrIdCard: PassportOrIdCardDetails)(using messages: Messages): Html = {
     val lines =
       Seq(
         Some(country(passportOrIdCard.country)),

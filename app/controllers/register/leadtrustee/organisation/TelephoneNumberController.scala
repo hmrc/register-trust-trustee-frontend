@@ -21,8 +21,6 @@ import config.annotations.LeadTrusteeOrganisation
 import controllers.actions.StandardActionSets
 import controllers.actions.register.leadtrustee.organisation.NameRequiredActionImpl
 import forms.TelephoneNumberFormProvider
-
-import javax.inject.Inject
 import navigation.Navigator
 import pages.register.leadtrustee.organisation.TelephoneNumberPage
 import play.api.Logging
@@ -34,12 +32,13 @@ import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
 import views.html.InternalServerErrorPageView
 import views.html.register.leadtrustee.organisation.TelephoneNumberView
 
+import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 import scala.util.{Failure, Success}
 
 class TelephoneNumberController @Inject() (
   override val messagesApi: MessagesApi,
-  implicit val frontendAppConfig: FrontendAppConfig,
+  frontendAppConfig: FrontendAppConfig,
   val controllerComponents: MessagesControllerComponents,
   registrationsRepository: RegistrationsRepository,
   @LeadTrusteeOrganisation navigator: Navigator,
@@ -48,7 +47,7 @@ class TelephoneNumberController @Inject() (
   formProvider: TelephoneNumberFormProvider,
   view: TelephoneNumberView,
   errorPageView: InternalServerErrorPageView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport with Logging {
 
   private def actions(index: Int, draftId: String) =
@@ -74,7 +73,7 @@ class TelephoneNumberController @Inject() (
           request.userAnswers.set(TelephoneNumberPage(index), value) match {
             case Success(updatedAnswers) =>
               registrationsRepository.set(updatedAnswers).map { _ =>
-                Redirect(navigator.nextPage(TelephoneNumberPage(index), draftId, updatedAnswers))
+                Redirect(navigator.nextPage(TelephoneNumberPage(index), draftId, updatedAnswers)(using frontendAppConfig))
               }
             case Failure(_)              =>
               logger.error("[TelephoneNumberController][onSubmit] Error while storing user answers")

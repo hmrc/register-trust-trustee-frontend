@@ -18,7 +18,7 @@ package controllers.register.leadtrustee.individual
 
 import config.FrontendAppConfig
 import config.annotations.LeadTrusteeIndividual
-import controllers.actions._
+import controllers.actions.*
 import controllers.actions.register.TrusteeNameRequest
 import controllers.actions.register.leadtrustee.individual.NameRequiredActionImpl
 import forms.DateFormProvider
@@ -40,7 +40,7 @@ import scala.util.{Failure, Success}
 
 class DateOfBirthController @Inject() (
   override val messagesApi: MessagesApi,
-  implicit val frontendAppConfig: FrontendAppConfig,
+  frontendAppConfig: FrontendAppConfig,
   registrationsRepository: RegistrationsRepository,
   @LeadTrusteeIndividual navigator: Navigator,
   standardActionSets: StandardActionSets,
@@ -49,7 +49,7 @@ class DateOfBirthController @Inject() (
   val controllerComponents: MessagesControllerComponents,
   view: DateOfBirthView,
   errorPageView: InternalServerErrorPageView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport with Logging {
 
   private def form: Form[LocalDate] =
@@ -58,7 +58,7 @@ class DateOfBirthController @Inject() (
   private def actions(index: Int, draftId: String): ActionBuilder[TrusteeNameRequest, AnyContent] =
     standardActionSets.indexValidated(draftId, index) andThen nameAction(index)
 
-  private def isLeadTrusteeMatched(index: Int)(implicit request: TrusteeNameRequest[_]) =
+  private def isLeadTrusteeMatched(index: Int)(using request: TrusteeNameRequest[?]) =
     request.userAnswers.isLeadTrusteeMatched(index)
 
   def onPageLoad(index: Int, draftId: String): Action[AnyContent] = actions(index, draftId) { implicit request =>
@@ -74,7 +74,7 @@ class DateOfBirthController @Inject() (
     form
       .bindFromRequest()
       .fold(
-        (formWithErrors: Form[_]) =>
+        (formWithErrors: Form[?]) =>
           Future.successful(
             BadRequest(view(formWithErrors, draftId, index, request.trusteeName, isLeadTrusteeMatched(index)))
           ),
@@ -82,7 +82,7 @@ class DateOfBirthController @Inject() (
           request.userAnswers.set(TrusteesDateOfBirthPage(index), value) match {
             case Success(updatedAnswers) =>
               registrationsRepository.set(updatedAnswers).map { _ =>
-                Redirect(navigator.nextPage(TrusteesDateOfBirthPage(index), draftId, updatedAnswers))
+                Redirect(navigator.nextPage(TrusteesDateOfBirthPage(index), draftId, updatedAnswers)(using frontendAppConfig))
               }
             case Failure(_)              =>
               logger.error("[DateOfBirthController][onSubmit] Error while storing user answers")

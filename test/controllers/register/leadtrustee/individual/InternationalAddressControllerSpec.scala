@@ -26,7 +26,7 @@ import pages.register.leadtrustee.individual.{InternationalAddressPage, Trustees
 import play.api.data.Form
 import play.api.inject.bind
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import utils.countryOptions.CountryOptionsNonUK
 import views.html.register.leadtrustee.individual.InternationalAddressView
 
@@ -70,7 +70,7 @@ class InternationalAddressControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form, index, fakeDraftId, countryOptions.options(), name.toString)(request, messages).toString
+        view(form, index, fakeDraftId, countryOptions.options(), name.toString)(using request, messages).toString
 
       application.stop()
     }
@@ -94,7 +94,7 @@ class InternationalAddressControllerSpec extends SpecBase {
           fakeDraftId,
           countryOptions.options(),
           name.toString
-        )(request, messages).toString
+        )(using request, messages).toString
 
       application.stop()
     }
@@ -147,7 +147,7 @@ class InternationalAddressControllerSpec extends SpecBase {
       status(result) mustEqual BAD_REQUEST
 
       contentAsString(result) mustEqual
-        view(boundForm, index, fakeDraftId, countryOptions.options(), name.toString)(request, messages).toString
+        view(boundForm, index, fakeDraftId, countryOptions.options(), name.toString)(using request, messages).toString
 
       application.stop()
     }

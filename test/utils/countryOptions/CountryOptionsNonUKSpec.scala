@@ -35,7 +35,7 @@ class CountryOptionsNonUKSpec extends SpecBase {
         .build()
 
       val messagesApi                     = app.injector.instanceOf[MessagesApi]
-      implicit val messages: MessagesImpl = MessagesImpl(lang = Lang(ENGLISH), messagesApi = messagesApi)
+      given messages: MessagesImpl = MessagesImpl(lang = Lang(ENGLISH), messagesApi = messagesApi)
 
       val countryOption: CountryOptions = application.injector.instanceOf[CountryOptionsNonUK]
       countryOption.options() mustEqual Seq(InputOption("BE", "Belgium"), InputOption("IE", "Ireland"))
@@ -54,7 +54,7 @@ class CountryOptionsNonUKSpec extends SpecBase {
         .build()
 
       val messagesApi                     = app.injector.instanceOf[MessagesApi]
-      implicit val messages: MessagesImpl = MessagesImpl(lang = Lang(WELSH), messagesApi = messagesApi)
+      given messages: MessagesImpl = MessagesImpl(lang = Lang(WELSH), messagesApi = messagesApi)
 
       val countryOption: CountryOptions = application.injector.instanceOf[CountryOptionsNonUK]
       countryOption.options() mustEqual Seq(InputOption("BE", "Gwlad Belg"), InputOption("IE", "Iwerddon"))

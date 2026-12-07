@@ -21,7 +21,7 @@ import models.registration.pages.DetailsChoice.Passport
 import models.registration.pages.PassportOrIdCardDetails
 import org.scalacheck.Arbitrary.arbitrary
 import pages.behaviours.PageBehaviours
-import pages.register.leadtrustee.individual._
+import pages.register.leadtrustee.individual.*
 
 import java.time.LocalDate
 

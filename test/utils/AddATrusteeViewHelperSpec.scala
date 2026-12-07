@@ -17,20 +17,20 @@
 package utils
 
 import base.SpecBase
-import controllers.register.leadtrustee.individual.{routes => ltiRts}
-import controllers.register.leadtrustee.organisation.{routes => ltoRts}
+import controllers.register.leadtrustee.individual.routes as ltiRts
+import controllers.register.leadtrustee.organisation.routes as ltoRts
 import controllers.register.routes.TrusteeOrLeadTrusteeController
-import controllers.register.trustees.individual.{routes => tiRts}
-import controllers.register.trustees.organisation.{routes => toRts}
-import models.Status._
-import models.core.pages.IndividualOrBusiness._
-import models.core.pages.TrusteeOrLeadTrustee._
+import controllers.register.trustees.individual.routes as tiRts
+import controllers.register.trustees.organisation.routes as toRts
+import models.Status.*
+import models.core.pages.IndividualOrBusiness.*
+import models.core.pages.TrusteeOrLeadTrustee.*
 import models.core.pages.{FullName, InternationalAddress, UKAddress}
-import models.registration.pages.DetailsChoice._
+import models.registration.pages.DetailsChoice.*
 import models.registration.pages.PassportOrIdCardDetails
 import pages.entitystatus.TrusteeStatus
-import pages.register.leadtrustee.{individual => ltind, organisation => ltorg}
-import pages.register.trustees.{individual => tind, organisation => torg}
+import pages.register.leadtrustee.{individual as ltind, organisation as ltorg}
+import pages.register.trustees.{individual as tind, organisation as torg}
 import pages.register.{TrusteeIndividualOrBusinessPage, TrusteeOrLeadTrusteePage}
 import viewmodels.{AddRow, AddToRows}
 

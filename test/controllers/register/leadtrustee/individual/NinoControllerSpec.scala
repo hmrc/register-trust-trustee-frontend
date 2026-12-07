@@ -20,11 +20,11 @@ import base.SpecBase
 import config.annotations.LeadTrusteeIndividual
 import controllers.register.IndexValidation
 import forms.NinoFormProvider
-import models._
+import models.*
 import models.core.pages.FullName
 import navigation.{FakeNavigator, Navigator}
 import org.mockito.ArgumentMatchers.any
-import org.mockito.Mockito._
+import org.mockito.Mockito.*
 import org.mockito.{ArgumentCaptor, Mockito}
 import org.scalacheck.Arbitrary.arbitrary
 import org.scalatest.BeforeAndAfterEach
@@ -32,7 +32,7 @@ import pages.register.leadtrustee.individual.{MatchedYesNoPage, TrusteesNamePage
 import play.api.inject.bind
 import play.api.mvc.{AnyContentAsEmpty, AnyContentAsFormUrlEncoded}
 import play.api.test.FakeRequest
-import play.api.test.Helpers.{route, _}
+import play.api.test.Helpers.{route, *}
 import services.{DraftRegistrationService, TrustsIndividualCheckService}
 import views.html.register.leadtrustee.individual.NinoView
 
@@ -62,12 +62,12 @@ class NinoControllerSpec extends SpecBase with IndexValidation with BeforeAndAft
   val numberOfFailedAttempts: Int    = 1
   val maxNumberOfFailedAttempts: Int = 3
 
-  when(mockService.failedAttempts(any())(any(), any()))
+  when(mockService.failedAttempts(any())(using any(), any()))
     .thenReturn(Future.successful(numberOfFailedAttempts))
 
   override def beforeEach(): Unit = {
     reset(registrationsRepository)
-    when(registrationsRepository.set(any())(any(), any())).thenReturn(Future.successful(true))
+    when(registrationsRepository.set(any())(using any(), any())).thenReturn(Future.successful(true))
   }
 
   "Nino Controller" must {
@@ -76,7 +76,7 @@ class NinoControllerSpec extends SpecBase with IndexValidation with BeforeAndAft
 
       val mockDraftRegistrationService: DraftRegistrationService = Mockito.mock(classOf[DraftRegistrationService])
 
-      when(mockDraftRegistrationService.retrieveSettlorNinos(any())(any())).thenReturn(Future.successful(""))
+      when(mockDraftRegistrationService.retrieveSettlorNinos(any())(using any())).thenReturn(Future.successful(""))
 
       val application = applicationBuilder(userAnswers = Some(baseAnswers))
         .overrides(bind[DraftRegistrationService].toInstance(mockDraftRegistrationService))
@@ -92,7 +92,7 @@ class NinoControllerSpec extends SpecBase with IndexValidation with BeforeAndAft
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form, fakeDraftId, index, trusteeName.toString, readOnly = false)(request, messages).toString
+        view(form, fakeDraftId, index, trusteeName.toString, readOnly = false)(using request, messages).toString
 
       application.stop()
     }
@@ -106,7 +106,7 @@ class NinoControllerSpec extends SpecBase with IndexValidation with BeforeAndAft
 
       val mockDraftRegistrationService = Mockito.mock(classOf[DraftRegistrationService])
 
-      when(mockDraftRegistrationService.retrieveSettlorNinos(any())(any())).thenReturn(Future.successful(""))
+      when(mockDraftRegistrationService.retrieveSettlorNinos(any())(using any())).thenReturn(Future.successful(""))
 
       val application = applicationBuilder(userAnswers = Some(userAnswers))
         .overrides(bind[DraftRegistrationService].toInstance(mockDraftRegistrationService))
@@ -122,7 +122,7 @@ class NinoControllerSpec extends SpecBase with IndexValidation with BeforeAndAft
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form, fakeDraftId, index, trusteeName.toString, readOnly = true)(request, messages).toString
+        view(form, fakeDraftId, index, trusteeName.toString, readOnly = true)(using request, messages).toString
 
       application.stop()
     }
@@ -136,7 +136,7 @@ class NinoControllerSpec extends SpecBase with IndexValidation with BeforeAndAft
 
       val mockDraftRegistrationService = Mockito.mock(classOf[DraftRegistrationService])
 
-      when(mockDraftRegistrationService.retrieveSettlorNinos(any())(any())).thenReturn(Future.successful(""))
+      when(mockDraftRegistrationService.retrieveSettlorNinos(any())(using any())).thenReturn(Future.successful(""))
 
       val application = applicationBuilder(userAnswers = Some(userAnswers))
         .overrides(bind[DraftRegistrationService].toInstance(mockDraftRegistrationService))
@@ -153,7 +153,7 @@ class NinoControllerSpec extends SpecBase with IndexValidation with BeforeAndAft
 
       contentAsString(result) mustEqual
         view(form.fill(validAnswer), fakeDraftId, index, trusteeName.toString, readOnly = false)(
-          request,
+          using request,
           messages
         ).toString
 
@@ -165,7 +165,7 @@ class NinoControllerSpec extends SpecBase with IndexValidation with BeforeAndAft
 
         val mockService = Mockito.mock(classOf[TrustsIndividualCheckService])
 
-        when(mockService.matchLeadTrustee(any(), any())(any(), any()))
+        when(mockService.matchLeadTrustee(any(), any())(using any(), any()))
           .thenReturn(Future.successful(SuccessfulMatchResponse))
 
         val userAnswers = baseAnswers
@@ -175,7 +175,7 @@ class NinoControllerSpec extends SpecBase with IndexValidation with BeforeAndAft
 
         val mockDraftRegistrationService = Mockito.mock(classOf[DraftRegistrationService])
 
-        when(mockDraftRegistrationService.retrieveSettlorNinos(any())(any())).thenReturn(Future.successful(""))
+        when(mockDraftRegistrationService.retrieveSettlorNinos(any())(using any())).thenReturn(Future.successful(""))
 
         val application = applicationBuilder(userAnswers = Some(userAnswers))
           .overrides(
@@ -195,7 +195,7 @@ class NinoControllerSpec extends SpecBase with IndexValidation with BeforeAndAft
         redirectLocation(result).value mustEqual fakeNavigator.desiredRoute.url
 
         val uaCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
-        verify(registrationsRepository).set(uaCaptor.capture)(any(), any())
+        verify(registrationsRepository).set(uaCaptor.capture)(using any(), any())
         uaCaptor.getValue.get(MatchedYesNoPage(index)).get mustBe true
 
         application.stop()
@@ -208,10 +208,10 @@ class NinoControllerSpec extends SpecBase with IndexValidation with BeforeAndAft
 
         val mockService = Mockito.mock(classOf[TrustsIndividualCheckService])
 
-        when(mockService.matchLeadTrustee(any(), any())(any(), any()))
+        when(mockService.matchLeadTrustee(any(), any())(using any(), any()))
           .thenReturn(Future.successful(UnsuccessfulMatchResponse))
 
-        when(mockService.failedAttempts(any())(any(), any()))
+        when(mockService.failedAttempts(any())(using any(), any()))
           .thenReturn(Future.successful(1))
 
         val userAnswers = baseAnswers
@@ -221,7 +221,7 @@ class NinoControllerSpec extends SpecBase with IndexValidation with BeforeAndAft
 
         val mockDraftRegistrationService = Mockito.mock(classOf[DraftRegistrationService])
 
-        when(mockDraftRegistrationService.retrieveSettlorNinos(any())(any())).thenReturn(Future.successful(""))
+        when(mockDraftRegistrationService.retrieveSettlorNinos(any())(using any())).thenReturn(Future.successful(""))
 
         val application = applicationBuilder(userAnswers = Some(userAnswers))
           .overrides(
@@ -241,7 +241,7 @@ class NinoControllerSpec extends SpecBase with IndexValidation with BeforeAndAft
           routes.MatchingFailedController.onPageLoad(index, fakeDraftId).url
 
         val uaCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
-        verify(registrationsRepository, times(2)).set(uaCaptor.capture)(any(), any())
+        verify(registrationsRepository, times(2)).set(uaCaptor.capture)(using any(), any())
         uaCaptor.getValue.get(MatchedYesNoPage(index)).get mustBe false
 
         application.stop()
@@ -250,7 +250,7 @@ class NinoControllerSpec extends SpecBase with IndexValidation with BeforeAndAft
 
     "redirect to matching locked page" when {
       "LockedMatchResponse" in {
-        when(mockService.matchLeadTrustee(any(), any())(any(), any()))
+        when(mockService.matchLeadTrustee(any(), any())(using any(), any()))
           .thenReturn(Future.successful(LockedMatchResponse))
 
         val userAnswers = baseAnswers
@@ -260,7 +260,7 @@ class NinoControllerSpec extends SpecBase with IndexValidation with BeforeAndAft
 
         val mockDraftRegistrationService = Mockito.mock(classOf[DraftRegistrationService])
 
-        when(mockDraftRegistrationService.retrieveSettlorNinos(any())(any()))
+        when(mockDraftRegistrationService.retrieveSettlorNinos(any())(using any()))
           .thenReturn(Future.successful(""))
 
         val application = applicationBuilder(userAnswers = Some(userAnswers))
@@ -281,19 +281,19 @@ class NinoControllerSpec extends SpecBase with IndexValidation with BeforeAndAft
           routes.MatchingLockedController.onPageLoad(index, fakeDraftId).url
 
         val uaCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
-        verify(registrationsRepository, times(2)).set(uaCaptor.capture)(any(), any())
+        verify(registrationsRepository, times(2)).set(uaCaptor.capture)(using any(), any())
         uaCaptor.getValue.get(MatchedYesNoPage(index)).get mustBe false
 
         application.stop()
       }
 
       "lead trustee not matched 3 or more times" in {
-        when(mockService.failedAttempts(any())(any(), any()))
+        when(mockService.failedAttempts(any())(using any(), any()))
           .thenReturn(Future.successful(maxNumberOfFailedAttempts))
 
         val mockDraftRegistrationService = Mockito.mock(classOf[DraftRegistrationService])
 
-        when(mockDraftRegistrationService.retrieveSettlorNinos(any())(any()))
+        when(mockDraftRegistrationService.retrieveSettlorNinos(any())(using any()))
           .thenReturn(Future.successful(""))
 
         val userAnswers = baseAnswers
@@ -325,7 +325,7 @@ class NinoControllerSpec extends SpecBase with IndexValidation with BeforeAndAft
 
         val mockService = Mockito.mock(classOf[TrustsIndividualCheckService])
 
-        when(mockService.matchLeadTrustee(any(), any())(any(), any()))
+        when(mockService.matchLeadTrustee(any(), any())(using any(), any()))
           .thenReturn(Future.successful(IssueBuildingPayloadResponse))
 
         val userAnswers = baseAnswers
@@ -335,7 +335,7 @@ class NinoControllerSpec extends SpecBase with IndexValidation with BeforeAndAft
 
         val mockDraftRegistrationService = Mockito.mock(classOf[DraftRegistrationService])
 
-        when(mockDraftRegistrationService.retrieveSettlorNinos(any())(any())).thenReturn(Future.successful(""))
+        when(mockDraftRegistrationService.retrieveSettlorNinos(any())(using any())).thenReturn(Future.successful(""))
 
         val application = applicationBuilder(userAnswers = Some(userAnswers))
           .overrides(
@@ -352,7 +352,7 @@ class NinoControllerSpec extends SpecBase with IndexValidation with BeforeAndAft
         status(result) mustEqual INTERNAL_SERVER_ERROR
 
         val uaCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
-        verify(registrationsRepository).set(uaCaptor.capture)(any(), any())
+        verify(registrationsRepository).set(uaCaptor.capture)(using any(), any())
         uaCaptor.getValue.get(MatchedYesNoPage(index)).get mustBe false
 
         application.stop()
@@ -362,7 +362,7 @@ class NinoControllerSpec extends SpecBase with IndexValidation with BeforeAndAft
 
         val mockService = Mockito.mock(classOf[TrustsIndividualCheckService])
 
-        when(mockService.matchLeadTrustee(any(), any())(any(), any()))
+        when(mockService.matchLeadTrustee(any(), any())(using any(), any()))
           .thenReturn(Future.successful(ServiceUnavailableErrorResponse))
 
         val userAnswers = baseAnswers
@@ -372,7 +372,7 @@ class NinoControllerSpec extends SpecBase with IndexValidation with BeforeAndAft
 
         val mockDraftRegistrationService = Mockito.mock(classOf[DraftRegistrationService])
 
-        when(mockDraftRegistrationService.retrieveSettlorNinos(any())(any())).thenReturn(Future.successful(""))
+        when(mockDraftRegistrationService.retrieveSettlorNinos(any())(using any())).thenReturn(Future.successful(""))
 
         val application = applicationBuilder(userAnswers = Some(userAnswers))
           .overrides(
@@ -389,7 +389,7 @@ class NinoControllerSpec extends SpecBase with IndexValidation with BeforeAndAft
         status(result) mustEqual INTERNAL_SERVER_ERROR
 
         val uaCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
-        verify(registrationsRepository).set(uaCaptor.capture)(any(), any())
+        verify(registrationsRepository).set(uaCaptor.capture)(using any(), any())
         uaCaptor.getValue.get(MatchedYesNoPage(index)).get mustBe false
 
         application.stop()
@@ -399,7 +399,7 @@ class NinoControllerSpec extends SpecBase with IndexValidation with BeforeAndAft
 
         val mockService = Mockito.mock(classOf[TrustsIndividualCheckService])
 
-        when(mockService.matchLeadTrustee(any(), any())(any(), any()))
+        when(mockService.matchLeadTrustee(any(), any())(using any(), any()))
           .thenReturn(Future.successful(TechnicalDifficultiesErrorResponse))
 
         val userAnswers = baseAnswers
@@ -409,7 +409,7 @@ class NinoControllerSpec extends SpecBase with IndexValidation with BeforeAndAft
 
         val mockDraftRegistrationService = Mockito.mock(classOf[DraftRegistrationService])
 
-        when(mockDraftRegistrationService.retrieveSettlorNinos(any())(any())).thenReturn(Future.successful(""))
+        when(mockDraftRegistrationService.retrieveSettlorNinos(any())(using any())).thenReturn(Future.successful(""))
 
         val application = applicationBuilder(userAnswers = Some(userAnswers))
           .overrides(
@@ -426,7 +426,7 @@ class NinoControllerSpec extends SpecBase with IndexValidation with BeforeAndAft
         status(result) mustEqual INTERNAL_SERVER_ERROR
 
         val uaCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
-        verify(registrationsRepository).set(uaCaptor.capture)(any(), any())
+        verify(registrationsRepository).set(uaCaptor.capture)(using any(), any())
         uaCaptor.getValue.get(MatchedYesNoPage(index)).get mustBe false
 
         application.stop()
@@ -443,7 +443,7 @@ class NinoControllerSpec extends SpecBase with IndexValidation with BeforeAndAft
 
         val mockDraftRegistrationService = Mockito.mock(classOf[DraftRegistrationService])
 
-        when(mockDraftRegistrationService.retrieveSettlorNinos(any())(any())).thenReturn(Future.successful(""))
+        when(mockDraftRegistrationService.retrieveSettlorNinos(any())(using any())).thenReturn(Future.successful(""))
 
         val application = applicationBuilder(userAnswers = Some(userAnswers))
           .overrides(bind[DraftRegistrationService].toInstance(mockDraftRegistrationService))
@@ -461,7 +461,7 @@ class NinoControllerSpec extends SpecBase with IndexValidation with BeforeAndAft
         status(result) mustEqual BAD_REQUEST
 
         contentAsString(result) mustEqual
-          view(boundForm, fakeDraftId, index, trusteeName.toString, readOnly = false)(request, messages).toString
+          view(boundForm, fakeDraftId, index, trusteeName.toString, readOnly = false)(using request, messages).toString
 
         application.stop()
       }
@@ -475,7 +475,7 @@ class NinoControllerSpec extends SpecBase with IndexValidation with BeforeAndAft
 
         val mockDraftRegistrationService = Mockito.mock(classOf[DraftRegistrationService])
 
-        when(mockDraftRegistrationService.retrieveSettlorNinos(any())(any())).thenReturn(Future.successful(""))
+        when(mockDraftRegistrationService.retrieveSettlorNinos(any())(using any())).thenReturn(Future.successful(""))
 
         val application = applicationBuilder(userAnswers = Some(userAnswers))
           .overrides(bind[DraftRegistrationService].toInstance(mockDraftRegistrationService))
@@ -495,7 +495,7 @@ class NinoControllerSpec extends SpecBase with IndexValidation with BeforeAndAft
         status(result) mustEqual BAD_REQUEST
 
         contentAsString(result) mustEqual
-          view(boundForm, fakeDraftId, index, trusteeName.toString, readOnly = false)(request, messages).toString
+          view(boundForm, fakeDraftId, index, trusteeName.toString, readOnly = false)(using request, messages).toString
 
         application.stop()
       }

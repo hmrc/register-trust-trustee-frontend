@@ -48,7 +48,7 @@ import scala.util.{Failure, Success}
 
 class AddATrusteeController @Inject() (
   override val messagesApi: MessagesApi,
-  implicit val frontendAppConfig: FrontendAppConfig,
+  frontendAppConfig: FrontendAppConfig,
   registrationsRepository: RegistrationsRepository,
   navigator: Navigator,
   standardActionSets: StandardActionSets,
@@ -61,7 +61,7 @@ class AddATrusteeController @Inject() (
   trustsStoreService: TrustsStoreService,
   registrationProgress: RegistrationProgress,
   errorPageView: InternalServerErrorPageView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport with Enumerable.Implicits with Logging {
 
   private val addAnotherForm = addAnotherFormProvider()
@@ -70,7 +70,7 @@ class AddATrusteeController @Inject() (
   private def actions(draftId: String): ActionBuilder[RegistrationDataRequest, AnyContent] =
     standardActionSets.identifiedUserWithData(draftId)
 
-  private def dynamicHeading(count: Int)(implicit mp: MessagesProvider): String =
+  private def dynamicHeading(count: Int)(using mp: MessagesProvider): String =
     count match {
       case x if x <= 1 => Messages("addATrustee.heading")
       case _           => Messages("addATrustee.count.heading", count)
@@ -115,13 +115,13 @@ class AddATrusteeController @Inject() (
     yesNoForm
       .bindFromRequest()
       .fold(
-        (formWithErrors: Form[_]) => Future.successful(BadRequest(yesNoView(formWithErrors, draftId))),
+        (formWithErrors: Form[?]) => Future.successful(BadRequest(yesNoView(formWithErrors, draftId))),
         value =>
           request.userAnswers.set(AddATrusteeYesNoPage, value) match {
             case Success(updatedAnswers) =>
               registrationsRepository.set(updatedAnswers).map { _ =>
                 setTaskStatus(draftId, TaskStatus.InProgress)
-                Redirect(navigator.nextPage(AddATrusteeYesNoPage, draftId, updatedAnswers))
+                Redirect(navigator.nextPage(AddATrusteeYesNoPage, draftId, updatedAnswers)(using frontendAppConfig))
               }
             case Failure(_)              =>
               logger.error("[AddATrusteeController][submitOne] Error while storing user answers")
@@ -134,7 +134,7 @@ class AddATrusteeController @Inject() (
     addAnotherForm
       .bindFromRequest()
       .fold(
-        (formWithErrors: Form[_]) => {
+        (formWithErrors: Form[?]) => {
 
           val trustees = new AddATrusteeViewHelper(request.userAnswers, draftId).rows
 
@@ -158,7 +158,7 @@ class AddATrusteeController @Inject() (
             case Success(updatedAnswers) =>
               registrationsRepository.set(updatedAnswers).map { _ =>
                 setTaskStatus(updatedAnswers, draftId, value)
-                Redirect(navigator.nextPage(AddATrusteePage, draftId, updatedAnswers))
+                Redirect(navigator.nextPage(AddATrusteePage, draftId, updatedAnswers)(using frontendAppConfig))
               }
             case Failure(_)              =>
               logger.error("[AddATrusteeController][submitAnother] Error while storing user answers")
@@ -173,7 +173,7 @@ class AddATrusteeController @Inject() (
     addAnotherForm
       .bindFromRequest()
       .fold(
-        (formWithErrors: Form[_]) => {
+        (formWithErrors: Form[?]) => {
 
           val trustees = new AddATrusteeViewHelper(request.userAnswers, draftId).rows
 
@@ -200,7 +200,7 @@ class AddATrusteeController @Inject() (
                 if (value == YesNow) {
                   Redirect(routes.TrusteeIndividualOrBusinessController.onPageLoad(index, draftId))
                 } else {
-                  Redirect(navigator.nextPage(AddATrusteePage, draftId, updatedAnswers))
+                  Redirect(navigator.nextPage(AddATrusteePage, draftId, updatedAnswers)(using frontendAppConfig))
                 }
               }
             case Failure(_)              =>
@@ -217,7 +217,7 @@ class AddATrusteeController @Inject() (
       case Success(updatedAnswers) =>
         registrationsRepository.set(updatedAnswers).map { _ =>
           setTaskStatus(updatedAnswers, draftId, status)
-          Redirect(navigator.nextPage(AddATrusteePage, draftId, updatedAnswers))
+          Redirect(navigator.nextPage(AddATrusteePage, draftId, updatedAnswers)(using frontendAppConfig))
         }
       case Failure(_)              =>
         logger.error("[AddATrusteeController][submitComplete] Error while storing user answers")
@@ -225,8 +225,7 @@ class AddATrusteeController @Inject() (
     }
   }
 
-  private def setTaskStatus(userAnswers: UserAnswers, draftId: String, selection: AddATrustee)(implicit
-    hc: HeaderCarrier
+  private def setTaskStatus(userAnswers: UserAnswers, draftId: String, selection: AddATrustee)(using hc: HeaderCarrier
   ): Future[HttpResponse] = {
     val status = (selection, registrationProgress.trusteesStatus(userAnswers)) match {
       case (NoComplete, Some(Completed)) => TaskStatus.Completed
@@ -236,7 +235,7 @@ class AddATrusteeController @Inject() (
     setTaskStatus(draftId, status)
   }
 
-  private def setTaskStatus(draftId: String, taskStatus: TaskStatus)(implicit hc: HeaderCarrier): Future[HttpResponse] =
+  private def setTaskStatus(draftId: String, taskStatus: TaskStatus)(using hc: HeaderCarrier): Future[HttpResponse] =
     trustsStoreService.updateTaskStatus(draftId, taskStatus)
 
 }
