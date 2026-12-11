@@ -18,7 +18,7 @@ package mapping.registration
 
 import base.SpecBase
 import generators.Generators
-import models.core.pages.TrusteeOrLeadTrustee._
+import models.core.pages.TrusteeOrLeadTrustee.*
 import models.core.pages.{FullName, IndividualOrBusiness, InternationalAddress, UKAddress}
 import models.registration.pages.{DetailsChoice, PassportOrIdCardDetails}
 import models.{
@@ -28,7 +28,7 @@ import models.{
 import org.scalatest.OptionValues
 import org.scalatest.matchers.must.Matchers
 import pages.register
-import pages.register.leadtrustee.{individual => ltind, organisation => ltorg}
+import pages.register.leadtrustee.{individual as ltind, organisation as ltorg}
 import pages.register.{TrusteeIndividualOrBusinessPage, TrusteeOrLeadTrusteePage}
 
 import java.time.LocalDate

@@ -39,7 +39,7 @@ trait ViewBehaviours extends ViewSpecBase {
         "display the correct browser title" in {
 
           val doc = asDocument(view)
-          assertEqualsMessage(doc, "title", s"$messageKeyPrefix.title", args: _*)
+          assertEqualsMessage(doc, "title", s"$messageKeyPrefix.title", args*)
         }
 
         "display language toggles" in {
@@ -55,7 +55,7 @@ trait ViewBehaviours extends ViewSpecBase {
     "display the correct page title" in {
 
       val doc = asDocument(view)
-      assertPageTitleEqualsMessage(doc, s"$messageKeyPrefix.heading", args: _*)
+      assertPageTitleEqualsMessage(doc, s"$messageKeyPrefix.heading", args*)
     }
 
   def pageWithTitleAndSectionSubheading(view: HtmlFormat.Appendable, messageKeyPrefix: String): Unit =
@@ -74,7 +74,7 @@ trait ViewBehaviours extends ViewSpecBase {
     "display the correct page title with caption" in {
 
       val doc = asDocument(view)
-      assertPageTitleWithCaptionEqualsMessage(doc, messageKeyPrefix, captionParam, args: _*)
+      assertPageTitleWithCaptionEqualsMessage(doc, messageKeyPrefix, captionParam, args*)
     }
 
   def pageWithGuidance(view: HtmlFormat.Appendable, messageKeyPrefix: String, expectedGuidanceKeys: String*): Unit =

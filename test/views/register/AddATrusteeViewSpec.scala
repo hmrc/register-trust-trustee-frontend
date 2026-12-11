@@ -44,7 +44,7 @@ class AddATrusteeViewSpec extends OptionsViewBehaviours with TabularDataViewBeha
 
     "lead trustee defined" must {
 
-      def applyView(form: Form[_]): HtmlFormat.Appendable = {
+      def applyView(form: Form[?]): HtmlFormat.Appendable = {
         val view: AddATrusteeView = viewFor[AddATrusteeView](Some(emptyUserAnswers))
         view.apply(
           form,
@@ -53,7 +53,7 @@ class AddATrusteeViewSpec extends OptionsViewBehaviours with TabularDataViewBeha
           completeRows,
           isLeadTrusteeDefined = true,
           s"You have added $total trustees"
-        )(fakeRequest, messages)
+        )(using fakeRequest, messages)
       }
 
       val view = applyView(form)
@@ -79,7 +79,7 @@ class AddATrusteeViewSpec extends OptionsViewBehaviours with TabularDataViewBeha
 
     "lead trustee undefined" must {
 
-      def applyView(form: Form[_]): HtmlFormat.Appendable = {
+      def applyView(form: Form[?]): HtmlFormat.Appendable = {
         val view: AddATrusteeView = viewFor[AddATrusteeView](Some(emptyUserAnswers))
         view.apply(
           form,
@@ -88,7 +88,7 @@ class AddATrusteeViewSpec extends OptionsViewBehaviours with TabularDataViewBeha
           completeRows,
           isLeadTrusteeDefined = false,
           s"You have added $total trustees"
-        )(fakeRequest, messages)
+        )(using fakeRequest, messages)
       }
 
       val view = applyView(form)

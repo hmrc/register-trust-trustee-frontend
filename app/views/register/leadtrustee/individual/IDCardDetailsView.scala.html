@@ -14,7 +14,7 @@
  * limitations under the License.
  *@
 
-@import controllers.register.leadtrustee.individual.routes._
+@import controllers.register.leadtrustee.individual.routes.*
 @import views.html.components.{Heading, ErrorSummary, InputDate, InputText, SubmitButton, InputSelect}
 @import utils.InputOption
 
@@ -29,7 +29,7 @@
     formHelper: FormWithCSRF
 )
 
-@(form: Form[_], countryOptions:Seq[InputOption], draftId: String, index: Int, name: String)(implicit request: Request[_], messages: Messages)
+@(form: Form[?], countryOptions:Seq[InputOption], draftId: String, index: Int, name: String)(using request: Request[?], messages: Messages)
 
 @main_template(
     title = s"${errorPrefix(form)}${messages("leadTrustee.individual.iDCardDetails.title")}",

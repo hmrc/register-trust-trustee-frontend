@@ -35,7 +35,7 @@ object TrusteeOrLeadTrustee extends Enumerable.Implicits {
     RadioOption("trusteeOrLeadTrustee", value.toString)
   }
 
-  implicit val enumerable: Enumerable[TrusteeOrLeadTrustee] =
-    Enumerable(values.toSeq.map(v => v.toString -> v): _*)
+  given enumerable: Enumerable[TrusteeOrLeadTrustee] =
+    Enumerable(values.toSeq.map(v => v.toString -> v)*)
 
 }

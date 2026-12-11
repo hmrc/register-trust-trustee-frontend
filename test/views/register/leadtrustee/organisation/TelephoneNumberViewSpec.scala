@@ -34,8 +34,8 @@ class TelephoneNumberViewSpec extends StringViewBehaviours {
 
     val view = viewFor[TelephoneNumberView](Some(emptyUserAnswers))
 
-    def applyView(form: Form[_]): HtmlFormat.Appendable =
-      view.apply(form, fakeDraftId, index, fakeName)(fakeRequest, messages)
+    def applyView(form: Form[?]): HtmlFormat.Appendable =
+      view.apply(form, fakeDraftId, index, fakeName)(using fakeRequest, messages)
 
     behave like pageWithHint(form, applyView, s"$messageKeyPrefix.hint")
 

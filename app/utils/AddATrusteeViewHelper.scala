@@ -16,11 +16,11 @@
 
 package utils
 
-import controllers.register.leadtrustee.individual.{routes => ltiRts}
-import controllers.register.leadtrustee.organisation.{routes => ltoRts}
-import controllers.register.{routes => rts}
-import controllers.register.trustees.individual.{routes => tiRts}
-import controllers.register.trustees.organisation.{routes => toRts}
+import controllers.register.leadtrustee.individual.routes as ltiRts
+import controllers.register.leadtrustee.organisation.routes as ltoRts
+import controllers.register.routes as rts
+import controllers.register.trustees.individual.routes as tiRts
+import controllers.register.trustees.organisation.routes as toRts
 import models.Status.{Completed, InProgress}
 import models.UserAnswers
 import models.core.pages.IndividualOrBusiness
@@ -28,10 +28,10 @@ import models.core.pages.IndividualOrBusiness.{Business, Individual}
 import play.api.i18n.Messages
 import play.api.mvc.Call
 import sections.Trustees
-import viewmodels._
+import viewmodels.*
 import viewmodels.addAnother.TrusteeViewModel
 
-class AddATrusteeViewHelper(userAnswers: UserAnswers, draftId: String)(implicit messages: Messages) {
+class AddATrusteeViewHelper(userAnswers: UserAnswers, draftId: String)(using messages: Messages) {
 
   private def render(trustee: (TrusteeViewModel, Int)): AddRow = {
 
@@ -51,8 +51,6 @@ class AddATrusteeViewHelper(userAnswers: UserAnswers, draftId: String)(implicit 
       }
       if (viewModel.isLead) renderForLead(key) else key
     }
-
-    case class ChangeLink(inProgressRoute: String, completedRoute: String)
 
     val changeLink: Call =
       viewModel match {

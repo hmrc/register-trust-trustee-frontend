@@ -23,8 +23,8 @@ import scala.util.Try
 trait Cleanup {
 
   def removeTrusteeIndividual(userAnswers: UserAnswers, index: Int): Try[UserAnswers] = {
-    import pages.register.trustees.individual._
-    import pages.register.trustees.individual.mld5._
+    import pages.register.trustees.individual.*
+    import pages.register.trustees.individual.mld5.*
 
     userAnswers
       .remove(NamePage(index))
@@ -50,8 +50,8 @@ trait Cleanup {
   }
 
   def removeTrusteeBusiness(userAnswers: UserAnswers, index: Int): Try[UserAnswers] = {
-    import pages.register.trustees.organisation._
-    import pages.register.trustees.organisation.mld5._
+    import pages.register.trustees.organisation.*
+    import pages.register.trustees.organisation.mld5.*
 
     userAnswers
       .remove(NamePage(index))
@@ -67,8 +67,8 @@ trait Cleanup {
   }
 
   def removeLeadTrusteeIndividual(userAnswers: UserAnswers, index: Int): Try[UserAnswers] = {
-    import pages.register.leadtrustee.individual._
-    import pages.register.leadtrustee.individual.mld5._
+    import pages.register.leadtrustee.individual.*
+    import pages.register.leadtrustee.individual.mld5.*
 
     userAnswers
       .remove(TrusteesNamePage(index))
@@ -92,8 +92,8 @@ trait Cleanup {
   }
 
   def removeLeadTrusteeBusiness(userAnswers: UserAnswers, index: Int): Try[UserAnswers] = {
-    import pages.register.leadtrustee.organisation._
-    import pages.register.leadtrustee.organisation.mld5._
+    import pages.register.leadtrustee.organisation.*
+    import pages.register.leadtrustee.organisation.mld5.*
 
     userAnswers
       .remove(UkRegisteredYesNoPage(index))

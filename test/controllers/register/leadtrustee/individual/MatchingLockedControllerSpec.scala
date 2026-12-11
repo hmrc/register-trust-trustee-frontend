@@ -19,13 +19,13 @@ package controllers.register.leadtrustee.individual
 import base.SpecBase
 import models.UserAnswers
 import models.core.pages.FullName
-import models.registration.pages.DetailsChoice._
+import models.registration.pages.DetailsChoice.*
 import org.mockito.ArgumentCaptor
 import org.mockito.ArgumentMatchers.any
 import org.mockito.Mockito.{reset, verify, when}
-import pages.register.leadtrustee.individual._
+import pages.register.leadtrustee.individual.*
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import views.html.register.leadtrustee.individual.MatchingLockedView
 
 import scala.concurrent.Future
@@ -67,7 +67,7 @@ class MatchingLockedControllerSpec extends SpecBase {
           status(result) mustEqual OK
 
           contentAsString(result) mustEqual
-            view(fakeDraftId, index, name.toString)(request, messages).toString
+            view(fakeDraftId, index, name.toString)(using request, messages).toString
 
           application.stop()
         }
@@ -99,7 +99,7 @@ class MatchingLockedControllerSpec extends SpecBase {
         "amend user answers and redirect to passport page" in {
 
           reset(registrationsRepository)
-          when(registrationsRepository.set(any())(any(), any())).thenReturn(Future.successful(true))
+          when(registrationsRepository.set(any())(using any(), any())).thenReturn(Future.successful(true))
 
           val application = applicationBuilder(userAnswers = Some(baseAnswers)).build()
 
@@ -112,7 +112,7 @@ class MatchingLockedControllerSpec extends SpecBase {
           redirectLocation(result).value mustEqual routes.PassportDetailsController.onPageLoad(index, fakeDraftId).url
 
           val uaCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
-          verify(registrationsRepository).set(uaCaptor.capture)(any(), any())
+          verify(registrationsRepository).set(uaCaptor.capture)(using any(), any())
 
           uaCaptor.getValue.get(TrusteeNinoYesNoPage(index)).get     mustBe false
           uaCaptor.getValue.get(TrusteesNinoPage(index))             mustBe None
@@ -148,7 +148,7 @@ class MatchingLockedControllerSpec extends SpecBase {
         "amend user answers and redirect to id card page" in {
 
           reset(registrationsRepository)
-          when(registrationsRepository.set(any())(any(), any())).thenReturn(Future.successful(true))
+          when(registrationsRepository.set(any())(using any(), any())).thenReturn(Future.successful(true))
 
           val application = applicationBuilder(userAnswers = Some(baseAnswers)).build()
 
@@ -161,7 +161,7 @@ class MatchingLockedControllerSpec extends SpecBase {
           redirectLocation(result).value mustEqual routes.IDCardDetailsController.onPageLoad(index, fakeDraftId).url
 
           val uaCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
-          verify(registrationsRepository).set(uaCaptor.capture)(any(), any())
+          verify(registrationsRepository).set(uaCaptor.capture)(using any(), any())
 
           uaCaptor.getValue.get(TrusteeNinoYesNoPage(index)).get     mustBe false
           uaCaptor.getValue.get(TrusteesNinoPage(index))             mustBe None

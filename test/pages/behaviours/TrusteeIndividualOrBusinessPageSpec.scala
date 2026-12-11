@@ -19,13 +19,13 @@ package pages.behaviours
 import models.Status.Completed
 import models.UserAnswers
 import models.core.pages.IndividualOrBusiness
-import models.core.pages.IndividualOrBusiness._
+import models.core.pages.IndividualOrBusiness.*
 import org.scalacheck.Arbitrary.arbitrary
-import pages.behaviours.SetUserAnswers.SetAnswers
+import pages.behaviours.SetUserAnswers.*
 import pages.entitystatus.TrusteeStatus
 import pages.register.TrusteeIndividualOrBusinessPage
-import pages.register.leadtrustee.{individual => ltind, organisation => ltorg}
-import pages.register.trustees.{individual => tind, organisation => torg}
+import pages.register.leadtrustee.{individual as ltind, organisation as ltorg}
+import pages.register.trustees.{individual as tind, organisation as torg}
 
 class TrusteeIndividualOrBusinessPageSpec extends PageBehaviours {
 

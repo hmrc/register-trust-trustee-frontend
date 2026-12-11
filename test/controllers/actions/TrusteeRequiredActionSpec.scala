@@ -33,14 +33,14 @@ import play.api.test.Helpers.{defaultAwaitTimeout, redirectLocation, status}
 import uk.gov.hmrc.auth.core.{AffinityGroup, Enrolments}
 import viewmodels.addAnother.TrusteeViewModel
 
-import scala.concurrent.Future
+import scala.concurrent.{ExecutionContext, Future}
 
 class TrusteeRequiredActionSpec extends SpecBase with ScalaFutures {
 
   private val index: Int   = 0
   private val name: String = "Name"
 
-  class Harness(index: Int) extends TrusteeRequiredAction(index, fakeDraftId) {
+  class Harness(index: Int) extends TrusteeRequiredAction(index, fakeDraftId)(ExecutionContext.global) {
 
     def callRefine[A](request: RegistrationDataRequest[A]): Future[Either[Result, RemoveIndexRequest[A]]] = refine(
       request

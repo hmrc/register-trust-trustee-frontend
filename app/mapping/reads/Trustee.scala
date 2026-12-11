@@ -39,23 +39,16 @@ trait LeadTrustee extends Trustee {
 
 object Trustee {
 
-  implicit class ReadsWithContravariantOr[A](a: Reads[A]) {
+  given reads: Reads[Trustee] =
+    TrusteeIndividual.reads
+      .widen[Trustee]
+      .orElse(LeadTrusteeIndividual.reads.widen[Trustee])
+      .orElse(TrusteeOrganisation.reads.widen[Trustee])
+      .orElse(LeadTrusteeOrganisation.reads.widen[Trustee])
 
-    def or[B >: A](b: Reads[B]): Reads[B] =
-      a.map[B](identity).orElse(b)
-
-  }
-
-  implicit def convertToSupertype[A, B >: A](a: Reads[A]): Reads[B] =
-    a.map(identity)
-
-  implicit lazy val reads: Reads[Trustee] =
-    TrusteeIndividual.reads or
-      LeadTrusteeIndividual.reads or
-      TrusteeOrganisation.reads or
-      LeadTrusteeOrganisation.reads
-
-  implicit lazy val optionalReads: Reads[Option[Trustee]] =
-    reads.map(Some(_)) or Reads(_ => JsSuccess(None))
+  given optionalReads: Reads[Option[Trustee]] =
+    reads
+      .map[Option[Trustee]](Some(_))
+      .orElse(Reads[Option[Trustee]](_ => JsSuccess(None)))
 
 }

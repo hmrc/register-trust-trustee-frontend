@@ -27,7 +27,7 @@ class InternalServerErrorPageViewSpec extends ViewBehaviours {
 
     val view = application.injector.instanceOf[InternalServerErrorPageView]
 
-    val applyView = view.apply()(fakeRequest, messages)
+    val applyView = view.apply()(using fakeRequest, messages)
 
     behave like normalPage(applyView, "internal_server_error_page")
 

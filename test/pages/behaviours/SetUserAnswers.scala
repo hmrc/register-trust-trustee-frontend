@@ -21,8 +21,8 @@ import models.registration.pages.DetailsChoice.Passport
 import models.registration.pages.PassportOrIdCardDetails
 import models.{UserAnswers, YesNoDontKnow}
 import org.scalatest.TryValues.convertTryToSuccessOrFailure
-import pages.register.leadtrustee.{individual => ltind, organisation => ltorg}
-import pages.register.trustees.{individual => tind, organisation => torg}
+import pages.register.leadtrustee.{individual as ltind, organisation as ltorg}
+import pages.register.trustees.{individual as tind, organisation as torg}
 
 import java.time.LocalDate
 
@@ -40,7 +40,7 @@ object SetUserAnswers {
   private val email: String                                    = "email"
   private val tel: String                                      = "tel"
 
-  implicit class SetAnswers(userAnswers: UserAnswers) {
+  extension (userAnswers: UserAnswers) {
 
     def setLeadIndividualAnswers(index: Int): UserAnswers =
       userAnswers

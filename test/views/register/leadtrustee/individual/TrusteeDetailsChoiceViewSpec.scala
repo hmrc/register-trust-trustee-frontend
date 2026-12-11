@@ -40,8 +40,8 @@ class TrusteeDetailsChoiceViewSpec extends OptionsViewBehaviours {
 
     val view = viewFor[TrusteeDetailsChoiceView](Some(emptyUserAnswers))
 
-    def applyView(form: Form[_]): HtmlFormat.Appendable =
-      view.apply(form, fakeDraftId, index, name.toString)(fakeRequest, messages)
+    def applyView(form: Form[?]): HtmlFormat.Appendable =
+      view.apply(form, fakeDraftId, index, name.toString)(using fakeRequest, messages)
 
     behave like normalPage(applyView(form), messageKeyPrefix)
 

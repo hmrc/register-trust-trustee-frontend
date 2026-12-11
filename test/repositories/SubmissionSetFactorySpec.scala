@@ -18,13 +18,13 @@ package repositories
 
 import base.SpecBase
 import models.RegistrationSubmission.{AnswerRow, AnswerSection}
-import models.core.pages.TrusteeOrLeadTrustee._
+import models.core.pages.TrusteeOrLeadTrustee.*
 import models.core.pages.{FullName, IndividualOrBusiness, UKAddress}
 import models.registration.pages.AddATrustee
 import models.{RegistrationSubmission, Status, UserAnswers}
 import pages.entitystatus.TrusteeStatus
-import pages.register.leadtrustee.{individual => ltind}
-import pages.register.trustees.{organisation => torg}
+import pages.register.leadtrustee.individual as ltind
+import pages.register.trustees.organisation as torg
 import pages.register.{AddATrusteePage, TrusteeIndividualOrBusinessPage, TrusteeOrLeadTrusteePage}
 import play.api.libs.json.{JsBoolean, JsString, Json}
 

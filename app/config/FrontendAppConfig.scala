@@ -84,7 +84,7 @@ class FrontendAppConfig @Inject() (configuration: Configuration) {
   lazy val maxPassportDate: LocalDate   = getDate("maximumPassport")
   lazy val minLeadTrusteeDob: LocalDate = getDate("minLeadTrusteeDob")
 
-  def helplineUrl(implicit messages: Messages): String = {
+  def helplineUrl(using messages: Messages): String = {
     val path = messages.lang.code match {
       case WELSH => "urls.welshHelpline"
       case _     => "urls.trustsHelpline"

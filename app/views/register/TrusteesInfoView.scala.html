@@ -14,7 +14,7 @@
  * limitations under the License.
  *@
 
-@import controllers.register.routes._
+@import controllers.register.routes.*
 @import views.html.components.{HeadingWithCaption, SubmitButton, BulletList, Warning}
 
 @this(
@@ -26,7 +26,7 @@
     formHelper: FormWithCSRF
 )
 
-@(draftId: String)(implicit request: Request[_], messages: Messages)
+@(draftId: String)(using request: Request[?], messages: Messages)
 
 @main_template(
     title = messages("trusteesInfo.5mld.title"),

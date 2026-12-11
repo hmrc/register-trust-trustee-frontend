@@ -21,8 +21,6 @@ import config.annotations.LeadTrusteeOrganisation
 import controllers.actions.StandardActionSets
 import controllers.actions.register.leadtrustee.organisation.NameRequiredActionImpl
 import forms.YesNoFormProvider
-
-import javax.inject.Inject
 import navigation.Navigator
 import pages.register.leadtrustee.organisation.EmailAddressYesNoPage
 import play.api.Logging
@@ -34,12 +32,13 @@ import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
 import views.html.InternalServerErrorPageView
 import views.html.register.leadtrustee.organisation.EmailAddressYesNoView
 
+import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 import scala.util.{Failure, Success}
 
 class EmailAddressYesNoController @Inject() (
   val controllerComponents: MessagesControllerComponents,
-  implicit val frontendAppConfig: FrontendAppConfig,
+  frontendAppConfig: FrontendAppConfig,
   registrationsRepository: RegistrationsRepository,
   @LeadTrusteeOrganisation navigator: Navigator,
   standardActionSets: StandardActionSets,
@@ -47,7 +46,7 @@ class EmailAddressYesNoController @Inject() (
   formProvider: YesNoFormProvider,
   view: EmailAddressYesNoView,
   errorPageView: InternalServerErrorPageView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport with Logging {
 
   private def actions(index: Int, draftId: String) =
@@ -73,7 +72,9 @@ class EmailAddressYesNoController @Inject() (
           request.userAnswers.set(EmailAddressYesNoPage(index), value) match {
             case Success(updatedAnswers) =>
               registrationsRepository.set(updatedAnswers).map { _ =>
-                Redirect(navigator.nextPage(EmailAddressYesNoPage(index), draftId, updatedAnswers))
+                Redirect(
+                  navigator.nextPage(EmailAddressYesNoPage(index), draftId, updatedAnswers)(using frontendAppConfig)
+                )
               }
             case Failure(_)              =>
               logger.error("[EmailAddressYesNoController][onSubmit] Error while storing user answers")

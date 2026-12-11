@@ -32,8 +32,8 @@ class NameViewSpec extends StringViewBehaviours {
   "Name View" when {
 
     "UK registered" must {
-      def applyView(form: Form[_]): HtmlFormat.Appendable =
-        view.apply(form, fakeDraftId, index, isUkRegistered = true)(fakeRequest, messages)
+      def applyView(form: Form[?]): HtmlFormat.Appendable =
+        view.apply(form, fakeDraftId, index, isUkRegistered = true)(using fakeRequest, messages)
 
       behave like normalPage(applyView(form), prefix)
 
@@ -47,8 +47,8 @@ class NameViewSpec extends StringViewBehaviours {
     }
 
     "Not UK registered" must {
-      def applyView(form: Form[_]): HtmlFormat.Appendable =
-        view.apply(form, fakeDraftId, index, isUkRegistered = false)(fakeRequest, messages)
+      def applyView(form: Form[?]): HtmlFormat.Appendable =
+        view.apply(form, fakeDraftId, index, isUkRegistered = false)(using fakeRequest, messages)
 
       behave like normalPage(applyView(form), prefix)
 

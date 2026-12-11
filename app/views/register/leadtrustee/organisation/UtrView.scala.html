@@ -14,7 +14,7 @@
  * limitations under the License.
  *@
 
-@import controllers.register.leadtrustee.organisation.routes._
+@import controllers.register.leadtrustee.organisation.routes.*
 @import views.html.components.{ErrorSummary, SubmitButton, InputText}
 @import config.FrontendAppConfig
 
@@ -27,7 +27,7 @@
     appConfig: FrontendAppConfig
 )
 
-@(form: Form[_], draftId: String, index: Int, name: String)(implicit request: Request[_], messages: Messages)
+@(form: Form[?], draftId: String, index: Int, name: String)(using request: Request[?], messages: Messages)
 
 @main_template(
     title = s"${errorPrefix(form)}${messages("leadTrustee.organisation.utr.title")}",

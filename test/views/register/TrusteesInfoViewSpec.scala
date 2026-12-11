@@ -25,7 +25,7 @@ class TrusteesInfoViewSpec extends ViewBehaviours {
 
     val view = viewFor[TrusteesInfoView](Some(emptyUserAnswers))
 
-    val applyView = view.apply(fakeDraftId)(fakeRequest, messages)
+    val applyView = view.apply(fakeDraftId)(using fakeRequest, messages)
 
     behave like normalPage(applyView, "trusteesInfo.5mld")
 

@@ -17,8 +17,8 @@
 package services
 
 import connectors.TrustsIndividualCheckConnector
-import models._
-import pages.register.leadtrustee.individual._
+import models.*
+import pages.register.leadtrustee.individual.*
 import play.api.Logging
 import uk.gov.hmrc.http.HeaderCarrier
 
@@ -27,7 +27,7 @@ import scala.concurrent.{ExecutionContext, Future}
 
 class TrustsIndividualCheckService @Inject() (connector: TrustsIndividualCheckConnector) extends Logging {
 
-  def matchLeadTrustee(userAnswers: UserAnswers, index: Int)(implicit
+  def matchLeadTrustee(userAnswers: UserAnswers, index: Int)(using
     hc: HeaderCarrier,
     ec: ExecutionContext
   ): Future[TrustsIndividualCheckServiceResponse] = {
@@ -60,7 +60,7 @@ class TrustsIndividualCheckService @Inject() (connector: TrustsIndividualCheckCo
     }
   }
 
-  def failedAttempts(draftId: String)(implicit hc: HeaderCarrier, ec: ExecutionContext): Future[Int] =
+  def failedAttempts(draftId: String)(using hc: HeaderCarrier, ec: ExecutionContext): Future[Int] =
 
     generateId(draftId) match {
       case Some(id) =>
@@ -69,7 +69,7 @@ class TrustsIndividualCheckService @Inject() (connector: TrustsIndividualCheckCo
         Future.failed(new Throwable("Failed to extract session ID from header carrier."))
     }
 
-  private def generateId(draftId: String)(implicit hc: HeaderCarrier): Option[String] =
+  private def generateId(draftId: String)(using hc: HeaderCarrier): Option[String] =
     hc.sessionId map { sessionId =>
       s"${sessionId.value}~$draftId"
     }

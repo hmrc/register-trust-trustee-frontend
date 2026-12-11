@@ -25,7 +25,7 @@ import pages.register.leadtrustee.individual.TrusteesNamePage
 import play.api.data.Form
 import play.api.inject.bind
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import views.html.register.leadtrustee.individual.EmailAddressView
 
 class EmailAddressControllerSpec extends SpecBase {
@@ -58,7 +58,7 @@ class EmailAddressControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form, fakeDraftId, index, name)(request, messages).toString
+        view(form, fakeDraftId, index, name)(using request, messages).toString
 
       application.stop()
     }
@@ -81,7 +81,7 @@ class EmailAddressControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form, fakeDraftId, index, name)(request, messages).toString
+        view(form, fakeDraftId, index, name)(using request, messages).toString
 
       application.stop()
     }
@@ -134,7 +134,7 @@ class EmailAddressControllerSpec extends SpecBase {
       status(result) mustEqual BAD_REQUEST
 
       contentAsString(result) mustEqual
-        view(boundForm, fakeDraftId, index, name)(request, messages).toString
+        view(boundForm, fakeDraftId, index, name)(using request, messages).toString
 
       application.stop()
     }

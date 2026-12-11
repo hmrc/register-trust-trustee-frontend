@@ -17,7 +17,7 @@
 package controllers.register.trustees.organisation
 
 import config.FrontendAppConfig
-import controllers.actions._
+import controllers.actions.*
 import controllers.actions.register.trustees.organisation.NameRequiredActionImpl
 import models.Status.Completed
 import navigation.Navigator
@@ -39,7 +39,7 @@ import scala.util.{Failure, Success}
 
 class CheckDetailsController @Inject() (
   override val messagesApi: MessagesApi,
-  implicit val frontendAppConfig: FrontendAppConfig,
+  frontendAppConfig: FrontendAppConfig,
   registrationsRepository: RegistrationsRepository,
   navigator: Navigator,
   standardActionSets: StandardActionSets,
@@ -49,7 +49,7 @@ class CheckDetailsController @Inject() (
   printHelper: TrusteeOrganisationPrintHelper,
   nameAction: NameRequiredActionImpl,
   errorPageView: InternalServerErrorPageView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport with Logging {
 
   private def actions(index: Int, draftId: String) =
@@ -65,7 +65,7 @@ class CheckDetailsController @Inject() (
     request.userAnswers.set(TrusteeStatus(index), Completed) match {
       case Success(updatedAnswers) =>
         registrationsRepository.set(updatedAnswers).map { _ =>
-          Redirect(navigator.nextPage(TrusteesAnswerPage, draftId, request.userAnswers))
+          Redirect(navigator.nextPage(TrusteesAnswerPage, draftId, request.userAnswers)(using frontendAppConfig))
         }
       case Failure(_)              =>
         logger.error("[CheckDetailsController][onSubmit] Error while storing user answers")

@@ -19,14 +19,14 @@ package controllers.register
 import base.SpecBase
 import forms.IndividualOrBusinessFormProvider
 import models.core.pages.IndividualOrBusiness
-import models.core.pages.TrusteeOrLeadTrustee._
+import models.core.pages.TrusteeOrLeadTrustee.*
 import org.scalacheck.Arbitrary.arbitrary
 import pages.register.leadtrustee.individual.MatchedYesNoPage
 import pages.register.{TrusteeIndividualOrBusinessPage, TrusteeOrLeadTrusteePage}
 import play.api.i18n.Messages
 import play.api.mvc.{AnyContentAsEmpty, AnyContentAsFormUrlEncoded}
 import play.api.test.FakeRequest
-import play.api.test.Helpers.{route, _}
+import play.api.test.Helpers.{route, *}
 import views.html.register.TrusteeIndividualOrBusinessView
 
 class TrusteeIndividualOrBusinessControllerSpec extends SpecBase with IndexValidation {
@@ -66,7 +66,7 @@ class TrusteeIndividualOrBusinessControllerSpec extends SpecBase with IndexValid
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(form, fakeDraftId, index, leadHeading, disabled = false)(request, messages).toString
+          view(form, fakeDraftId, index, leadHeading, disabled = false)(using request, messages).toString
 
         application.stop()
       }
@@ -95,7 +95,7 @@ class TrusteeIndividualOrBusinessControllerSpec extends SpecBase with IndexValid
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(form, fakeDraftId, index, heading, disabled = false)(request, messages).toString
+          view(form, fakeDraftId, index, heading, disabled = false)(using request, messages).toString
 
         application.stop()
       }
@@ -128,7 +128,7 @@ class TrusteeIndividualOrBusinessControllerSpec extends SpecBase with IndexValid
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form, fakeDraftId, index, leadHeading, disabled = true)(request, messages).toString
+        view(form, fakeDraftId, index, leadHeading, disabled = true)(using request, messages).toString
 
       application.stop()
     }
@@ -162,7 +162,7 @@ class TrusteeIndividualOrBusinessControllerSpec extends SpecBase with IndexValid
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(form.fill(IndividualOrBusiness.values.head), fakeDraftId, index, leadHeading, disabled = false)(
+          view(form.fill(IndividualOrBusiness.values.head), fakeDraftId, index, leadHeading, disabled = false)(using
             request,
             messages
           ).toString
@@ -197,7 +197,7 @@ class TrusteeIndividualOrBusinessControllerSpec extends SpecBase with IndexValid
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(form.fill(IndividualOrBusiness.values.head), fakeDraftId, index, heading, disabled = false)(
+          view(form.fill(IndividualOrBusiness.values.head), fakeDraftId, index, heading, disabled = false)(using
             request,
             messages
           ).toString
@@ -295,7 +295,7 @@ class TrusteeIndividualOrBusinessControllerSpec extends SpecBase with IndexValid
       status(result) mustEqual BAD_REQUEST
 
       contentAsString(result) mustEqual
-        view(boundForm, fakeDraftId, index, heading, disabled = false)(request, messages).toString
+        view(boundForm, fakeDraftId, index, heading, disabled = false)(using request, messages).toString
 
       application.stop()
     }

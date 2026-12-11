@@ -22,7 +22,7 @@ import pages.behaviours.PageBehaviours
 import pages.register.trustees.individual.mld5.{
   CountryOfResidenceInTheUkYesNoPage, CountryOfResidencePage, CountryOfResidenceYesNoPage
 }
-import utils.Constants._
+import utils.Constants.*
 
 class CountryOfResidenceInTheUkYesNoPageSpec extends PageBehaviours {
 

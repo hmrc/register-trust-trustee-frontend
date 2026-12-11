@@ -16,18 +16,19 @@
 
 package controllers.actions.register.leadtrustee.organisation
 
-import play.api.mvc.Results.Redirect
 import controllers.actions.register.UkRegisteredYesNoRequest
-import javax.inject.Inject
 import models.requests.RegistrationDataRequest
 import pages.register.leadtrustee.organisation.UkRegisteredYesNoPage
-import play.api.i18n.MessagesApi
+import play.api.mvc.Results.Redirect
 import play.api.mvc.{ActionRefiner, Result}
 
+import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
-class UkRegisteredRequiredAction(index: Int)(implicit val executionContext: ExecutionContext)
+class UkRegisteredRequiredAction(index: Int)(using ec: ExecutionContext)
     extends ActionRefiner[RegistrationDataRequest, UkRegisteredYesNoRequest] {
+
+  override protected def executionContext: ExecutionContext = ec
 
   override protected def refine[A](
     request: RegistrationDataRequest[A]
@@ -51,9 +52,6 @@ class UkRegisteredRequiredAction(index: Int)(implicit val executionContext: Exec
 
 }
 
-class UkRegisteredRequiredActionImpl @Inject() (implicit
-  val executionContext: ExecutionContext,
-  val messagesApi: MessagesApi
-) {
-  def apply(index: Int): UkRegisteredRequiredAction = new UkRegisteredRequiredAction(index)
+class UkRegisteredRequiredActionImpl @Inject() (executionContext: ExecutionContext) {
+  def apply(index: Int): UkRegisteredRequiredAction = new UkRegisteredRequiredAction(index)(using executionContext)
 }

@@ -18,7 +18,7 @@ package controllers.register.leadtrustee.individual
 
 import config.FrontendAppConfig
 import config.annotations.LeadTrusteeIndividual
-import controllers.actions._
+import controllers.actions.*
 import controllers.actions.register.leadtrustee.individual.NameRequiredActionImpl
 import forms.YesNoFormProvider
 import navigation.Navigator
@@ -39,7 +39,7 @@ import scala.util.{Failure, Success}
 
 class NinoYesNoController @Inject() (
   override val messagesApi: MessagesApi,
-  implicit val frontendAppConfig: FrontendAppConfig,
+  override val frontendAppConfig: FrontendAppConfig,
   registrationsRepository: RegistrationsRepository,
   @LeadTrusteeIndividual navigator: Navigator,
   val standardActionSets: StandardActionSets,
@@ -48,9 +48,11 @@ class NinoYesNoController @Inject() (
   val controllerComponents: MessagesControllerComponents,
   view: NinoYesNoView,
   errorPageView: InternalServerErrorPageView,
-  val trustsIndividualCheckService: TrustsIndividualCheckService
-)(implicit val ec: ExecutionContext)
-    extends FrontendBaseController with NinoControllerHelper with I18nSupport with Logging {
+  val trustsIndividualCheckService: TrustsIndividualCheckService,
+  injectedEc: ExecutionContext
+) extends FrontendBaseController with NinoControllerHelper with I18nSupport with Logging {
+
+  given ec: ExecutionContext = injectedEc
 
   private val form = formProvider.withPrefix("leadTrustee.individual.ninoYesNo")
 
@@ -72,7 +74,7 @@ class NinoYesNoController @Inject() (
     form
       .bindFromRequest()
       .fold(
-        (formWithErrors: Form[_]) =>
+        (formWithErrors: Form[?]) =>
           Future.successful(
             BadRequest(view(formWithErrors, draftId, index, request.trusteeName, isLeadTrusteeMatched(index)))
           ),
@@ -80,7 +82,9 @@ class NinoYesNoController @Inject() (
           request.userAnswers.set(TrusteeNinoYesNoPage(index), value) match {
             case Success(updatedAnswers) =>
               registrationsRepository.set(updatedAnswers).map { _ =>
-                Redirect(navigator.nextPage(TrusteeNinoYesNoPage(index), draftId, updatedAnswers))
+                Redirect(
+                  navigator.nextPage(TrusteeNinoYesNoPage(index), draftId, updatedAnswers)(using frontendAppConfig)
+                )
               }
             case Failure(_)              =>
               logger.error("[NinoYesNoController][onSubmit] Error while storing user answers")

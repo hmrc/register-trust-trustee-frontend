@@ -41,8 +41,8 @@ class NinoViewSpec extends StringViewBehaviours {
 
       val view = viewFor[NinoView](Some(emptyUserAnswers))
 
-      def applyView(form: Form[_]): HtmlFormat.Appendable =
-        view.apply(form, fakeDraftId, index, name, readOnly = false)(fakeRequest, messages)
+      def applyView(form: Form[?]): HtmlFormat.Appendable =
+        view.apply(form, fakeDraftId, index, name, readOnly = false)(using fakeRequest, messages)
 
       behave like normalPage(applyView(form), messageKeyPrefix)
 
@@ -59,8 +59,8 @@ class NinoViewSpec extends StringViewBehaviours {
 
       val view = viewFor[NinoView](Some(emptyUserAnswers))
 
-      def applyView(form: Form[_]): HtmlFormat.Appendable =
-        view.apply(form, fakeDraftId, index, name, readOnly = true)(fakeRequest, messages)
+      def applyView(form: Form[?]): HtmlFormat.Appendable =
+        view.apply(form, fakeDraftId, index, name, readOnly = true)(using fakeRequest, messages)
 
       behave like normalPage(applyView(form), messageKeyPrefix)
 

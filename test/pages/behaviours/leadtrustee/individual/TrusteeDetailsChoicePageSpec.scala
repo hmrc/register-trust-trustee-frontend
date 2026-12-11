@@ -17,11 +17,11 @@
 package pages.behaviours.leadtrustee.individual
 
 import models.UserAnswers
-import models.registration.pages.DetailsChoice._
+import models.registration.pages.DetailsChoice.*
 import models.registration.pages.PassportOrIdCardDetails
 import org.scalacheck.Arbitrary.arbitrary
 import pages.behaviours.PageBehaviours
-import pages.register.leadtrustee.individual._
+import pages.register.leadtrustee.individual.*
 
 import java.time.LocalDate
 

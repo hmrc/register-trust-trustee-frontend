@@ -14,20 +14,19 @@
  * limitations under the License.
  *@
 
-@import controllers.register.trustees.individual.routes._
+@import controllers.register.trustees.individual.routes.*
 @import utils.InputOption
-@import views.html.components.{ErrorSummary, Heading, InternationalAddress, SubmitButton}
+@import views.html.components.{ErrorSummary, InternationalAddress, SubmitButton}
 
 @this(
     main_template: MainTemplate,
     errorSummary: ErrorSummary,
-    heading: Heading,
     internationalAddress: InternationalAddress,
     submitButton: SubmitButton,
     formHelper: FormWithCSRF
 )
 
-@(form: Form[_], countryOptions: Seq[InputOption], draftId: String, index : Int, name: String)(implicit request: Request[_], messages: Messages)
+@(form: Form[?], countryOptions: Seq[InputOption], draftId: String, index : Int, name: String)(using request: Request[?], messages: Messages)
 
 @main_template(
     title = s"${errorPrefix(form)}${messages("trustee.individual.internationalAddress.title")}",

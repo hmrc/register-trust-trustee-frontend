@@ -23,10 +23,10 @@ import viewmodels.RadioOption
 
 object ViewUtils {
 
-  def errorPrefix(form: Form[_])(implicit messages: Messages): String =
+  def errorPrefix(form: Form[?])(using messages: Messages): String =
     if (form.hasErrors || form.hasGlobalErrors) s"${messages("error.browser.title.prefix")} " else ""
 
-  def breadcrumbTitle(title: String)(implicit messages: Messages): String =
+  def breadcrumbTitle(title: String)(using messages: Messages): String =
     s"$title - ${messages("site.service_section")} - ${messages("service.name")} - GOV.UK"
 
   def errorHref(error: FormError, radioOptions: Seq[RadioOption] = Nil): String =
@@ -47,7 +47,7 @@ object ViewUtils {
         }
     }
 
-  def mapRadioOptionsToRadioItems(field: Field, inputs: Seq[RadioOption], disabled: Boolean = false)(implicit
+  def mapRadioOptionsToRadioItems(field: Field, inputs: Seq[RadioOption], disabled: Boolean = false)(using
     messages: Messages
   ): Seq[RadioItem] =
     inputs.map { a =>

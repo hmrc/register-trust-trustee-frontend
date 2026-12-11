@@ -18,20 +18,20 @@ package navigation
 
 import base.SpecBase
 import config.FrontendAppConfig
-import controllers.register.trustees.individual.mld5.routes._
-import controllers.register.trustees.individual.routes._
+import controllers.register.trustees.individual.mld5.routes.*
+import controllers.register.trustees.individual.routes.*
 import generators.Generators
 import models.YesNoDontKnow
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
-import pages.register.trustees.individual._
-import pages.register.trustees.individual.mld5._
+import pages.register.trustees.individual.*
+import pages.register.trustees.individual.mld5.*
 
 class TrusteeIndividualNavigatorSpec extends SpecBase with ScalaCheckPropertyChecks with Generators {
 
   val navigator = new TrusteeIndividualNavigator
   val index     = 0
 
-  implicit val config: FrontendAppConfig = frontendAppConfig
+  given config: FrontendAppConfig = frontendAppConfig
 
   "Trustee Individual Navigator" when {
 

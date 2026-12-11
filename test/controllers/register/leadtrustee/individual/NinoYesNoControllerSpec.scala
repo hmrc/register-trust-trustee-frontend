@@ -27,12 +27,12 @@ import org.mockito.ArgumentMatchers.any
 import org.mockito.Mockito
 import org.mockito.Mockito.when
 import org.scalacheck.Arbitrary.arbitrary
-import pages.register.leadtrustee.individual._
+import pages.register.leadtrustee.individual.*
 import play.api.data.Form
 import play.api.inject.bind
 import play.api.mvc.{AnyContentAsEmpty, AnyContentAsFormUrlEncoded}
 import play.api.test.FakeRequest
-import play.api.test.Helpers.{route, _}
+import play.api.test.Helpers.{route, *}
 import services.TrustsIndividualCheckService
 import views.html.register.leadtrustee.individual.NinoYesNoView
 
@@ -58,7 +58,7 @@ class NinoYesNoControllerSpec extends SpecBase with IndexValidation {
   val numberOfFailedAttempts: Int    = 1
   val maxNumberOfFailedAttempts: Int = 3
 
-  when(mockService.failedAttempts(any())(any(), any()))
+  when(mockService.failedAttempts(any())(using any(), any()))
     .thenReturn(Future.successful(numberOfFailedAttempts))
 
   "ninoYesNo Controller" must {
@@ -78,7 +78,7 @@ class NinoYesNoControllerSpec extends SpecBase with IndexValidation {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form, fakeDraftId, index, trusteeName.toString, disabled = false)(request, messages).toString
+        view(form, fakeDraftId, index, trusteeName.toString, disabled = false)(using request, messages).toString
 
       application.stop()
     }
@@ -103,7 +103,7 @@ class NinoYesNoControllerSpec extends SpecBase with IndexValidation {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form, fakeDraftId, index, trusteeName.toString, disabled = true)(request, messages).toString
+        view(form, fakeDraftId, index, trusteeName.toString, disabled = true)(using request, messages).toString
 
       application.stop()
     }
@@ -128,7 +128,10 @@ class NinoYesNoControllerSpec extends SpecBase with IndexValidation {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form.fill(true), fakeDraftId, index, trusteeName.toString, disabled = false)(request, messages).toString
+        view(form.fill(true), fakeDraftId, index, trusteeName.toString, disabled = false)(using
+          request,
+          messages
+        ).toString
 
       application.stop()
     }
@@ -159,7 +162,7 @@ class NinoYesNoControllerSpec extends SpecBase with IndexValidation {
 
     "redirect to matching locked page if lead trustee not matched 3 or more times" in {
 
-      when(mockService.failedAttempts(any())(any(), any()))
+      when(mockService.failedAttempts(any())(using any(), any()))
         .thenReturn(Future.successful(maxNumberOfFailedAttempts))
 
       val application =
@@ -199,7 +202,7 @@ class NinoYesNoControllerSpec extends SpecBase with IndexValidation {
       status(result) mustEqual BAD_REQUEST
 
       contentAsString(result) mustEqual
-        view(boundForm, fakeDraftId, index, trusteeName.toString, disabled = false)(request, messages).toString
+        view(boundForm, fakeDraftId, index, trusteeName.toString, disabled = false)(using request, messages).toString
 
       application.stop()
     }

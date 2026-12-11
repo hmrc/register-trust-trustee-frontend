@@ -25,7 +25,7 @@ import navigation.{FakeNavigator, Navigator}
 import pages.register.trustees.individual.{NamePage, PassportDetailsPage}
 import play.api.inject.bind
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import utils.InputOption
 import utils.countryOptions.CountryOptions
 import views.html.register.trustees.individual.PassportDetailsView
@@ -67,7 +67,7 @@ class PassportDetailsControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form, countryOptions, fakeDraftId, index, trusteeName.toString)(request, messages).toString
+        view(form, countryOptions, fakeDraftId, index, trusteeName.toString)(using request, messages).toString
 
       application.stop()
     }
@@ -93,7 +93,7 @@ class PassportDetailsControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form.fill(passportDetails), countryOptions, fakeDraftId, index, trusteeName.toString)(
+        view(form.fill(passportDetails), countryOptions, fakeDraftId, index, trusteeName.toString)(using
           request,
           messages
         ).toString
@@ -161,7 +161,7 @@ class PassportDetailsControllerSpec extends SpecBase {
       status(result) mustEqual BAD_REQUEST
 
       contentAsString(result) mustEqual
-        view(boundForm, countryOptions, fakeDraftId, index, trusteeName.toString)(request, messages).toString
+        view(boundForm, countryOptions, fakeDraftId, index, trusteeName.toString)(using request, messages).toString
 
       application.stop()
     }

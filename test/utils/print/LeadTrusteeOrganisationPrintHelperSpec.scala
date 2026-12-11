@@ -17,14 +17,14 @@
 package utils.print
 
 import base.SpecBase
-import controllers.register.leadtrustee.organisation.mld5.{routes => mld5Rts}
-import controllers.register.leadtrustee.organisation.{routes => rts}
-import controllers.register.{routes => regRts}
+import controllers.register.leadtrustee.organisation.mld5.routes as mld5Rts
+import controllers.register.leadtrustee.organisation.routes as rts
+import controllers.register.routes as regRts
 import models.UserAnswers
 import models.core.pages.IndividualOrBusiness.Business
 import models.core.pages.TrusteeOrLeadTrustee.LeadTrustee
 import models.core.pages.{InternationalAddress, UKAddress}
-import pages.register.leadtrustee.organisation._
+import pages.register.leadtrustee.organisation.*
 import pages.register.{TrusteeIndividualOrBusinessPage, TrusteeOrLeadTrusteePage}
 import play.twirl.api.Html
 import viewmodels.{AnswerRow, AnswerSection}

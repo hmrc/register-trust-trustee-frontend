@@ -20,12 +20,12 @@ import base.SpecBase
 import generators.Generators
 import mapping.registration.IdentificationMapper.buildAddress
 import models.RegistrationSubmission
-import models.core.pages.IndividualOrBusiness._
+import models.core.pages.IndividualOrBusiness.*
 import models.core.pages.TrusteeOrLeadTrustee.LeadTrustee
 import models.core.pages.{FullName, InternationalAddress, UKAddress}
 import org.scalatest.OptionValues
 import org.scalatest.matchers.must.Matchers
-import pages.register.leadtrustee.{individual => ltind, organisation => ltorg}
+import pages.register.leadtrustee.{individual as ltind, organisation as ltorg}
 import pages.register.{TrusteeIndividualOrBusinessPage, TrusteeOrLeadTrusteePage}
 import play.api.libs.json.{JsBoolean, JsString, Json}
 

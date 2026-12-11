@@ -36,8 +36,8 @@ class TrusteeIndividualOrBusinessViewSpec extends ViewBehaviours {
 
       val view = viewFor[TrusteeIndividualOrBusinessView](Some(emptyUserAnswers))
 
-      def applyView(form: Form[_]): HtmlFormat.Appendable =
-        view.apply(form, fakeDraftId, index, heading, disabled = false)(fakeRequest, messages)
+      def applyView(form: Form[?]): HtmlFormat.Appendable =
+        view.apply(form, fakeDraftId, index, heading, disabled = false)(using fakeRequest, messages)
 
       behave like normalPage(applyView(form), messageKeyPrefix)
 
@@ -52,8 +52,8 @@ class TrusteeIndividualOrBusinessViewSpec extends ViewBehaviours {
 
       val view = viewFor[TrusteeIndividualOrBusinessView](Some(emptyUserAnswers))
 
-      def applyView(form: Form[_]): HtmlFormat.Appendable =
-        view.apply(form, fakeDraftId, index, heading, disabled = true)(fakeRequest, messages)
+      def applyView(form: Form[?]): HtmlFormat.Appendable =
+        view.apply(form, fakeDraftId, index, heading, disabled = true)(using fakeRequest, messages)
 
       behave like normalPage(applyView(form), messageKeyPrefix)
 

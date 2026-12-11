@@ -28,7 +28,7 @@ import uk.gov.hmrc.http.HeaderCarrier
 import scala.concurrent.{ExecutionContext, Future}
 
 trait NinoControllerHelper {
-  implicit def ec: ExecutionContext
+  given ec: ExecutionContext
 
   def standardActionSets: StandardActionSets
 
@@ -41,10 +41,10 @@ trait NinoControllerHelper {
   protected def actions(index: Int, draftId: String): ActionBuilder[TrusteeNameRequest, AnyContent] =
     standardActionSets.indexValidated(draftId, index) andThen nameAction(index)
 
-  protected def isLeadTrusteeMatched(index: Int)(implicit request: TrusteeNameRequest[_]) =
+  protected def isLeadTrusteeMatched(index: Int)(using request: TrusteeNameRequest[?]) =
     request.userAnswers.isLeadTrusteeMatched(index)
 
-  protected def maxFailedAttemptsReached(draftId: String)(implicit hc: HeaderCarrier): Future[Boolean] =
+  protected def maxFailedAttemptsReached(draftId: String)(using hc: HeaderCarrier): Future[Boolean] =
     trustsIndividualCheckService.failedAttempts(draftId).map { attempts =>
       attempts >= frontendAppConfig.maxMatchingAttempts
     }

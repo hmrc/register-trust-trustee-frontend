@@ -17,12 +17,12 @@
 package navigation
 
 import config.FrontendAppConfig
-import controllers.register.trustees.organisation.mld5.{routes => mld5}
-import controllers.register.trustees.organisation.routes._
+import controllers.register.trustees.organisation.mld5.routes as mld5
+import controllers.register.trustees.organisation.routes.*
 import models.ReadableUserAnswers
 import pages.Page
-import pages.register.trustees.organisation._
-import pages.register.trustees.organisation.mld5._
+import pages.register.trustees.organisation.*
+import pages.register.trustees.organisation.mld5.*
 import play.api.mvc.Call
 
 class TrusteeOrganisationNavigator extends Navigator {
@@ -37,7 +37,7 @@ class TrusteeOrganisationNavigator extends Navigator {
 
   override def conditionalNavigation(
     draftId: String
-  )(implicit config: FrontendAppConfig): PartialFunction[Page, ReadableUserAnswers => Call] = {
+  )(using config: FrontendAppConfig): PartialFunction[Page, ReadableUserAnswers => Call] = {
     case page @ UtrYesNoPage(index)                       =>
       ua =>
         yesNoNav(

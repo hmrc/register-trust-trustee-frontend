@@ -21,15 +21,15 @@ import connectors.SubmissionDraftConnector
 import models.TaskStatus.InProgress
 import models.UserAnswers
 import models.core.pages.TrusteeOrLeadTrustee.LeadTrustee
-import org.mockito.{ArgumentCaptor, Mockito}
-import org.mockito.ArgumentMatchers.{any, eq => eqTo}
+import org.mockito.ArgumentMatchers.{any, eq as eqTo}
 import org.mockito.Mockito.{reset, verify, when}
+import org.mockito.{ArgumentCaptor, Mockito}
 import org.scalacheck.Arbitrary.arbitrary
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import pages.register.TrusteeOrLeadTrusteePage
 import play.api.inject.bind
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import services.TrustsStoreService
 import uk.gov.hmrc.http.HttpResponse
 
@@ -44,15 +44,15 @@ class IndexControllerSpec extends SpecBase with ScalaCheckPropertyChecks {
 
   def beforeTest(isTaxable: Boolean = true, utr: Option[String] = None): Unit = {
     reset(registrationsRepository)
-    when(registrationsRepository.set(any())(any(), any())).thenReturn(Future.successful(true))
+    when(registrationsRepository.set(any())(using any(), any())).thenReturn(Future.successful(true))
 
     reset(trustsStoreService)
-    when(trustsStoreService.updateTaskStatus(any(), any())(any(), any()))
+    when(trustsStoreService.updateTaskStatus(any(), any())(using any(), any()))
       .thenReturn(Future.successful(HttpResponse(OK, "")))
 
     reset(submissionDraftConnector)
-    when(submissionDraftConnector.getIsTrustTaxable(any())(any(), any())).thenReturn(Future.successful(isTaxable))
-    when(submissionDraftConnector.getTrustUtr(any())(any(), any())).thenReturn(Future.successful(utr))
+    when(submissionDraftConnector.getIsTrustTaxable(any())(using any(), any())).thenReturn(Future.successful(isTaxable))
+    when(submissionDraftConnector.getTrustUtr(any())(using any(), any())).thenReturn(Future.successful(utr))
   }
 
   "Index Controller" when {
@@ -72,7 +72,7 @@ class IndexControllerSpec extends SpecBase with ScalaCheckPropertyChecks {
           )
           .build()
 
-        when(registrationsRepository.get(any())(any())).thenReturn(Future.successful(Some(userAnswers)))
+        when(registrationsRepository.get(any())(using any())).thenReturn(Future.successful(Some(userAnswers)))
 
         val request = FakeRequest(GET, routes.IndexController.onPageLoad(fakeDraftId).url)
 
@@ -84,7 +84,7 @@ class IndexControllerSpec extends SpecBase with ScalaCheckPropertyChecks {
           .onPageLoad(fakeDraftId)
           .url
 
-        verify(trustsStoreService).updateTaskStatus(any(), eqTo(InProgress))(any(), any())
+        verify(trustsStoreService).updateTaskStatus(any(), eqTo(InProgress))(using any(), any())
 
         application.stop()
       }
@@ -105,7 +105,7 @@ class IndexControllerSpec extends SpecBase with ScalaCheckPropertyChecks {
           )
           .build()
 
-        when(registrationsRepository.get(any())(any())).thenReturn(Future.successful(Some(userAnswers)))
+        when(registrationsRepository.get(any())(using any())).thenReturn(Future.successful(Some(userAnswers)))
 
         val request = FakeRequest(GET, routes.IndexController.onPageLoad(fakeDraftId).url)
 
@@ -117,7 +117,7 @@ class IndexControllerSpec extends SpecBase with ScalaCheckPropertyChecks {
           .onPageLoad(fakeDraftId)
           .url
 
-        verify(trustsStoreService).updateTaskStatus(any(), eqTo(InProgress))(any(), any())
+        verify(trustsStoreService).updateTaskStatus(any(), eqTo(InProgress))(using any(), any())
 
         application.stop()
       }
@@ -136,13 +136,13 @@ class IndexControllerSpec extends SpecBase with ScalaCheckPropertyChecks {
         )
         .build()
 
-      when(registrationsRepository.get(any())(any())).thenReturn(Future.successful(Some(userAnswers)))
+      when(registrationsRepository.get(any())(using any())).thenReturn(Future.successful(Some(userAnswers)))
 
       val request = FakeRequest(GET, routes.IndexController.onPageLoad(fakeDraftId).url)
 
       route(application, request).value.map { _ =>
         val uaCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
-        verify(registrationsRepository).set(uaCaptor.capture)(any(), any())
+        verify(registrationsRepository).set(uaCaptor.capture)(using any(), any())
 
         uaCaptor.getValue.isTaxable            mustBe true
         uaCaptor.getValue.existingTrustUtr.get mustBe utr
@@ -164,13 +164,13 @@ class IndexControllerSpec extends SpecBase with ScalaCheckPropertyChecks {
           )
           .build()
 
-        when(registrationsRepository.get(any())(any())).thenReturn(Future.successful(None))
+        when(registrationsRepository.get(any())(using any())).thenReturn(Future.successful(None))
 
         val request = FakeRequest(GET, routes.IndexController.onPageLoad(fakeDraftId).url)
 
         route(application, request).value.map { _ =>
           val uaCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
-          verify(registrationsRepository).set(uaCaptor.capture)(any(), any())
+          verify(registrationsRepository).set(uaCaptor.capture)(using any(), any())
 
           uaCaptor.getValue.isTaxable        mustBe isTrustTaxable
           uaCaptor.getValue.existingTrustUtr mustBe utr

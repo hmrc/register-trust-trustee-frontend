@@ -18,10 +18,10 @@ package navigation
 
 import base.SpecBase
 import config.FrontendAppConfig
-import controllers.register.leadtrustee.organisation.mld5.{routes => mld5Rts}
-import controllers.register.leadtrustee.organisation.{routes => rts}
+import controllers.register.leadtrustee.organisation.mld5.routes as mld5Rts
+import controllers.register.leadtrustee.organisation.routes as rts
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
-import pages.register.leadtrustee.organisation._
+import pages.register.leadtrustee.organisation.*
 import pages.register.leadtrustee.organisation.mld5.{CountryOfResidenceInTheUkYesNoPage, CountryOfResidencePage}
 
 class LeadTrusteeOrganisationNavigatorSpec extends SpecBase with ScalaCheckPropertyChecks {
@@ -29,7 +29,7 @@ class LeadTrusteeOrganisationNavigatorSpec extends SpecBase with ScalaCheckPrope
   val navigator = new LeadTrusteeOrganisationNavigator
   val index     = 0
 
-  implicit val config: FrontendAppConfig = frontendAppConfig
+  given config: FrontendAppConfig = frontendAppConfig
 
   "LeadTrusteeOrganisation Navigator" when {
 

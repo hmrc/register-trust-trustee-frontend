@@ -17,24 +17,23 @@
 package navigation
 
 import config.FrontendAppConfig
-import controllers.register.routes._
+import controllers.register.routes.*
 import models.ReadableUserAnswers
 import models.core.pages.IndividualOrBusiness
-import models.core.pages.TrusteeOrLeadTrustee._
+import models.core.pages.TrusteeOrLeadTrustee.*
 import models.registration.pages.AddATrustee
-import pages._
-import pages.register._
+import pages.*
+import pages.register.*
 import play.api.mvc.Call
 import sections.Trustees
 import uk.gov.hmrc.http.HttpVerbs.GET
 
 class Navigator {
 
-  def nextPage(page: Page, draftId: String, userAnswers: ReadableUserAnswers)(implicit
-    config: FrontendAppConfig
-  ): Call = routes(draftId)(config)(page)(userAnswers)
+  def nextPage(page: Page, draftId: String, userAnswers: ReadableUserAnswers)(using config: FrontendAppConfig): Call =
+    routes(draftId)(using config)(page)(userAnswers)
 
-  private def routes(draftId: String)(implicit
+  private def routes(draftId: String)(using
     config: FrontendAppConfig
   ): PartialFunction[Page, ReadableUserAnswers => Call] =
     simpleNavigation(draftId) orElse
@@ -47,7 +46,7 @@ class Navigator {
 
   def conditionalNavigation(
     draftId: String
-  )(implicit config: FrontendAppConfig): PartialFunction[Page, ReadableUserAnswers => Call] = {
+  )(using config: FrontendAppConfig): PartialFunction[Page, ReadableUserAnswers => Call] = {
     case TrusteeIndividualOrBusinessPage(index) => ua => trusteeTypeJourney(ua, index, draftId)
 
     case AddATrusteeYesNoPage =>
@@ -78,7 +77,7 @@ class Navigator {
       .map(if (_) yesCall else noCall)
       .getOrElse(controllers.routes.SessionExpiredController.onPageLoad)
 
-  private def registrationTaskList(draftId: String)(implicit config: FrontendAppConfig): Call =
+  private def registrationTaskList(draftId: String)(using config: FrontendAppConfig): Call =
     Call(GET, config.registrationProgressUrl(draftId))
 
   private def trusteeTypeJourney(userAnswers: ReadableUserAnswers, index: Int, draftId: String): Call =

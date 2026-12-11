@@ -19,17 +19,17 @@ package navigation
 import base.SpecBase
 import config.FrontendAppConfig
 import controllers.register.routes
-import controllers.register.trustees.individual.routes._
+import controllers.register.trustees.individual.routes.*
 import generators.Generators
 import models.Status.Completed
 import models.UserAnswers
 import models.core.pages.IndividualOrBusiness.{Business, Individual}
-import models.core.pages.TrusteeOrLeadTrustee._
+import models.core.pages.TrusteeOrLeadTrustee.*
 import models.registration.pages.AddATrustee
 import org.scalacheck.Arbitrary.arbitrary
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import pages.entitystatus.TrusteeStatus
-import pages.register._
+import pages.register.*
 import pages.register.trustees.organisation.NamePage
 import play.api.mvc.Call
 import sections.Trustees
@@ -42,7 +42,7 @@ class NavigatorSpec extends SpecBase with ScalaCheckPropertyChecks with Generato
   private def registrationTaskList: Call =
     Call("GET", frontendAppConfig.registrationProgressUrl(draftId))
 
-  implicit val config: FrontendAppConfig = frontendAppConfig
+  given config: FrontendAppConfig = frontendAppConfig
 
   "Navigator" when {
 

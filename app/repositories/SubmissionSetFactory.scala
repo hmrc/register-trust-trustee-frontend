@@ -17,7 +17,7 @@
 package repositories
 
 import mapping.registration.{CorrespondenceMapper, LeadTrusteeMapper, TrusteeMapper}
-import models._
+import models.*
 import play.api.Logging
 import play.api.i18n.Messages
 import play.api.libs.json.Json
@@ -34,7 +34,7 @@ class SubmissionSetFactory @Inject() (
   printHelpers: PrintHelpers
 ) extends Logging {
 
-  def createFrom(userAnswers: UserAnswers)(implicit messages: Messages): RegistrationSubmission.DataSet =
+  def createFrom(userAnswers: UserAnswers)(using messages: Messages): RegistrationSubmission.DataSet =
 
     RegistrationSubmission.DataSet(
       data = Json.toJson(userAnswers),
@@ -72,7 +72,7 @@ class SubmissionSetFactory @Inject() (
 
   private def answerSections(
     userAnswers: UserAnswers
-  )(implicit messages: Messages): List[RegistrationSubmission.AnswerSection] = {
+  )(using messages: Messages): List[RegistrationSubmission.AnswerSection] = {
     val helper = new CheckYourAnswersHelper(printHelpers)(userAnswers, userAnswers.draftId, canEdit = false)
 
     helper.trustees match {

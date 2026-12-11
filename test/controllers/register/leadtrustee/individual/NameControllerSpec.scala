@@ -27,7 +27,7 @@ import pages.register.leadtrustee.individual.{MatchedYesNoPage, TrusteesNamePage
 import play.api.inject.bind
 import play.api.mvc.{AnyContentAsEmpty, AnyContentAsFormUrlEncoded}
 import play.api.test.FakeRequest
-import play.api.test.Helpers.{route, _}
+import play.api.test.Helpers.{route, *}
 import views.html.register.leadtrustee.individual.NameView
 
 class NameControllerSpec extends SpecBase with IndexValidation {
@@ -59,7 +59,7 @@ class NameControllerSpec extends SpecBase with IndexValidation {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form, fakeDraftId, index, readOnly = false)(request, messages).toString
+        view(form, fakeDraftId, index, readOnly = false)(using request, messages).toString
 
       application.stop()
 
@@ -85,7 +85,7 @@ class NameControllerSpec extends SpecBase with IndexValidation {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form, fakeDraftId, index, readOnly = true)(request, messages).toString
+        view(form, fakeDraftId, index, readOnly = true)(using request, messages).toString
 
       application.stop()
 
@@ -110,7 +110,7 @@ class NameControllerSpec extends SpecBase with IndexValidation {
       status(result) mustEqual BAD_REQUEST
 
       contentAsString(result) mustEqual
-        view(boundForm, fakeDraftId, index, readOnly = false)(request, messages).toString
+        view(boundForm, fakeDraftId, index, readOnly = false)(using request, messages).toString
 
       application.stop()
 
@@ -136,7 +136,7 @@ class NameControllerSpec extends SpecBase with IndexValidation {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form.fill(name), fakeDraftId, index, readOnly = false)(request, messages).toString
+        view(form.fill(name), fakeDraftId, index, readOnly = false)(using request, messages).toString
 
       application.stop()
     }

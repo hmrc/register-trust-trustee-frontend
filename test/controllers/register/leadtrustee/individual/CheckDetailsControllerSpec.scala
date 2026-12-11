@@ -24,7 +24,7 @@ import org.scalatest.concurrent.ScalaFutures
 import pages.register.trustees.organisation.NamePage
 import play.api.inject.bind
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import utils.print.LeadTrusteeIndividualPrintHelper
 import viewmodels.AnswerSection
 import views.html.InternalServerErrorPageView
@@ -59,7 +59,7 @@ class CheckDetailsControllerSpec extends SpecBase with ScalaFutures {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(answerSection, fakeDraftId, index)(request, messages).toString
+        view(answerSection, fakeDraftId, index)(using request, messages).toString
 
       application.stop()
     }
@@ -105,7 +105,7 @@ class CheckDetailsControllerSpec extends SpecBase with ScalaFutures {
 
       status(result) mustEqual INTERNAL_SERVER_ERROR
       contentType(result) mustBe Some("text/html")
-      contentAsString(result) mustEqual errorPage()(request, messages).toString
+      contentAsString(result) mustEqual errorPage()(using request, messages).toString
 
       application.stop()
     }

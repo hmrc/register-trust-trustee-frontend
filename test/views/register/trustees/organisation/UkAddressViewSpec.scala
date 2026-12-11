@@ -34,8 +34,8 @@ class UkAddressViewSpec extends UkAddressViewBehaviours {
 
     val view = viewFor[UkAddressView](Some(emptyUserAnswers))
 
-    def applyView(form: Form[_]): HtmlFormat.Appendable =
-      view.apply(form, fakeDraftId, index, fakeName)(fakeRequest, messages)
+    def applyView(form: Form[?]): HtmlFormat.Appendable =
+      view.apply(form, fakeDraftId, index, fakeName)(using fakeRequest, messages)
 
     behave like normalPage(applyView(form), prefix)
 

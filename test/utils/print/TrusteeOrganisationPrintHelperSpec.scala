@@ -18,13 +18,13 @@ package utils.print
 
 import base.SpecBase
 import controllers.register.routes.TrusteeIndividualOrBusinessController
-import controllers.register.trustees.organisation.mld5.routes._
-import controllers.register.trustees.organisation.routes._
+import controllers.register.trustees.organisation.mld5.routes.*
+import controllers.register.trustees.organisation.routes.*
 import models.UserAnswers
 import models.core.pages.IndividualOrBusiness.Business
 import models.core.pages.TrusteeOrLeadTrustee.Trustee
 import models.core.pages.{InternationalAddress, UKAddress}
-import pages.register.trustees.organisation._
+import pages.register.trustees.organisation.*
 import pages.register.{TrusteeIndividualOrBusinessPage, TrusteeOrLeadTrusteePage}
 import play.twirl.api.Html
 import viewmodels.{AnswerRow, AnswerSection}

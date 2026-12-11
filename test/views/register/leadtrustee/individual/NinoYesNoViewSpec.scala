@@ -39,8 +39,8 @@ class NinoYesNoViewSpec extends YesNoViewBehaviours {
 
       val view = viewFor[NinoYesNoView](Some(emptyUserAnswers))
 
-      def applyView(form: Form[_]): HtmlFormat.Appendable =
-        view.apply(form, fakeDraftId, index, name, disabled = false)(fakeRequest, messages)
+      def applyView(form: Form[?]): HtmlFormat.Appendable =
+        view.apply(form, fakeDraftId, index, name, disabled = false)(using fakeRequest, messages)
 
       behave like normalPage(applyView(form), messageKeyPrefix)
 
@@ -59,8 +59,8 @@ class NinoYesNoViewSpec extends YesNoViewBehaviours {
 
       val view = viewFor[NinoYesNoView](Some(emptyUserAnswers))
 
-      def applyView(form: Form[_]): HtmlFormat.Appendable =
-        view.apply(form, fakeDraftId, index, name, disabled = true)(fakeRequest, messages)
+      def applyView(form: Form[?]): HtmlFormat.Appendable =
+        view.apply(form, fakeDraftId, index, name, disabled = true)(using fakeRequest, messages)
 
       behave like normalPage(applyView(form), messageKeyPrefix)
 

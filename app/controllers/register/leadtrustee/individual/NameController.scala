@@ -18,7 +18,7 @@ package controllers.register.leadtrustee.individual
 
 import config.FrontendAppConfig
 import config.annotations.LeadTrusteeIndividual
-import controllers.actions._
+import controllers.actions.*
 import forms.NameFormProvider
 import handlers.ErrorHandler
 import models.requests.RegistrationDataRequest
@@ -38,7 +38,7 @@ import scala.util.{Failure, Success}
 
 class NameController @Inject() (
   override val messagesApi: MessagesApi,
-  implicit val frontendAppConfig: FrontendAppConfig,
+  frontendAppConfig: FrontendAppConfig,
   registrationsRepository: RegistrationsRepository,
   @LeadTrusteeIndividual navigator: Navigator,
   standardActionSets: StandardActionSets,
@@ -46,7 +46,7 @@ class NameController @Inject() (
   val controllerComponents: MessagesControllerComponents,
   view: NameView,
   errorHandler: ErrorHandler
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport with Logging {
 
   private val form = formProvider("leadTrustee.individual.name")
@@ -54,7 +54,7 @@ class NameController @Inject() (
   private def actions(index: Int, draftId: String): ActionBuilder[RegistrationDataRequest, AnyContent] =
     standardActionSets.indexValidated(draftId, index)
 
-  private def isLeadTrusteeMatched(index: Int)(implicit request: RegistrationDataRequest[_]) =
+  private def isLeadTrusteeMatched(index: Int)(using request: RegistrationDataRequest[?]) =
     request.userAnswers.isLeadTrusteeMatched(index)
 
   def onPageLoad(index: Int, draftId: String): Action[AnyContent] = actions(index, draftId) { implicit request =>
@@ -71,13 +71,13 @@ class NameController @Inject() (
     form
       .bindFromRequest()
       .fold(
-        (formWithErrors: Form[_]) =>
+        (formWithErrors: Form[?]) =>
           Future.successful(BadRequest(view(formWithErrors, draftId, index, isLeadTrusteeMatched(index)))),
         value =>
           request.userAnswers.set(TrusteesNamePage(index), value) match {
             case Success(updatedAnswers) =>
               registrationsRepository.set(updatedAnswers).map { _ =>
-                Redirect(navigator.nextPage(TrusteesNamePage(index), draftId, updatedAnswers))
+                Redirect(navigator.nextPage(TrusteesNamePage(index), draftId, updatedAnswers)(using frontendAppConfig))
               }
             case Failure(_)              =>
               logger.error("[NameController][onSubmit] Error while storing user answers")

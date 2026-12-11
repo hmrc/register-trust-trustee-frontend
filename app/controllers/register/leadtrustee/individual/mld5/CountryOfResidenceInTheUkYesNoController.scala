@@ -18,15 +18,15 @@ package controllers.register.leadtrustee.individual.mld5
 
 import config.FrontendAppConfig
 import config.annotations.LeadTrusteeIndividual
-import controllers.actions._
+import controllers.actions.*
 import controllers.actions.register.leadtrustee.individual.NameRequiredActionImpl
 import forms.YesNoFormProvider
 import navigation.Navigator
 import pages.register.leadtrustee.individual.mld5.CountryOfResidenceInTheUkYesNoPage
 import play.api.Logging
 import play.api.data.Form
-import play.api.i18n._
-import play.api.mvc._
+import play.api.i18n.*
+import play.api.mvc.*
 import repositories.RegistrationsRepository
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
 import views.html.InternalServerErrorPageView
@@ -45,7 +45,7 @@ class CountryOfResidenceInTheUkYesNoController @Inject() (
   repository: RegistrationsRepository,
   nameAction: NameRequiredActionImpl,
   errorPageView: InternalServerErrorPageView
-)(implicit ec: ExecutionContext, appConfig: FrontendAppConfig)
+)(using ec: ExecutionContext, appConfig: FrontendAppConfig)
     extends FrontendBaseController with I18nSupport with Logging {
 
   private val form: Form[Boolean] =
@@ -71,7 +71,10 @@ class CountryOfResidenceInTheUkYesNoController @Inject() (
             request.userAnswers.set(CountryOfResidenceInTheUkYesNoPage(index), value) match {
               case Success(updatedAnswers) =>
                 repository.set(updatedAnswers).map { _ =>
-                  Redirect(navigator.nextPage(CountryOfResidenceInTheUkYesNoPage(index), draftId, updatedAnswers))
+                  Redirect(
+                    navigator
+                      .nextPage(CountryOfResidenceInTheUkYesNoPage(index), draftId, updatedAnswers)(using appConfig)
+                  )
                 }
               case Failure(_)              =>
                 logger.error("[CountryOfResidenceInTheUkYesNoController][onSubmit] Error while storing user answers")

@@ -21,11 +21,11 @@ import controllers.actions.register.TrusteeNameRequest
 import controllers.actions.register.leadtrustee.individual.NameRequiredActionImpl
 import models.UserAnswers
 import models.registration.pages.DetailsChoice
-import models.registration.pages.DetailsChoice._
+import models.registration.pages.DetailsChoice.*
 import pages.register.leadtrustee.individual.{TrusteeDetailsChoicePage, TrusteeNinoYesNoPage}
 import play.api.Logging
 import play.api.i18n.I18nSupport
-import play.api.mvc._
+import play.api.mvc.*
 import repositories.RegistrationsRepository
 import uk.gov.hmrc.http.HeaderCarrier
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
@@ -74,13 +74,15 @@ class MatchingLockedController @Inject() (
   }
 
   private def handleDetailsChoiceSet(ninoYesNoSet: UserAnswers, index: Int, detailsChoice: DetailsChoice, call: Call)(
-    implicit
+    using
     hc: HeaderCarrier,
-    request: TrusteeNameRequest[_]
+    request: TrusteeNameRequest[?]
   ): Future[Result] =
     ninoYesNoSet.set(TrusteeDetailsChoicePage(index), detailsChoice) match {
       case Success(detailsChoiceSet) =>
-        registrationsRepository.set(detailsChoiceSet).map(_ => Redirect(call))(controllerComponents.executionContext)
+        registrationsRepository
+          .set(detailsChoiceSet)
+          .map(_ => Redirect(call))(using controllerComponents.executionContext)
       case Failure(_)                =>
         logger.error("[MatchingLockedController][handleDetailsChoiceSet] Error while storing user answers")
         Future.successful(InternalServerError(errorPageView()))

@@ -14,9 +14,8 @@
  * limitations under the License.
  *@
 
-@import config.FrontendAppConfig
-@import controllers.register.leadtrustee.individual.routes._
-@import views.html.components.{ErrorSummary, SubmitButton, InputRadio, Heading, Link}
+@import controllers.register.leadtrustee.individual.routes.*
+@import views.html.components.{ErrorSummary, SubmitButton, InputRadio, Heading}
 @import models.registration.pages.DetailsChoice
 
 @this(
@@ -25,12 +24,10 @@
     submitButton: SubmitButton,
     inputRadio: InputRadio,
     heading: Heading,
-    formHelper: FormWithCSRF,
-    appConfig: FrontendAppConfig,
-    link: Link
+    formHelper: FormWithCSRF
 )
 
-@(form: Form[_], draftId: String, index: Int, name: String)(implicit request: Request[_], messages: Messages)
+@(form: Form[?], draftId: String, index: Int, name: String)(using request: Request[?], messages: Messages)
 
 @main_template(
     title = s"${errorPrefix(form)}${messages("leadTrustee.individual.trusteeDetailsChoice.title")}",

@@ -16,10 +16,10 @@
 
 package utils.answers
 
-import mapping.reads._
+import mapping.reads.*
 import models.UserAnswers
 import play.api.i18n.Messages
-import utils.print._
+import utils.print.*
 import viewmodels.AnswerSection
 
 import javax.inject.Inject
@@ -28,7 +28,7 @@ class CheckYourAnswersHelper @Inject() (printHelpers: PrintHelpers)(
   val userAnswers: UserAnswers,
   val draftId: String,
   val canEdit: Boolean
-)(implicit val messages: Messages) {
+)(using messages: Messages) {
 
   def trustees: Option[Seq[AnswerSection]] =
     for {

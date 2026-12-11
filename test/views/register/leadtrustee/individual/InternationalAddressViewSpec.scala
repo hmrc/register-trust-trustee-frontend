@@ -39,8 +39,8 @@ class InternationalAddressViewSpec extends InternationalAddressViewBehaviours {
 
     val countryOptions: Seq[InputOption] = app.injector.instanceOf[CountryOptionsNonUK].options()
 
-    def applyView(form: Form[_]): HtmlFormat.Appendable =
-      view.apply(form, index, fakeDraftId, countryOptions, fakeName)(fakeRequest, messages)
+    def applyView(form: Form[?]): HtmlFormat.Appendable =
+      view.apply(form, index, fakeDraftId, countryOptions, fakeName)(using fakeRequest, messages)
 
     behave like pageWithBackLink(applyView(form))
 

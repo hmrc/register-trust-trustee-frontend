@@ -23,7 +23,7 @@ import sections.Trustees
 
 final case class TrusteeStatus(index: Int) extends QuestionPage[Status] {
 
-  override def path: JsPath = JsPath \ Trustees \ index \ toString
+  override def path: JsPath = Trustees.path \ index \ toString
 
   override def toString: String = "status"
 }

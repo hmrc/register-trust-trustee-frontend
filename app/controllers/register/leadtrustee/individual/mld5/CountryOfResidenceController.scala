@@ -48,7 +48,7 @@ class CountryOfResidenceController @Inject() (
   view: CountryOfResidenceView,
   val countryOptions: CountryOptionsNonUK,
   errorPageView: InternalServerErrorPageView
-)(implicit ec: ExecutionContext, appConfig: FrontendAppConfig)
+)(using ec: ExecutionContext, appConfig: FrontendAppConfig)
     extends FrontendBaseController with I18nSupport with Logging {
 
   private val form: Form[String] = formProvider.withPrefix("leadTrustee.individual.5mld.countryOfResidence")
@@ -68,7 +68,7 @@ class CountryOfResidenceController @Inject() (
       form
         .bindFromRequest()
         .fold(
-          (formWithErrors: Form[_]) =>
+          (formWithErrors: Form[?]) =>
             Future.successful(
               BadRequest(view(formWithErrors, countryOptions.options(), draftId, index, request.trusteeName))
             ),
@@ -76,7 +76,7 @@ class CountryOfResidenceController @Inject() (
             request.userAnswers.set(CountryOfResidencePage(index), value) match {
               case Success(updatedAnswers) =>
                 registrationsRepository.set(updatedAnswers).map { _ =>
-                  Redirect(navigator.nextPage(CountryOfResidencePage(index), draftId, updatedAnswers))
+                  Redirect(navigator.nextPage(CountryOfResidencePage(index), draftId, updatedAnswers)(using appConfig))
                 }
               case Failure(_)              =>
                 logger.error("[CountryOfResidenceController][onSubmit] Error while storing user answers")

@@ -16,14 +16,14 @@
 
 package forms
 
-import forms.helpers.WhitespaceHelper._
+import forms.helpers.WhitespaceHelper.*
 import forms.mappings.Mappings
-
-import javax.inject.Inject
 import models.core.pages.FullName
 import play.api.data.Form
-import play.api.data.Forms._
+import play.api.data.Forms.*
 import play.api.data.validation.{Constraint, Valid}
+
+import javax.inject.Inject
 
 class NameFormProvider @Inject() extends Mappings {
 
@@ -44,7 +44,7 @@ class NameFormProvider @Inject() extends Mappings {
         text()
           .transform(trimWhitespace, identity[String])
           .verifying(
-            Constraint[String] { value: String =>
+            Constraint[String] { (value: String) =>
               if (value.nonEmpty) {
                 firstError(
                   regexp(Validation.individualNameRegex, s"$messagePrefix.error.middleName.invalid"),
@@ -66,7 +66,15 @@ class NameFormProvider @Inject() extends Mappings {
             startsWithCapitalLetter("lastName", s"$messagePrefix.error.lastName.capitalLetter")
           )
         )
-    )(FullName.apply)(FullName.unapply)
+    )(FullName.apply) { fullName =>
+      Some(
+        (
+          fullName.firstName,
+          fullName.middleName,
+          fullName.lastName
+        )
+      )
+    }
   )
 
 }

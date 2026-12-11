@@ -18,25 +18,25 @@ package utils.print
 
 import com.google.inject.Inject
 import controllers.register.routes.TrusteeIndividualOrBusinessController
-import controllers.register.trustees.organisation.mld5.routes._
-import controllers.register.trustees.organisation.routes._
+import controllers.register.trustees.organisation.mld5.routes.*
+import controllers.register.trustees.organisation.routes.*
 import models.UserAnswers
 import models.core.pages.IndividualOrBusiness
 import pages.register.TrusteeIndividualOrBusinessPage
-import pages.register.trustees.organisation._
+import pages.register.trustees.organisation.*
 import play.api.i18n.Messages
 import viewmodels.{AnswerRow, AnswerSection}
 
 class TrusteeOrganisationPrintHelper @Inject() (answerRowConverter: AnswerRowConverter) {
 
-  def checkDetailsSection(userAnswers: UserAnswers, name: String, index: Int, draftId: String)(implicit
+  def checkDetailsSection(userAnswers: UserAnswers, name: String, index: Int, draftId: String)(using
     messages: Messages
   ): AnswerSection =
     AnswerSection(
       rows = answers(userAnswers, name, index, draftId)
     )
 
-  private def answers(userAnswers: UserAnswers, name: String, index: Int, draftId: String)(implicit
+  private def answers(userAnswers: UserAnswers, name: String, index: Int, draftId: String)(using
     messages: Messages
   ): Seq[AnswerRow] = {
 

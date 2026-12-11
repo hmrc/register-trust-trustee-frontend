@@ -18,11 +18,8 @@ package config
 
 import com.google.inject.AbstractModule
 import config.annotations.{LeadTrusteeIndividual, LeadTrusteeOrganisation, TrusteeIndividual, TrusteeOrganisation}
-import controllers.actions.register._
-import navigation.{
-  LeadTrusteeIndividualNavigator, LeadTrusteeOrganisationNavigator, Navigator, TrusteeIndividualNavigator,
-  TrusteeOrganisationNavigator
-}
+import controllers.actions.register.*
+import navigation.*
 import repositories.{DefaultRegistrationsRepository, RegistrationsRepository}
 
 class Module extends AbstractModule {

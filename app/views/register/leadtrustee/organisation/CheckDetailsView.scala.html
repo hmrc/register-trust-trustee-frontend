@@ -18,7 +18,7 @@
 @import viewmodels.AnswerSection
 @import viewmodels.Section
 @import views.html.components.{Heading, SubmitButton}
-@import controllers.register.leadtrustee.organisation.routes._
+@import controllers.register.leadtrustee.organisation.routes.*
 
 @this(
     main_template: MainTemplate,
@@ -28,7 +28,7 @@
     formHelper: FormWithCSRF
 )
 
-@(answerSection: Section, draftId: String, index: Int)(implicit request: Request[_], messages: Messages)
+@(answerSection: Section, draftId: String, index: Int)(using request: Request[?], messages: Messages)
 
 @main_template(
     title = messages("leadTrustee.organisation.checkDetails.title"),

@@ -18,7 +18,7 @@ package controllers.register.trustees.individual
 
 import config.FrontendAppConfig
 import config.annotations.TrusteeIndividual
-import controllers.actions._
+import controllers.actions.*
 import controllers.actions.register.TrusteeNameRequest
 import controllers.actions.register.trustees.individual.NameRequiredActionImpl
 import controllers.filters.IndexActionFilterProvider
@@ -42,7 +42,7 @@ import scala.util.{Failure, Success}
 
 class NinoController @Inject() (
   override val messagesApi: MessagesApi,
-  implicit val frontendAppConfig: FrontendAppConfig,
+  frontendAppConfig: FrontendAppConfig,
   registrationsRepository: RegistrationsRepository,
   @TrusteeIndividual navigator: Navigator,
   standardActionSets: StandardActionSets,
@@ -53,20 +53,20 @@ class NinoController @Inject() (
   view: NinoView,
   errorPageView: InternalServerErrorPageView,
   draftRegistrationService: DraftRegistrationService
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport with Logging {
 
   private def actions(index: Int, draftId: String) =
     standardActionSets.identifiedUserWithData(draftId) andThen validateIndex(index, Trustees) andThen nameAction(index)
 
-  private def getForm(draftId: String, index: Int)(implicit
+  private def getForm(draftId: String, index: Int)(using
     request: TrusteeNameRequest[AnyContent]
   ): Future[Form[String]] =
     for {
       existingSettlorNinos <- getSettlorNinos(draftId)
     } yield formProvider("trustee.individual.nino", request.userAnswers, index, Seq(existingSettlorNinos))
 
-  private def getSettlorNinos(draftId: String)(implicit request: TrusteeNameRequest[AnyContent]) =
+  private def getSettlorNinos(draftId: String)(using request: TrusteeNameRequest[AnyContent]) =
     draftRegistrationService.retrieveSettlorNinos(draftId)
 
   def onPageLoad(index: Int, draftId: String): Action[AnyContent] = actions(index, draftId).async { implicit request =>
@@ -85,13 +85,13 @@ class NinoController @Inject() (
       form
         .bindFromRequest()
         .fold(
-          (formWithErrors: Form[_]) =>
+          (formWithErrors: Form[?]) =>
             Future.successful(BadRequest(view(formWithErrors, draftId, index, request.trusteeName))),
           value =>
             request.userAnswers.set(NinoPage(index), value) match {
               case Success(updatedAnswers) =>
                 registrationsRepository.set(updatedAnswers).map { _ =>
-                  Redirect(navigator.nextPage(NinoPage(index), draftId, updatedAnswers))
+                  Redirect(navigator.nextPage(NinoPage(index), draftId, updatedAnswers)(using frontendAppConfig))
                 }
               case Failure(_)              =>
                 logger.error("[NinoController][onSubmit] Error while storing user answers")

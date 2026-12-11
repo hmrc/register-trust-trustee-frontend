@@ -31,7 +31,7 @@ class CheckDetailsViewSpec extends ViewBehaviours {
     val view = viewFor[CheckDetailsView](Some(emptyUserAnswers))
 
     def applyView(): HtmlFormat.Appendable =
-      view.apply(AnswerSection(None, Seq()), fakeDraftId, index)(fakeRequest, messages)
+      view.apply(AnswerSection(None, Seq()), fakeDraftId, index)(using fakeRequest, messages)
 
     behave like normalPage(applyView(), messageKeyPrefix)
 

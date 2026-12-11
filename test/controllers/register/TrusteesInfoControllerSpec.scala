@@ -20,7 +20,7 @@ import base.SpecBase
 import org.mockito.Mockito
 import play.api.inject.bind
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import services.TrustsStoreService
 import views.html.register.TrusteesInfoView
 
@@ -47,7 +47,7 @@ class TrusteesInfoControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(fakeDraftId)(request, messages).toString
+        view(fakeDraftId)(using request, messages).toString
 
       application.stop()
     }

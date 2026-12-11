@@ -18,11 +18,9 @@ package controllers.register.leadtrustee.organisation
 
 import config.FrontendAppConfig
 import config.annotations.LeadTrusteeOrganisation
-import controllers.actions._
+import controllers.actions.*
 import controllers.actions.register.leadtrustee.organisation.NameRequiredActionImpl
 import forms.YesNoFormProvider
-
-import javax.inject.Inject
 import navigation.Navigator
 import pages.register.leadtrustee.organisation.UkRegisteredYesNoPage
 import play.api.Logging
@@ -34,12 +32,13 @@ import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
 import views.html.InternalServerErrorPageView
 import views.html.register.leadtrustee.organisation.UkRegisteredYesNoView
 
+import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 import scala.util.{Failure, Success}
 
 class UkRegisteredYesNoController @Inject() (
   override val messagesApi: MessagesApi,
-  implicit val frontendAppConfig: FrontendAppConfig,
+  frontendAppConfig: FrontendAppConfig,
   registrationsRepository: RegistrationsRepository,
   @LeadTrusteeOrganisation navigator: Navigator,
   standardActionSets: StandardActionSets,
@@ -48,7 +47,7 @@ class UkRegisteredYesNoController @Inject() (
   val controllerComponents: MessagesControllerComponents,
   view: UkRegisteredYesNoView,
   errorPageView: InternalServerErrorPageView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport with Logging {
 
   private def actions(index: Int, draftId: String) =
@@ -69,13 +68,15 @@ class UkRegisteredYesNoController @Inject() (
     form
       .bindFromRequest()
       .fold(
-        (formWithErrors: Form[_]) =>
+        (formWithErrors: Form[?]) =>
           Future.successful(BadRequest(view(formWithErrors, draftId, index, request.trusteeName))),
         value =>
           request.userAnswers.set(UkRegisteredYesNoPage(index), value) match {
             case Success(updatedAnswers) =>
               registrationsRepository.set(updatedAnswers).map { _ =>
-                Redirect(navigator.nextPage(UkRegisteredYesNoPage(index), draftId, updatedAnswers))
+                Redirect(
+                  navigator.nextPage(UkRegisteredYesNoPage(index), draftId, updatedAnswers)(using frontendAppConfig)
+                )
               }
             case Failure(_)              =>
               logger.error("[UkRegisteredYesNoController][onSubmit] Error while storing user answers")

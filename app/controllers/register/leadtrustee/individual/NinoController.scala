@@ -18,18 +18,17 @@ package controllers.register.leadtrustee.individual
 
 import config.FrontendAppConfig
 import config.annotations.LeadTrusteeIndividual
-import controllers.actions._
+import controllers.actions.*
 import controllers.actions.register.TrusteeNameRequest
 import controllers.actions.register.leadtrustee.individual.NameRequiredActionImpl
 import forms.NinoFormProvider
-import handlers.ErrorHandler
-import models._
+import models.*
 import navigation.Navigator
 import pages.register.leadtrustee.individual.{MatchedYesNoPage, TrusteesNinoPage}
 import play.api.Logging
 import play.api.data.Form
 import play.api.i18n.{I18nSupport, MessagesApi}
-import play.api.mvc._
+import play.api.mvc.*
 import repositories.RegistrationsRepository
 import services.{DraftRegistrationService, TrustsIndividualCheckService}
 import uk.gov.hmrc.http.HeaderCarrier
@@ -43,7 +42,7 @@ import scala.util.{Failure, Success}
 
 class NinoController @Inject() (
   override val messagesApi: MessagesApi,
-  implicit val frontendAppConfig: FrontendAppConfig,
+  override val frontendAppConfig: FrontendAppConfig,
   registrationsRepository: RegistrationsRepository,
   @LeadTrusteeIndividual navigator: Navigator,
   val standardActionSets: StandardActionSets,
@@ -52,20 +51,21 @@ class NinoController @Inject() (
   val controllerComponents: MessagesControllerComponents,
   view: NinoView,
   val trustsIndividualCheckService: TrustsIndividualCheckService,
-  errorHandler: ErrorHandler,
   errorPageView: InternalServerErrorPageView,
-  draftRegistrationService: DraftRegistrationService
-)(implicit val ec: ExecutionContext)
-    extends FrontendBaseController with NinoControllerHelper with I18nSupport with Logging {
+  draftRegistrationService: DraftRegistrationService,
+  injectedEc: ExecutionContext
+) extends FrontendBaseController with NinoControllerHelper with I18nSupport with Logging {
 
-  private def getForm(draftId: String, index: Int)(implicit
+  given ec: ExecutionContext = injectedEc
+
+  private def getForm(draftId: String, index: Int)(using
     request: TrusteeNameRequest[AnyContent]
   ): Future[Form[String]] =
     getSettlorNinos(draftId).map { existingSettlorNinos =>
       formProvider("leadTrustee.individual.nino", request.userAnswers, index, Seq(existingSettlorNinos))
     }
 
-  private def getSettlorNinos(draftId: String)(implicit request: TrusteeNameRequest[AnyContent]) =
+  private def getSettlorNinos(draftId: String)(using request: TrusteeNameRequest[AnyContent]) =
     draftRegistrationService.retrieveSettlorNinos(draftId)
 
   def onPageLoad(index: Int, draftId: String): Action[AnyContent] = actions(index, draftId).async { implicit request =>
@@ -113,7 +113,7 @@ class NinoController @Inject() (
     index: Int,
     draftId: String,
     matchingResponse: TrustsIndividualCheckServiceResponse
-  )(implicit hc: HeaderCarrier, request: TrusteeNameRequest[_]): Future[Result] =
+  )(using hc: HeaderCarrier, request: TrusteeNameRequest[?]): Future[Result] =
     updatedAnswers.set(MatchedYesNoPage(index), matchingResponse == SuccessfulMatchResponse) match {
       case Success(updatedAnswersWithMatched) =>
         registrationsRepository
@@ -122,34 +122,36 @@ class NinoController @Inject() (
             matchingResponse match {
               case SuccessfulMatchResponse | ServiceNotIn5mldModeResponse =>
                 Future.successful(
-                  Redirect(navigator.nextPage(TrusteesNinoPage(index), draftId, updatedAnswersWithMatched))
+                  Redirect(
+                    navigator.nextPage(TrusteesNinoPage(index), draftId, updatedAnswersWithMatched)(using
+                      frontendAppConfig
+                    )
+                  )
                 )
               case UnsuccessfulMatchResponse                              =>
                 removeNinoAndRedirect(
                   updatedAnswersWithMatched,
                   index,
-                  draftId,
                   Redirect(routes.MatchingFailedController.onPageLoad(index, draftId))
                 )
               case LockedMatchResponse                                    =>
                 removeNinoAndRedirect(
                   updatedAnswersWithMatched,
                   index,
-                  draftId,
                   Redirect(routes.MatchingLockedController.onPageLoad(index, draftId))
                 )
               case _                                                      =>
                 Future.successful(InternalServerError(errorPageView()))
             }
-          }(controllerComponents.executionContext)
+          }(using controllerComponents.executionContext)
       case Failure(_)                         =>
         logger.error("[NinoController][handleMatching] Error while storing user answers")
         Future.successful(InternalServerError(errorPageView()))
     }
 
-  private def removeNinoAndRedirect(updatedAnswers: UserAnswers, index: Int, draftId: String, redirect: Result)(implicit
+  private def removeNinoAndRedirect(updatedAnswers: UserAnswers, index: Int, redirect: Result)(using
     hc: HeaderCarrier,
-    request: TrusteeNameRequest[_]
+    request: TrusteeNameRequest[?]
   ): Future[Result] =
     updatedAnswers.remove(TrusteesNinoPage(index)) match {
       case Success(updatedAnswersWithMatched) =>
@@ -157,7 +159,7 @@ class NinoController @Inject() (
           .set(updatedAnswersWithMatched)
           .map { _ =>
             redirect
-          }(controllerComponents.executionContext)
+          }(using controllerComponents.executionContext)
       case Failure(_)                         =>
         logger.error("[NinoController][removeNinoAndRedirect] Error while removing NI from user answers")
         Future.successful(InternalServerError(errorPageView()))
